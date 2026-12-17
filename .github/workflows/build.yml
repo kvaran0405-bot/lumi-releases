@@ -37,7 +37,8 @@ jobs:
           GH_TOKEN: ${{ secrets.LUMI_SOURCE_TOKEN }}
         run: |
           if (-not $env:GH_TOKEN) { Write-Host "::warning::Secret LUMI_SOURCE_TOKEN isn't set yet, nothing to build."; "go=False" >> $env:GITHUB_OUTPUT; exit 0 }
-          $sha = (gh api repos/kvaran0405-bot/lumi/commits/main --jq .sha)
+          $sha = (gh api repos/kvaran0405-bot/lumi/commits/main --jq .sha 2>$null)
+          if ($LASTEXITCODE -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') { Write-Host "::error::LUMI_SOURCE_TOKEN can't read kvaran0405-bot/lumi. Make the key again with Repository access = Only select repositories -> lumi, and Contents = Read-only."; exit 1 }
           "sha=$sha" >> $env:GITHUB_OUTPUT
           $built = ""
           try { $built = (gh api repos/${{ github.repository }}/releases/tags/latest-build --jq .body) } catch {}
