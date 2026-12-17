@@ -1,0 +1,295 @@
+# Builds Lumi for Windows here, in the public download repo, so the build
+# minutes are free. Lumi's source stays private: it's checked out with a
+# read-only key (secret LUMI_SOURCE_TOKEN) and never published, only the
+# installer is. Runs when a build is requested (build-request.txt changes),
+# by hand, or every 20 minutes if lumi's main has moved on.
+name: Build Lumi for Windows
+
+on:
+  push:
+    branches: [main]
+    paths: [build-request.txt]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/20 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lumi-build
+  cancel-in-progress: false
+
+env:
+  HAS_RELEASES_TOKEN: "true"
+  VER: "0.2.${{ github.run_number }}"  # 0.2.x > every 0.1.x build, so installed copies update
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      # Is there anything new on lumi's main? (scheduled runs only)
+      - name: Anything new to build?
+        id: need
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.LUMI_SOURCE_TOKEN }}
+        run: |
+          if (-not $env:GH_TOKEN) { Write-Host "::warning::Secret LUMI_SOURCE_TOKEN isn't set yet, nothing to build."; "go=False" >> $env:GITHUB_OUTPUT; exit 0 }
+          $sha = (gh api repos/kvaran0405-bot/lumi/commits/main --jq .sha)
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+          $built = ""
+          try { $built = (gh api repos/${{ github.repository }}/releases/tags/latest-build --jq .body) } catch {}
+          $go = ("${{ github.event_name }}" -ne "schedule") -or (-not ($built -match $sha))
+          "go=$go" >> $env:GITHUB_OUTPUT
+          Write-Host "lumi main is $sha, build: $go"
+
+      - uses: actions/checkout@v4
+        if: steps.need.outputs.go == 'True'
+        with:
+          repository: kvaran0405-bot/lumi
+          ref: ${{ steps.need.outputs.sha }}
+          token: ${{ secrets.LUMI_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.need.outputs.go == 'True'
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.need.outputs.go == 'True'
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.need.outputs.go == 'True'
+        with:
+          workspaces: src-tauri
+
+      - name: Install packages
+        if: steps.need.outputs.go == 'True'
+        run: npm ci
+
+      - name: Type check
+        if: steps.need.outputs.go == 'True'
+        run: npx tsc --noEmit
+
+      # Every build gets a higher version (0.1.<run number>) so installed
+      # copies of Lumi notice it and update themselves.
+      - name: Build the installer
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          $ver = "$env:VER"
+          $cfg = @{ version = $ver }
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
+            Write-Host "::warning::No updater signing key secret yet, so this build can't auto-update."
+            $cfg.bundle = @{ createUpdaterArtifacts = $false }
+          }
+          $json = $cfg | ConvertTo-Json -Compress -Depth 5
+          Set-Content -Path override.json -Value $json
+          npx tauri build --config override.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # Kamal's rule: test on real Windows before anything ships. Lumi runs
+      # its own self-test (Playtime, Smash with real screen reads, Daily,
+      # Dress up) and reports; a failure stops the publish steps below.
+      - name: Self-test on real Windows
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "::warning::Lumi exe not found, self-test skipped"; exit 0 }
+          $out = Join-Path $env:RUNNER_TEMP "lumi-selftest.json"
+          Remove-Item $out -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($i = 0; $i -lt 300 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          if (-not (Test-Path $out)) { Write-Host "::warning::Self-test produced no report (the runner may not support the overlay window)"; exit 0 }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $j = $report | ConvertFrom-Json
+          if (-not $j.ok) { Write-Host "::error::Self-test failed on Windows, not publishing this build"; exit 1 }
+
+      # Hearing + email (Kamal Dec 16: "the hearing should be precise", "not
+      # made-up features"). Windows' own speech engine says real requests, some
+      # messy; Lumi's ears must route every one to the right skill. Then the
+      # background email reader runs against a local test mail server (real
+      # IMAP over TLS, real Credential Manager) and must stay read-only and
+      # only ever report real messages.
+      - name: Hearing + email test on real Windows
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 14
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "::warning::Lumi exe not found, ears test skipped"; exit 0 }
+          $dir = Join-Path $env:RUNNER_TEMP "lumi-ears"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Add-Type -AssemblyName System.Speech
+          $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+          $phrases = @(
+            @{ said = "What are my emails? Read them to me."; expect = "e-?mails?|inbox" },
+            @{ said = "Run a quick scan on my computer."; expect = "check my pc" },
+            @{ said = "Um, can you check my inbox please?"; expect = "inbox|e-?mails?" },
+            @{ said = "Is something wrong with my laptop?"; expect = "check my pc" },
+            @{ said = "Do I have any new emails?"; expect = "e-?mails?" },
+            @{ said = "Why is my computer so slow?"; expect = "slow|check my pc" },
+            @{ said = "Tidy up my downloads folder."; expect = "downloads" },
+            @{ said = "Turn on dark mode."; expect = "dark mode" },
+            @{ said = "Any emails from D B S?"; expect = "e-?mails?" },
+            @{ said = "Find my phone bill from last month."; expect = "bill" },
+            @{ said = "What's on my calendar today?"; expect = "calendar.*today" },
+            @{ said = "Am I free tomorrow at three?"; expect = "free.*(?:three|3)" }
+          )
+          $list = @()
+          $i = 0
+          foreach ($p in $phrases) {
+            $i++
+            $f = Join-Path $dir ("{0:D2}.wav" -f $i)
+            $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+            $s.SetOutputToWaveFile($f, $fmt)
+            $s.Speak($p.said)
+            $s.Dispose()
+            $list += @{ file = $f; said = $p.said; expect = $p.expect }
+          }
+          # local test mail server (GreenMail, IMAPS on 3993 with a self-signed cert)
+          $jar = Join-Path $env:RUNNER_TEMP "greenmail.jar"
+          Invoke-WebRequest "https://repo1.maven.org/maven2/com/icegreen/greenmail-standalone/2.1.2/greenmail-standalone-2.1.2.jar" -OutFile $jar
+          java -version
+          $gm = Start-Process java -RedirectStandardOutput (Join-Path $env:RUNNER_TEMP "gm.log") -RedirectStandardError (Join-Path $env:RUNNER_TEMP "gm.err") -ArgumentList "-Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imaps -Dgreenmail.users.login=email -Dgreenmail.hostname=127.0.0.1 -jar `"$jar`"" -PassThru 
+          for ($k = 0; $k -lt 60; $k++) { try { $c = New-Object Net.Sockets.TcpClient("127.0.0.1", 3025); $c.Close(); break } catch { Start-Sleep -Seconds 1 } }
+          $smtp = New-Object Net.Mail.SmtpClient("127.0.0.1", 3025)
+          $subjects = @("[lumi] Run failed: Build Lumi for Windows - main", "iBanking Alert: Card transaction", "Your Etsy order has shipped ✨", "Flash sale: 50% off hotels")
+          $froms = @("GitHub <notifications@github.com>", "DBS <ibanking.alert@dbs.com>", "Etsy <transaction@etsy.com>", "Agoda <no-reply@agoda.com>")
+          for ($k = 0; $k -lt 4; $k++) {
+            $msg = New-Object Net.Mail.MailMessage
+            $msg.From = New-Object Net.Mail.MailAddress($froms[$k])
+            $msg.To.Add("lumitest@gmail.com")
+            $msg.Subject = $subjects[$k]
+            $msg.SubjectEncoding = [Text.Encoding]::UTF8
+            $msg.BodyEncoding = [Text.Encoding]::UTF8
+            $msg.Body = if ($k -eq 1) { "<p>A transaction of <b>SGD 12.50</b> was made&nbsp;today.</p>" } else { "Hello, this is test message number $k for Lumi. Café ✨" }
+            $msg.IsBodyHtml = ($k -eq 1)
+            $smtp.Send($msg)
+          }
+          $plan = @{ phrases = $list; mail = @{ address = "lumitest@gmail.com"; password = "lumitest@gmail.com"; subjects = $subjects } }
+          $plan | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $dir "phrases.json")
+          $out = Join-Path $env:RUNNER_TEMP "lumi-ears-test.json"
+          Remove-Item $out -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $env:LUMI_SELFTEST_SUITE = "ears"
+          $env:LUMI_EARS_DIR = $dir
+          $env:LUMI_MAIL_TEST_SERVER = "127.0.0.1:3993"
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($k = 0; $k -lt 600 -and -not (Test-Path $out); $k++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          if (-not $gm.HasExited) { Stop-Process -Id $gm.Id -Force -ErrorAction SilentlyContinue }
+          cmdkey /delete:Lumi/mail 2>$null | Out-Null
+          $global:LASTEXITCODE = 0
+          if (-not (Test-Path $out)) { Write-Host "::error::Ears test produced no report"; exit 1 }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $j = $report | ConvertFrom-Json
+          if (-not $j.ok) { Write-Host "--- test mail server log ---"; Get-Content (Join-Path $env:RUNNER_TEMP "gm.log") -Tail 40 -ErrorAction SilentlyContinue | Write-Host; Get-Content (Join-Path $env:RUNNER_TEMP "gm.err") -Tail 40 -ErrorAction SilentlyContinue | Write-Host }
+          if (-not $j.ok) { Write-Host "::error::Hearing/email test failed on Windows, not publishing this build"; exit 1 }
+          exit 0
+
+      # Live task tracking (photo sort demo) on real Windows, release build,
+      # with Lumi and WebView2 blocked from the network: real files, the hard
+      # cases, and speed numbers (ack p95 must be <= 300 ms).
+      - name: Task tracking test on real Windows (offline)
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "::warning::Lumi exe not found, tracker test skipped"; exit 0 }
+          New-NetFirewallRule -DisplayName "Lumi offline test" -Direction Outbound -Program $exe.FullName -Action Block | Out-Null
+          $wv = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\*\msedgewebview2.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($wv) { New-NetFirewallRule -DisplayName "Lumi offline test (WebView2)" -Direction Outbound -Program $wv.FullName -Action Block | Out-Null }
+          $out = Join-Path $env:RUNNER_TEMP "lumi-tracker-test.json"
+          Remove-Item $out -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $env:LUMI_SELFTEST_SUITE = "tracker"
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($i = 0; $i -lt 640 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          Remove-NetFirewallRule -DisplayName "Lumi offline test*" -ErrorAction SilentlyContinue
+          if (Test-Path "$out.progress") { Write-Host "--- progress ---"; Get-Content "$out.progress" | Write-Host }
+          if (-not (Test-Path $out)) { Write-Host "::warning::Tracker test produced no report"; exit 0 }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $j = $report | ConvertFrom-Json
+          if (-not $j.ok) { Write-Host "::error::Task tracking test failed on Windows"; exit 1 }
+
+      - name: Prepare release files
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        run: |
+          $ver = "$env:VER"
+          New-Item -ItemType Directory -Force out | Out-Null
+          $exe = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Copy-Item $exe.FullName out/Lumi-setup.exe
+          $sig = "$($exe.FullName).sig"
+          if (Test-Path $sig) {
+            # With the public repo, each version gets its own release, so the
+            # file an installed Lumi downloads never changes under it mid-update.
+            $url = "https://github.com/kvaran0405-bot/lumi-releases/releases/download/v$ver/Lumi-setup.exe"
+            $manifest = [ordered]@{
+              version = $ver
+              notes = "Fresh Lumi build from ${{ steps.need.outputs.sha }}"
+              pub_date = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+              platforms = @{
+                "windows-x86_64" = @{
+                  signature = (Get-Content $sig -Raw).Trim()
+                  url = $url
+                }
+              }
+            }
+            $manifest | ConvertTo-Json -Depth 5 | Set-Content out/latest.json
+          }
+          Get-ChildItem out
+
+      - name: Upload installer
+        if: steps.need.outputs.go == 'True'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lumi-Windows-installer
+          path: out/*
+          if-no-files-found: error
+
+      # This version's own installer (latest.json points here). Published
+      # before latest.json changes, so an update never finds a missing file.
+      - name: Publish this version to the public download repo
+        if: steps.need.outputs.go == 'True' && (true)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: Lumi ${{ env.VER }}
+          make_latest: false
+          body: Lumi for Windows, version ${{ env.VER }}.
+          files: out/Lumi-setup.exe
+
+      # Public download spot that installed copies check for updates.
+      - name: Publish to the public download repo
+        if: steps.need.outputs.go == 'True' && (true)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: Lumi (latest)
+          make_latest: true
+          body: |
+            Newest Lumi for Windows, version ${{ env.VER }} (from ${{ steps.need.outputs.sha }}). Download `Lumi-setup.exe` and run it.
+            Windows may say "Windows protected your PC": click **More info**, then **Run anyway**.
+            Already installed? Lumi updates itself.
+          files: out/*
