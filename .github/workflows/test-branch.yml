@@ -35,7 +35,7 @@ jobs:
           GH_TOKEN: ${{ secrets.LUMI_SOURCE_TOKEN }}
         run: |
           $ref = (Get-Content rel/test-ref.txt -Raw).Trim()
-          $sha = (gh api "repos/kvaran0405-bot/lumi/commits/$ref" --jq .sha 2>$null)
+          if ($ref -match '^[0-9a-f]{40}$') { $sha = $ref } else { $sha = (gh api "repos/kvaran0405-bot/lumi/git/ref/heads/$ref" --jq .object.sha 2>$null) }
           if ($LASTEXITCODE -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') { Write-Host "::error::can't read lumi $ref"; exit 1 }
           "sha=$sha" >> $env:GITHUB_OUTPUT
           "go=True" >> $env:GITHUB_OUTPUT
