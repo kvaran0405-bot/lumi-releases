@@ -116,6 +116,33 @@ jobs:
           $lg = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           if ((Test-Path $lg) -and ((Get-Content $lg -Raw) -match "GUARD:|STUCK:")) { Get-Content $lg | Write-Host; Write-Host "::error::Lumi's guard restarted her during the normal self-test (false alarm or a real hang)"; exit 1 }
 
+      # The screen reader now runs in a helper process (lumi.exe --lumi-read).
+      # Prove it really reads a window: Notepad with a known line.
+      - name: Screen read helper test on real Windows
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "::error::Lumi exe not found"; exit 1 }
+          $txt = Join-Path $env:RUNNER_TEMP "lumi-read-test.txt"
+          Set-Content $txt "Lumi helper reads this line 4242"
+          $n = Start-Process notepad.exe -ArgumentList $txt -PassThru
+          $h = 0
+          for ($i = 0; $i -lt 40 -and $h -eq 0; $i++) { Start-Sleep -Milliseconds 250; $n.Refresh(); $h = [int64]$n.MainWindowHandle }
+          if ($h -eq 0) { $w = Get-Process notepad -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1; if ($w) { $h = [int64]$w.MainWindowHandle } }
+          if ($h -eq 0) { Write-Host "::error::Notepad window not found"; exit 1 }
+          $o = Join-Path $env:RUNNER_TEMP "lumi-read-out.json"
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList "--lumi-read",$h,"0","0","900","700" -RedirectStandardOutput $o -NoNewWindow -PassThru -Wait
+          $ms = $sw.ElapsedMilliseconds
+          Get-Process notepad -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          $out = Get-Content $o -Raw
+          Write-Host "helper exit $($p.ExitCode) in $ms ms"
+          Write-Host $out
+          if ($out -notmatch "4242") { Write-Host "::error::the screen read helper didn't read Notepad's text"; exit 1 }
+          if ($ms -gt 2200) { Write-Host "::warning::screen read helper took $ms ms (Lumi gives it 2.2 s)" }
+
       # Kamal's laptop froze 3 times (Dec 11-18): a stuck Lumi kept taking
       # every click. Freeze Lumi on purpose, twice, while the real mouse is on
       # her ask bar: once her main thread (the guard process must close and
