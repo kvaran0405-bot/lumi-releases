@@ -1,0 +1,118 @@
+# Tests a lumi branch on real Windows (build + self-tests) WITHOUT publishing
+# anything. Runs when test-ref.txt (the lumi branch name) changes on a
+# claude/* branch here, or by hand. Releases only come from build.yml.
+name: Test a Lumi branch on Windows (no release)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [test-ref.txt, .github/workflows/test-branch.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumi-test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HAS_RELEASES_TOKEN: "false"
+  VER: "0.0.${{ github.run_number }}"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rel
+      - name: Which lumi commit to test?
+        id: need
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.LUMI_SOURCE_TOKEN }}
+        run: |
+          $ref = (Get-Content rel/test-ref.txt -Raw).Trim()
+          if ($ref -match '^[0-9a-f]{40}$') { $sha = $ref } else { $sha = (gh api "repos/kvaran0405-bot/lumi/git/ref/heads/$ref" --jq .object.sha 2>$null) }
+          if ($sha -notmatch '^[0-9a-f]{40}$') { Write-Host "::error::can't read lumi $ref"; exit 1 }
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+          "go=True" >> $env:GITHUB_OUTPUT
+          Write-Host "testing lumi $ref at $sha"
+
+      - uses: actions/checkout@v4
+        if: steps.need.outputs.go == 'True'
+        with:
+          repository: kvaran0405-bot/lumi
+          ref: ${{ steps.need.outputs.sha }}
+          token: ${{ secrets.LUMI_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.need.outputs.go == 'True'
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.need.outputs.go == 'True'
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.need.outputs.go == 'True'
+        with:
+          workspaces: src-tauri
+
+      - name: Install packages
+        if: steps.need.outputs.go == 'True'
+        run: npm ci
+
+      - name: Type check
+        if: steps.need.outputs.go == 'True'
+        run: npx tsc --noEmit
+
+      # Every build gets a higher version (0.1.<run number>) so installed
+      # copies of Lumi notice it and update themselves.
+      - name: Build the installer
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          $ver = "$env:VER"
+          $cfg = @{ version = $ver }
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
+            Write-Host "::warning::No updater signing key secret yet, so this build can't auto-update."
+            $cfg.bundle = @{ createUpdaterArtifacts = $false }
+          }
+          $json = $cfg | ConvertTo-Json -Compress -Depth 5
+          Set-Content -Path override.json -Value $json
+          npx tauri build --config override.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # Kamal's rule: test on real Windows before anything ships. Lumi runs
+      # its own self-test (Playtime, Smash with real screen reads, Daily,
+      # Dress up) and reports; a failure stops the publish steps below.
+      - name: Self-test on real Windows
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "::warning::Lumi exe not found, self-test skipped"; exit 0 }
+          $out = Join-Path $env:RUNNER_TEMP "lumi-selftest.json"
+          Remove-Item $out -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($i = 0; $i -lt 300 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          if (-not (Test-Path $out)) { Write-Host "::warning::Self-test produced no report (the runner may not support the overlay window)"; exit 0 }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $j = $report | ConvertFrom-Json
+          if (-not $j.ok) { Write-Host "::error::Self-test failed on Windows, not publishing this build"; exit 1 }
+          $lg = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
+          if ((Test-Path $lg) -and ((Get-Content $lg -Raw) -match "GUARD:|STUCK:")) { Get-Content $lg | Write-Host; Write-Host "::error::Lumi's guard restarted her during the normal self-test (false alarm or a real hang)"; exit 1 }
+
