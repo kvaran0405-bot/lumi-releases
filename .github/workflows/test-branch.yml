@@ -198,6 +198,116 @@ jobs:
           if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "Freeze test passed: both freezes recovered."
 
+      # Kamal's laptop froze 3 times (Dec 11-18): a stuck Lumi kept taking
+      # every click. Freeze Lumi on purpose, twice, while the real mouse is on
+      # her ask bar: once her main thread (the guard process must close and
+      # restart her within 12 s), once her webview (she must restart herself).
+      # No release unless both recover and she says sorry on screen.
+      - name: Freeze test on real Windows, run 2 of 3
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "::error::Lumi exe not found"; exit 1 }
+          Get-Process lumi -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          $out = Join-Path $env:RUNNER_TEMP "lumi-hang-test.json"
+          Remove-Item "$out*" -ErrorAction SilentlyContinue
+          $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
+          Remove-Item $log -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $env:LUMI_SELFTEST_SUITE = "hang"
+          $fail = @()
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          # stage 1: main thread frozen on purpose
+          for ($i = 0; $i -lt 240 -and -not (Test-Path "$out.hangstart"); $i++) { Start-Sleep -Milliseconds 500 }
+          if (-not (Test-Path "$out.hangstart")) { $fail += "Lumi never reached the freeze" }
+          else {
+            $t0 = Get-Date
+            Start-Sleep -Seconds 2
+            # Lumi must really be frozen (Windows says not responding)
+            $hung = -not (Get-Process -Id $p.Id -ErrorAction SilentlyContinue).Responding
+            Write-Host "frozen as planned: $hung"
+            if (-not $hung) { $fail += "the main-thread freeze didn't happen" }
+            while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt 30) { Start-Sleep -Milliseconds 200 }
+            $s = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
+            Write-Host "stuck Lumi closed after $s s"
+            if (-not $p.HasExited) { $fail += "stuck Lumi still on screen after 30 s" } elseif ($s -gt 12) { $fail += "stuck Lumi took $s s to close (limit 12)" }
+          }
+          # stages 2-3: webview freeze, then the final report
+          for ($i = 0; $i -lt 150 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          Get-Process lumi -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (Test-Path "$out.progress") { Write-Host "--- progress ---"; Get-Content "$out.progress" | Write-Host }
+          if (Test-Path $log) { Write-Host "--- Lumi's log ---"; Get-Content $log | Write-Host }
+          if (-not (Test-Path $out)) { $fail += "no report from the restarted Lumi" }
+          else {
+            $report = Get-Content $out -Raw
+            Write-Host $report
+            $j = $report | ConvertFrom-Json
+            if (-not $j.ok) { $fail += "report not ok" }
+          }
+          $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
+          if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
+          if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
+          Write-Host "Freeze test passed: both freezes recovered."
+
+      # Kamal's laptop froze 3 times (Dec 11-18): a stuck Lumi kept taking
+      # every click. Freeze Lumi on purpose, twice, while the real mouse is on
+      # her ask bar: once her main thread (the guard process must close and
+      # restart her within 12 s), once her webview (she must restart herself).
+      # No release unless both recover and she says sorry on screen.
+      - name: Freeze test on real Windows, run 3 of 3
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "::error::Lumi exe not found"; exit 1 }
+          Get-Process lumi -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          $out = Join-Path $env:RUNNER_TEMP "lumi-hang-test.json"
+          Remove-Item "$out*" -ErrorAction SilentlyContinue
+          $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
+          Remove-Item $log -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $env:LUMI_SELFTEST_SUITE = "hang"
+          $fail = @()
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          # stage 1: main thread frozen on purpose
+          for ($i = 0; $i -lt 240 -and -not (Test-Path "$out.hangstart"); $i++) { Start-Sleep -Milliseconds 500 }
+          if (-not (Test-Path "$out.hangstart")) { $fail += "Lumi never reached the freeze" }
+          else {
+            $t0 = Get-Date
+            Start-Sleep -Seconds 2
+            # Lumi must really be frozen (Windows says not responding)
+            $hung = -not (Get-Process -Id $p.Id -ErrorAction SilentlyContinue).Responding
+            Write-Host "frozen as planned: $hung"
+            if (-not $hung) { $fail += "the main-thread freeze didn't happen" }
+            while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt 30) { Start-Sleep -Milliseconds 200 }
+            $s = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
+            Write-Host "stuck Lumi closed after $s s"
+            if (-not $p.HasExited) { $fail += "stuck Lumi still on screen after 30 s" } elseif ($s -gt 12) { $fail += "stuck Lumi took $s s to close (limit 12)" }
+          }
+          # stages 2-3: webview freeze, then the final report
+          for ($i = 0; $i -lt 150 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          Get-Process lumi -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (Test-Path "$out.progress") { Write-Host "--- progress ---"; Get-Content "$out.progress" | Write-Host }
+          if (Test-Path $log) { Write-Host "--- Lumi's log ---"; Get-Content $log | Write-Host }
+          if (-not (Test-Path $out)) { $fail += "no report from the restarted Lumi" }
+          else {
+            $report = Get-Content $out -Raw
+            Write-Host $report
+            $j = $report | ConvertFrom-Json
+            if (-not $j.ok) { $fail += "report not ok" }
+          }
+          $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
+          if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
+          if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
+          Write-Host "Freeze test passed: both freezes recovered."
+
       # Hearing + email (Kamal Dec 16: "the hearing should be precise", "not
       # made-up features"). Windows' own speech engine says real requests, some
       # messy; Lumi's ears must route every one to the right skill. Then the
