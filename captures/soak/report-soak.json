@@ -1,0 +1,230 @@
+[
+ {
+  "id": "soak-smash-1",
+  "title": "Smash, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:54:16",
+  "shots": [
+   "soak-smash-1.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": false,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 36.2,
+  "log": [
+   "1798048467 v0.1.0 screen read took over 3 s, answered without it",
+   "1798048483 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798048485 v0.1.0 GUARD: Lumi (pid 10128) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "soak-smash-2",
+  "title": "Smash, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:54:53",
+  "shots": [
+   "soak-smash-2.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": false,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 36.1,
+  "log": [
+   "1798048504 v0.1.0 screen read took over 3 s, answered without it",
+   "1798048521 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798048522 v0.1.0 GUARD: Lumi (pid 9152) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "soak-smash-3",
+  "title": "Smash, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:55:30",
+  "shots": [
+   "soak-smash-3.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": false,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 36.1,
+  "log": [
+   "1798048542 v0.1.0 screen read took over 3 s, answered without it",
+   "1798048558 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798048560 v0.1.0 GUARD: Lumi (pid 8576) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "soak-smash-4",
+  "title": "Smash, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:56:08",
+  "shots": [
+   "soak-smash-4.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": false,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 36.1,
+  "log": [
+   "1798048579 v0.1.0 screen read took over 3 s, answered without it",
+   "1798048596 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798048597 v0.1.0 GUARD: Lumi (pid 3088) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "soak-smash-5",
+  "title": "Smash, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:56:45",
+  "shots": [
+   "soak-smash-5.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": false,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 35.7,
+  "log": [
+   "1798048616 v0.1.0 screen read took over 3 s, answered without it",
+   "1798048634 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798048635 v0.1.0 GUARD: Lumi (pid 7448) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "soak-playtime-1",
+  "title": "Playtime, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:57:22",
+  "shots": [
+   "soak-playtime-1.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": true,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 34.7,
+  "log": []
+ },
+ {
+  "id": "soak-playtime-2",
+  "title": "Playtime, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:57:58",
+  "shots": [
+   "soak-playtime-2.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": true,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 34.6,
+  "log": []
+ },
+ {
+  "id": "soak-playtime-3",
+  "title": "Playtime, then stop with the shortcut",
+  "group": "soak",
+  "at": "01:58:34",
+  "shots": [
+   "soak-playtime-3.png"
+  ],
+  "said": null,
+  "checks": {
+   "started": true,
+   "stopped": true,
+   "answers after": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "4"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 34.6,
+  "log": []
+ }
+]
