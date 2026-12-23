@@ -43,6 +43,14 @@ def calendar_connect(r=None):
     L.press("#lumi-cal-url"); time.sleep(0.3); typ(ICS); L.btn("^Connect$")
     return L.until(lambda s: "Calendar" in s.get("panel", "") and "Only real events" in s.get("panel", "") or re.search("couldn't|error|wrong", s.get("panel", "")), 40, r["states"] if r else None)
 
+def fight(n):
+    x = ("left", "right")[n % 2]
+    down(x); time.sleep(0.45); keys("j", 0.06); time.sleep(0.12); keys("j", 0.06); up(x)
+    if n % 3 == 0: keys("up", 0.1)
+    keys("k", 0.5 if n % 4 == 0 else 0.08); time.sleep(0.15)
+    if n % 6 == 5: keys(str(1 + (n // 6) % 7))
+    if n % 8 == 7: keys("l", 0.1)
+
 # =============================== first day, looks, games ===============================
 def g_play():
     def intro(r):
@@ -97,13 +105,6 @@ def g_play():
                 time.sleep(2.5); r["shots"].append(shot(f"{name}-end")); r["states"].append(["end", L.state()])
             finally: r["video"] = v.stop(); close("playground")
         return go
-    def fight(n):
-        x = ("left", "right")[n % 2]
-        down(x); time.sleep(0.45); keys("j", 0.06); time.sleep(0.12); keys("j", 0.06); up(x)
-        if n % 3 == 0: keys("up", 0.1)
-        keys("k", 0.5 if n % 4 == 0 else 0.08); time.sleep(0.15)
-        if n % 6 == 5: keys(str(1 + (n // 6) % 7))
-        if n % 8 == 7: keys("l", 0.1)
     def fly(n):
         x = ("left", "up", "right", "down")[n % 4]; down(x); time.sleep(0.5); keys("j", 0.06); keys("k", 0.1); up(x)
         if n % 8 == 7: keys("l", 0.1)
@@ -126,6 +127,24 @@ def g_play():
         return go
     F("playtime", "Playtime on your windows", tray("lumi://playtime", "playtime", 18, True))
     F("smash", "Smash mode (pretend)", tray("lumi://smash", "smash", 20, False))
+
+def g_skip():
+    L.launch(); F("skip-intro", "Skip the intro", lambda r: L.onboard(r, skip=True))
+
+def g_soak():
+    """Does Lumi stay responsive when Smash and Playtime are stopped with the shortcut? No screen recording running."""
+    L.launch(); L.onboard()
+    def one(ev):
+        def go(r):
+            front(notepad("Lumi's playground\n" * 12, "lumi playground"), (260, 330, 700, 330))
+            L.js("e=>window.__TAURI_INTERNALS__.invoke('plugin:event|emit',{event:e,payload:null})", ev); time.sleep(2.5); r["checks"]["started"] = "game" in L.state(); time.sleep(18)
+            keys("ctrl+space"); time.sleep(3); r["checks"]["stopped"] = "game" not in L.state(); r["shots"].append(shot(r["id"])); close("playground"); time.sleep(8); L.say("what is 2+2"); r["checks"]["answers after"] = bool(L.until(bub("4"), 15, r["states"]))
+        return go
+    for n in range(1, 6): F(f"soak-smash-{n}", "Smash, then stop with the shortcut", one("lumi://smash"))
+    for n in range(1, 4): F(f"soak-playtime-{n}", "Playtime, then stop with the shortcut", one("lumi://playtime"))
+
+def g_play2():
+    L.launch(); L.onboard()
     def hunt(r):
         old = time.time() - 9 * 86400; t = Path(os.environ["TEMP"])
         (t / "old-app-cache").mkdir(exist_ok=True)
@@ -177,9 +196,9 @@ def g_everyday():
     A("open-app", "Open an app", "open notepad", done=lambda s: find("Notepad"), check=lambda: dict(windows=titles())); time.sleep(1)
     front(find("Notepad")); A("type", "Type for you", "type Hello from Lumi, typed for you", settle=1.5)
     A("app-chain", "Two steps in one request", "open notepad and type two jobs in one go", settle=5, check=lambda: dict(windows=titles())); close("Notepad"); time.sleep(1); ps("Stop-Process -Name notepad -Force -EA 0")
-    A("website", "Open a website", "go to wikipedia", done=lambda s: find("Wikipedia"), timeout=30, settle=4, check=lambda: dict(windows=titles()))
+    A("website", "Open a website", "go to wikipedia", done=lambda s: find("Wikipedia"), timeout=30, settle=9, check=lambda: dict(windows=titles()))
     A("search", "Search the web for you", "search wikipedia for merlion", settle=7, check=lambda: dict(windows=titles()))
-    A("maps", "Directions", "directions to changi airport from orchard road", settle=8, check=lambda: dict(windows=titles()))
+    A("maps", "Directions", "directions to changi airport from orchard road singapore", settle=8, check=lambda: dict(windows=titles()))
     ps("Stop-Process -Name msedge,chrome,firefox -Force -EA 0")
     b4 = vol(); A("volume", "Volume by words", "set volume to 30", settle=2, check=lambda: dict(before=b4, after=vol()))
     b5 = dark(); A("dark", "Change a Windows setting: dark mode", "turn on dark mode", settle=2.5, check=lambda: dict(before=b5, after=dark())); 
@@ -189,16 +208,20 @@ def g_everyday():
     A("remind", "Reminder", "remind me to drink water in 6 seconds", settle=0.6, after=lambda r: r["checks"].update(rang=bool(L.until(bub("drink water") if 0 else bub("⏰"), 20, r["states"]))))
     A("math", "Exact maths", "what is 17.5% of 2,340", timeout=8); A("units", "Unit conversion", "26.2 miles to km", timeout=8); A("money", "Currency (live rate)", "100 usd to sgd", timeout=12)
     A("weather", "Weather", "weather in singapore today", timeout=20, done=bub("°")); A("umbrella", "Do I need an umbrella", "do i need an umbrella tomorrow", timeout=20, done=lambda s: s.get("bubble") and "Checking" not in s["bubble"])
-    A("remember", "Remembers things you say", "my favourite food is laksa"); A("exam", "Remembers what's coming up", "I have an exam on Thursday"); A("memory", "See and delete what Lumi remembers", "show my memory", done=lambda s: "panel" in s)
+    A("remember", "Remembers things you say", "my favourite food is laksa"); A("exam", "Remembers what's coming up", "I have an exam on Monday"); A("memory", "See and delete what Lumi remembers", "show my memory", done=lambda s: "panel" in s)
     A("plan-add", "Daily plan: add", "add buy milk, call the bank and finish slides to my to-do list"); A("plan-done", "Daily plan: tick off", "I finished call the bank"); A("plan", "Daily plan: show", "what's on my to-do list", check=lambda: dict(file=[(str(p), p.read_text(errors="replace")) for p in (DOCS / "Lumi").glob("plan*")]))
     n1 = notepad("Report draft\n", "report draft"); subprocess.Popen(["explorer.exe", "ms-settings:about"]); wait_win("Settings"); time.sleep(1.5)
     A("side", "Windows side by side", "put notepad and settings side by side", settle=1.6, check=lambda: dict(rects={t: rect(h) for h, t in windows() if re.search("Notepad|Settings", t)}))
     A("focus", "Focus mode", "focus on notepad", settle=1.8, check=lambda: dict(minimised=[t for h, t in windows() if u.IsIconic(h)])); A("restore", "Bring my windows back", "bring my windows back", settle=1.8, check=lambda: dict(minimised=[t for h, t in windows() if u.IsIconic(h)]))
     A("close", "Close an app", "close settings", settle=2, check=lambda: dict(windows=titles())); close("Notepad"); ps("Stop-Process -Name notepad -Force -EA 0")
     A("folder", "Open a folder", "open my downloads", settle=2.5, check=lambda: dict(windows=titles())); close("Downloads")
+    os.startfile(str(DOCS / "phone bill november.pdf")); time.sleep(8); ps("Stop-Process -Name msedge -Force -EA 0")
     A("recent", "Open my last file", "open my last pdf", settle=5, check=lambda: dict(windows=titles())); ps("Stop-Process -Name msedge -Force -EA 0")
     A("find", "Find a file by name", "find phone bill", settle=5, check=lambda: dict(windows=titles())); ps("(New-Object -ComObject Shell.Application).Windows() | % { $_.Quit() }")
-    A("snip", "Screenshot tool", "take a screenshot", settle=3, check=lambda: dict(windows=titles())); keys("esc")
+    A("snip", "Screenshot tool", "take a screenshot", settle=3, check=lambda: dict(windows=titles())); keys("esc"); time.sleep(1); ps("Stop-Process -Name SnippingTool,ScreenClippingHost -Force -EA 0")
+
+def g_everyday2():
+    samples(); L.launch(); L.onboard()
     A("checkup", "PC check-up", "check my pc", done=pan("Checked in"), timeout=30); A("ram", "Speed up PC", "speed up my pc", done=bub("GB free|couldn't"), timeout=20)
     def err(r):
         subprocess.Popen(["explorer.exe"]); keys("win+r"); wait_win("^Run$", 6); typ("lumi-missing-program"); time.sleep(0.4); keys("enter"); h = wait_win("lumi-missing-program", 8); r["checks"]["real error box"] = bool(h)
@@ -222,7 +245,8 @@ def g_everyday():
     cp = lambda s: ps(f"Set-Clipboard -Value @'\n{s}\n'@")
     A("chart", "Chart numbers you copied", "chart this", before=lambda r: cp("Month\tSales\nJan\t120\nFeb\t150\nMar\t90\nApr\t210\nMay\t260"), settle=2.5, done=lambda s: True, timeout=8)
     A("spot", "Light pen spotlight", "spotlight this", before=lambda r: front(notepad("The light pen draws on top of your real screen.\n" * 6, "light pen"), (120, 120, 620, 320)), done=lambda s: True, settle=2); close("light pen")
-    A("mag", "Magnifier", "turn on magnifier", settle=3); L.say("magnifier off"); time.sleep(2); ps("Stop-Process -Name Magnify -Force -EA 0")
+    A("mag", "Magnifier", "turn on magnifier", settle=3); 
+    A("mag-off", "Magnifier off", "magnifier off", settle=2); ps("Stop-Process -Name Magnify -Force -EA 0")
     A("read", "Read aloud", "read this aloud", before=lambda r: (front(notepad("Lumi can read this sentence out loud.", "read me")), keys("ctrl+a")), settle=1.2, check=lambda: dict(speaking=L.js("()=>speechSynthesis.speaking||speechSynthesis.pending"), voices=L.js("()=>speechSynthesis.getVoices().length"))); close("read me")
     def rec(r):
         h = notepad("recipe test", "recipe pad"); r["said"] = "watch me"; r["input"] = L.say("watch me"); L.until(lambda s: "Recording" in s.get("panel", "") or "couldn't" in s.get("bubble", ""), 8, r["states"]); front(h); x, y, w, hh = rect(h)

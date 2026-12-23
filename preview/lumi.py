@@ -94,7 +94,7 @@ class Video:
         return s.name
 
 STATE = r"""()=>{const vis=e=>{for(let x=e;x&&x!==document.documentElement;x=x.parentElement){const s=getComputedStyle(x);if(s.display=='none'||s.visibility=='hidden'||+s.opacity<0.05)return false}const r=e.getBoundingClientRect();return r.width>4&&r.height>4};
-const o={};for(const [n,q] of Object.entries({bubble:'.bubble.show',ask:'.askbar.show',panel:'.jp.on',board:'.lb',tracker:'.tk',hub:'.hub.show',dress:'.wardrobe.show:not(.hub)',pill:'.pill.show',cmd:'.cmd-bar',hud:'.hero-hud',game:'.game-bar',privacy:'.privacy-pill',cine:'.cine-cap',star:'.cine-star',capsule:'.cine-capsule.knock',gift:'.gift',memory:'.memory',shard:'.shard',rank:'.rk-cap',reveal:'.reveal'})){
+const o={};for(const [n,q] of Object.entries({bubble:'.bubble.show',ask:'.askbar.show',panel:'.jp.on',board:'.lb',tracker:'.tk',hub:'.hub.show',dress:'.wardrobe.show:not(.hub)',pill:'.pill.show',cmd:'.cmd-bar.on',hud:'.hero-hud',game:'.game-bar',privacy:'.privacy-pill',cine:'.cine-cap',star:'.cine-star',capsule:'.cine-capsule.knock',gift:'.gift',memory:'.memory',shard:'.shard',rank:'.rk-cap',reveal:'.reveal'})){
 const e=[...document.querySelectorAll(q)].find(vis);if(e)o[n]=(e.innerText||'(shown)').trim().slice(0,1500)}return o}"""
 RECT = r"""([sel,rx])=>{const vis=e=>{for(let x=e;x&&x!==document.documentElement;x=x.parentElement){const s=getComputedStyle(x);if(s.display=='none'||s.visibility=='hidden')return false}const r=e.getBoundingClientRect();return r.width>3&&r.height>3};
 const e=[...document.querySelectorAll(sel)].filter(vis).find(e=>!rx||new RegExp(rx,'i').test(e.innerText||e.title||e.value||''));if(!e)return null;e.scrollIntoView&&e.closest('.wd-body,.jp-b')&&e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),d=devicePixelRatio;return [(screenX+r.left+r.width/2)*d,(screenY+r.top+r.height/2)*d,(e.innerText||'').trim()]}"""
@@ -103,6 +103,10 @@ class Lumi:
     def __init__(s, group):
         s.group, s.recs, s.pw, s.page = group, [], None, None
     def launch(s, wait=60):
+        # tidy desktop: the test PC's own console window is not part of the preview
+        for h, t in windows():
+            if t not in ("Program Manager", "Lumi"): u.ShowWindow(h, 6)
+        time.sleep(0.6)
         subprocess.Popen([EXE], cwd=os.path.dirname(EXE)); s.attach(wait)
     def attach(s, wait=60):
         if s.pw: 
@@ -120,8 +124,13 @@ class Lumi:
     def state(s):
         for _ in range(3):
             try: return s.page.evaluate(STATE)
-            except Exception as x: last = x; time.sleep(1)
+            except Exception as x:
+                last = x; time.sleep(1)
+                if "closed" in str(x).lower(): s.attach(40)
         raise last
+    def log(s):
+        f = Path(LAD) / "app.lumi.buddy/logs/lumi.log"
+        return f.read_text(errors="replace").splitlines() if f.exists() else []
     def js(s, code, *a): return s.page.evaluate(code, *a)
     def at(s, sel, rx=""): return s.page.evaluate(RECT, [sel, rx])
     def press(s, sel, rx="", wait=8, right=False):
@@ -172,13 +181,15 @@ class Lumi:
             time.sleep(0.4)
     def feature(s, fid, title, fn):
         r = dict(id=fid, title=title, group=s.group, at=time.strftime("%H:%M:%S"), shots=[], said=None, checks={}, states=[])
-        t0 = time.time(); print(f"--- {fid}: {title}", flush=True)
+        t0 = time.time(); print(f"--- {fid}: {title}", flush=True); seen = len(s.log())
+        try: s.state()
+        except Exception as x: print("not reachable:", x)
         try: fn(r); r["error"] = None
         except Exception as x:
             r["error"] = f"{type(x).__name__}: {x}"[:600]; traceback.print_exc()
             try: r["shots"].append(shot(f"{fid}-error"))
             except Exception: pass
-        r["secs"] = round(time.time() - t0, 1)
+        r["secs"] = round(time.time() - t0, 1); r["log"] = s.log()[seen:]
         s.recs.append(r); print(json.dumps({k_: r[k_] for k_ in ("id", "said", "checks", "error", "secs")}, ensure_ascii=False), flush=True)
         for t, st in r["states"][-2:]: print("   ", t, json.dumps(st, ensure_ascii=False)[:500], flush=True)
         (OUT / f"report-{s.group}.json").write_text(json.dumps(s.recs, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -197,11 +208,16 @@ class Lumi:
                 after(r); r["shots"].append(shot(f"{fid}-2")); r["states"].append(["after", s.state()])
             if check: r["checks"].update(check())
         s.feature(fid, title, go)
-    def onboard(s, r=None, skip=True, brain=False):
+    def onboard(s, r=None, skip=False, brain=False):
         r = r if r is not None else dict(states=[], shots=[])
-        g = s.group
+        g = s.group; r.setdefault("checks", {})
         s.until(lambda x: "cine" in x or s.at(".cine-skip"), 40, r["states"])
-        if skip: s.press(".cine-skip")
+        if skip:
+            time.sleep(1.5); r["shots"].append(shot(f"{g}-skip-before")); a = s.at(".cine-skip")
+            r["checks"]["what is under the Skip button"] = s.js("()=>{const b=document.querySelector('.cine-skip').getBoundingClientRect();return document.elementsFromPoint(b.left+b.width/2,b.top+b.height/2).slice(0,4).map(e=>e.tagName+'.'+(e.className.baseVal??e.className))}")
+            click(a[0], a[1]); time.sleep(3); r["shots"].append(shot(f"{g}-skip-after")); st = s.state(); r["states"].append(["3 s after clicking Skip", st])
+            r["checks"]["intro skipped"] = not s.at(".cine-skip"); r["checks"]["ask bar opened instead"] = "ask" in st
+            if "ask" in st: keys("esc")
         else:
             time.sleep(4); r["shots"].append(shot(f"{g}-intro-1"))
             if s.until(lambda x: "star" in x, 45, r["states"]):
@@ -213,7 +229,10 @@ class Lumi:
             if s.until(lambda x: "capsule" in x, 40, r["states"]):
                 time.sleep(1); r["shots"].append(shot(f"{g}-intro-capsule")); s.press(".cine-capsule.knock")
         s.until(lambda x: s.at(".bubble-input"), 45, r["states"]); time.sleep(0.6)
-        r["shots"].append(shot(f"{g}-first-name")); keys("enter")
+        r["shots"].append(shot(f"{g}-first-name")); keys("enter"); time.sleep(0.4)
+        for _ in range(3):
+            if not s.at(".bubble-input"): break
+            s.press(".bubble-input", wait=2); time.sleep(0.3); keys("enter"); time.sleep(0.8)
         time.sleep(1.5); r["shots"].append(shot(f"{g}-first-neon"))
         s.until(lambda x: "dress" in x, 25, r["states"]); time.sleep(1); r["shots"].append(shot(f"{g}-first-dress"))
         s.press(".wardrobe.show .wd-x"); time.sleep(0.8)
