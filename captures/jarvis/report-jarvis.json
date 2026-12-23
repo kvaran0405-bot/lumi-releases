@@ -1,0 +1,1386 @@
+[
+ {
+  "id": "cal",
+  "title": "calendar connect",
+  "group": "jarvis",
+  "at": "02:13:05",
+  "shots": [
+   "jarvis-connections.png",
+   "jarvis-calendar-setup.png"
+  ],
+  "said": null,
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Connect your calendar once and I'll answer from it, from anywhere.",
+     "panel": "Connect your calendar\nOne-time setup, about 1 minute\nLumi reads your calendar through its private address (read-only). Google Calendar:\nTap Open Google Calendar settings.\nOn the left, click your calendar's name, then scroll to Integrate calendar.\nCopy Secret address in iCal format and paste it below.\nOutlook: Settings, Calendar, Shared calendars, Publish a calendar, copy the ICS link.\nChecking the link…\nOpen Google Calendar settings\nConnect\nClose"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 24 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
+    }
+   ],
+   [
+    6.1,
+    {
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 24 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 46.8,
+  "log": []
+ },
+ {
+  "id": "j1-run1",
+  "title": "Open Notepad",
+  "group": "jarvis",
+  "at": "02:13:53",
+  "shots": [
+   "j1-run1-1.png"
+  ],
+  "said": "open notepad",
+  "checks": {
+   "opened": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Opening notepad!",
+     "cmd": "Lumi has taken command of your laptop\n· Opening notepad\n■ Stop"
+    }
+   ],
+   [
+    0.5,
+    {
+     "bubble": "Opening notepad!",
+     "pill": "✦ +20 Sparks! 8 more things to discover.",
+     "cmd": "Lumi has taken command of your laptop\n· Opening notepad\n■ Stop"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Opening notepad!",
+     "pill": "✦ +20 Sparks! 8 more things to discover."
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 3.7,
+  "log": []
+ },
+ {
+  "id": "j2-run1",
+  "title": "Play lofi on YouTube",
+  "group": "jarvis",
+  "at": "02:13:59",
+  "shots": [
+   "j2-run1-1.png"
+  ],
+  "said": "play lofi on youtube",
+  "checks": {
+   "windows": [
+    "christmas lofi 🎄 8 hours of cozy holiday music - YouTube - Profile 1 - Microsoft​ Edge",
+    "app.lumi.buddy-siw",
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Playing \"lofi\" on YouTube!",
+     "cmd": "Lumi has taken command of your laptop\n· Playing \"lofi\" on YouTube\n■ Stop"
+    }
+   ],
+   [
+    2.9,
+    {
+     "bubble": "budget 2026.xlsx is here. Want me to open it?\nOpen it\nShow me where\nNot now\nDon't ask again"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "budget 2026.xlsx is here. Want me to open it?\nOpen it\nShow me where\nNot now\nDon't ask again"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 14.1,
+  "log": []
+ },
+ {
+  "id": "j3-run1",
+  "title": "What's on my calendar today",
+  "group": "jarvis",
+  "at": "02:14:15",
+  "shots": [
+   "j3-run1-1.png"
+  ],
+  "said": "what's on my calendar today",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 29 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 29 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 2.7,
+  "log": []
+ },
+ {
+  "id": "j4-run1",
+  "title": "Explain how volcanoes work",
+  "group": "jarvis",
+  "at": "02:14:19",
+  "shots": [
+   "j4-run1.png"
+  ],
+  "said": "explain how volcanoes work",
+  "checks": {},
+  "states": [
+   [
+    0.9,
+    {}
+   ],
+   [
+    1.9,
+    {
+     "board": "Volcanoes\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    9.9,
+    {
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    11.9,
+    {
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    13.0,
+    {
+     "bubble": "Ooh, a present just landed! Click it!",
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    14.0,
+    {
+     "bubble": "Ooh, a present just landed! Click it!",
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\n🌋 What is a volcano? · A volcano is like a natural chimney that lets hot lava, ash, and gas come up from deep inside the Earth.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    18.0,
+    {
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\n🌋 What is a volcano? · A volcano is like a natural chimney that lets hot lava, ash, and gas come up from deep inside the Earth.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    23.0,
+    {
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\n🌍 Where do volcanoes form? · They usually happen where tectonic plates move, like at underwater ridges or hotspots.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    28.1,
+    {
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do volcano\n⚠️\nHow do they diff\nClip: Buszmail · CC BY-SA 4.0 · Wikimedia Commons\n⚠️ How do they differ? · Volcanoes from spreading plates are usually calm, but those from colliding plates erupt violently.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    35.1,
+    {
+     "board": "Volcano Basics\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do volcano\n⚠️\nHow do they diff\nClip: Buszmail · CC BY-SA 4.0 · Wikimedia Commons\nSo: Volcanoes are natural vents that let Earth's hot stuff come up, and they form where plates are moving or stretching.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "video": "j4-volcano-run1.mp4",
+  "error": null,
+  "secs": 40.3,
+  "log": []
+ },
+ {
+  "id": "j5-run1",
+  "title": "Find my newest PDF",
+  "group": "jarvis",
+  "at": "02:15:00",
+  "shots": [
+   "j5-run1-1.png"
+  ],
+  "said": "find my newest pdf",
+  "checks": {
+   "windows": [
+    "app.lumi.buddy-siw",
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "Find newest pdf\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n✱\nSearch\nPause\nCancel",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.8,
+    {
+     "bubble": "Found 1. The newest is newest one.pdf.",
+     "panel": "Find newest pdf\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 609 ms\nName\tChanged\tWhere\nnewest one.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Downloads\\newest one.pdf\nOpen newest one.pdf\nShow in folder\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "panel": "Find newest pdf\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 609 ms\nName\tChanged\tWhere\nnewest one.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Downloads\\newest one.pdf\nOpen newest one.pdf\nShow in folder\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 8.5,
+  "log": []
+ },
+ {
+  "id": "j6-run1",
+  "title": "Tidy my Downloads (preview only)",
+  "group": "jarvis",
+  "at": "02:15:11",
+  "shots": [
+   "j6-run1-1.png"
+  ],
+  "said": "tidy my downloads",
+  "checks": {
+   "nothing_moved": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\nnewest one.pdf\tchanged in the last 5 minutes\nOK, do it\nCancel",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\nnewest one.pdf\tchanged in the last 5 minutes\nOK, do it\nCancel",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 2.6,
+  "log": []
+ },
+ {
+  "id": "j7-run1",
+  "title": "Check up my PC",
+  "group": "jarvis",
+  "at": "02:15:15",
+  "shots": [
+   "j7-run1-1.png"
+  ],
+  "said": "check up my pc",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Stopped. Nothing else will happen.",
+     "panel": "Laptop check-up\non this PC\nChecking memory, disk, startup apps and updates…\nLooking…\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "panel": "Laptop check-up\non this PC\nChecked in 200 ms\n🟡 328 MB of old temp files\n89 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 38% used\n9.9 GB free.\n🟢 25 GB free on C:\n2 startup apps · up 0 h · 9.9 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "panel": "Laptop check-up\non this PC\nChecked in 200 ms\n🟡 328 MB of old temp files\n89 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 38% used\n9.9 GB free.\n🟢 25 GB free on C:\n2 startup apps · up 0 h · 9.9 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 3.0,
+  "log": []
+ },
+ {
+  "id": "j8-run1",
+  "title": "Sort photos into folders by date (demo photos)",
+  "group": "jarvis",
+  "at": "02:15:20",
+  "shots": [
+   "j8-run1-working.png",
+   "j8-run1-done.png",
+   "j8-run1-details.png"
+  ],
+  "said": "sort these photos into folders by date",
+  "checks": {
+   "files": {
+    "Wedding photos": 120,
+    "Wedding photos (sorted by date)": 120
+   },
+   "undo": "Undo",
+   "after undo": {
+    "Wedding photos": 120
+   }
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n0 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.8,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n27 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n57 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.8,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n89 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.2,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n102 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.6,
+    {
+     "bubble": "Done, with a few to check. 112 sorted into 3 date folders · 8 need a date check. Originals untouched.",
+     "tracker": "✓! Complete with issues\n112 of 120 sorted\ntook 0:02\n112 sorted into 3 date folders · 8 need a date check\nOpen sorted folders\nSee what changed\nUndo\nClose\nComplete with issues. 112 sorted into 3 date folders · 8 need a date check",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 16.2,
+  "log": []
+ },
+ {
+  "id": "j9-run1",
+  "title": "Make a stock sheet import-ready (demo sheet)",
+  "group": "jarvis",
+  "at": "02:15:37",
+  "shots": [
+   "j9-run1-preview.png",
+   "j9-run1-done.png"
+  ],
+  "said": "make this import-ready for DecorStock",
+  "checks": {
+   "original_unchanged": true,
+   "made": [
+    "stock-sheet - DecorStock TEST import.csv"
+   ],
+   "after undo": []
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n⏸\nPreview changes\n○\nWrite the import-ready copy\n○\nRead it back and check\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears under 2 SKUs (PLT-3 row 16, PLT-4 row 17). Kept all; check they are really different items.\nVALUES TIDIED (19)\nRow\tField\tFrom\tTo\n2\tpro",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.0,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✱\nWrite the import-ready copy\n○\nRead it back and check\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears under 2 SKUs (PLT-3 row 16, PLT-4 row 17). Kept all; check they are really different items.\nVALUES TIDIED (19)\nRow\tFi",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Done! 7 rows are ready, 10 need you. The original is untouched.",
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✓\nWrite the import-ready copy\nC:\\Users\\runneradmin\\Documents\\stock-sheet - DecorStock TEST import.csv\n✓\nRead it back and check\n7 rows match the format; original unchanged\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears u",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    7.3,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✓\nWrite the import-ready copy\nC:\\Users\\runneradmin\\Documents\\stock-sheet - DecorStock TEST import.csv\n✓\nRead it back and check\n7 rows match the format; original unchanged\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears u",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": false,
+  "error": null,
+  "secs": 48.4,
+  "log": []
+ },
+ {
+  "id": "j1-run2",
+  "title": "Open Notepad",
+  "group": "jarvis",
+  "at": "02:16:27",
+  "shots": [
+   "j1-run2-1.png"
+  ],
+  "said": "open notepad",
+  "checks": {
+   "opened": true
+  },
+  "states": [
+   [
+    0.1,
+    {
+     "bubble": "Opening notepad!",
+     "cmd": "Lumi has taken command of your laptop\n· Opening notepad\n■ Stop",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Opening notepad!",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 3.3,
+  "log": []
+ },
+ {
+  "id": "j2-run2",
+  "title": "Play lofi on YouTube",
+  "group": "jarvis",
+  "at": "02:16:32",
+  "shots": [
+   "j2-run2-1.png"
+  ],
+  "said": "play lofi on youtube",
+  "checks": {
+   "windows": [
+    "christmas lofi 🎄 8 hours of cozy holiday music - YouTube and 1 more page - Profile 1 - Microsoft​ Edge",
+    "app.lumi.buddy-siw",
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Playing \"lofi\" on YouTube!",
+     "cmd": "Lumi has taken command of your laptop\n· Playing \"lofi\" on YouTube\n■ Stop",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    2.2,
+    {
+     "bubble": "Playing \"lofi\" on YouTube!",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 13.3,
+  "log": []
+ },
+ {
+  "id": "j3-run2",
+  "title": "What's on my calendar today",
+  "group": "jarvis",
+  "at": "02:16:47",
+  "shots": [
+   "j3-run2-1.png"
+  ],
+  "said": "what's on my calendar today",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 34 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 34 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 2.7,
+  "log": []
+ },
+ {
+  "id": "j4-run2",
+  "title": "Explain how volcanoes work",
+  "group": "jarvis",
+  "at": "02:16:51",
+  "shots": [
+   "j4-run2.png"
+  ],
+  "said": "explain how volcanoes work",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "board": "Volcanoes\nFinding a real photo…\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.0,
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "board": "Volcanoes: Earth's Fireworks\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    2.0,
+    {
+     "board": "Volcanoes: Earth's Fireworks\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    4.0,
+    {
+     "board": "Volcanoes: Earth's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\n🌋 What is a volcano? · A volcano is a hole in the Earth’s crust where hot lava, ash, and gases come out.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    12.1,
+    {
+     "board": "Volcanoes: Earth's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do they fo\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\n🌍 Where do they form? · They usually appear where tectonic plates move apart or crash together.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    17.1,
+    {
+     "board": "Volcanoes: Earth's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do they fo\n🔥\nHow do they grow\nClip: Buszmail · CC BY-SA 4.0 · Wikimedia Commons\n🔥 How do they grow? · Some are quiet, like a slow leak; others explode like a volcano in a movie.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    23.1,
+    {
+     "board": "Volcanoes: Earth's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do they fo\n🔥\nHow do they grow\nClip: Buszmail · CC BY-SA 4.0 · Wikimedia Commons\nSo: Volcanoes are natural forces that shape our planet, and they can be quiet or explosive, depending on how the Earth’s plates move.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "video": "j4-volcano-run2.mp4",
+  "error": null,
+  "secs": 27.3,
+  "log": []
+ },
+ {
+  "id": "j5-run2",
+  "title": "Find my newest PDF",
+  "group": "jarvis",
+  "at": "02:17:19",
+  "shots": [
+   "j5-run2-1.png"
+  ],
+  "said": "find my newest pdf",
+  "checks": {
+   "windows": [
+    "app.lumi.buddy-siw",
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Found 1. The newest is newest one.pdf.",
+     "panel": "Find newest pdf\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 13 ms\nName\tChanged\tWhere\nnewest one.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Downloads\\newest one.pdf\nOpen newest one.pdf\nShow in folder\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "panel": "Find newest pdf\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 13 ms\nName\tChanged\tWhere\nnewest one.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Downloads\\newest one.pdf\nOpen newest one.pdf\nShow in folder\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 7.3,
+  "log": []
+ },
+ {
+  "id": "j6-run2",
+  "title": "Tidy my Downloads (preview only)",
+  "group": "jarvis",
+  "at": "02:17:28",
+  "shots": [
+   "j6-run2-1.png"
+  ],
+  "said": "tidy my downloads",
+  "checks": {
+   "nothing_moved": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\nnewest one.pdf\tchanged in the last 5 minutes\nOK, do it\nCancel",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\nnewest one.pdf\tchanged in the last 5 minutes\nOK, do it\nCancel",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 2.2,
+  "log": []
+ },
+ {
+  "id": "j7-run2",
+  "title": "Check up my PC",
+  "group": "jarvis",
+  "at": "02:17:32",
+  "shots": [
+   "j7-run2-1.png"
+  ],
+  "said": "check up my pc",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "panel": "Laptop check-up\non this PC\nChecked in 44 ms\n🟡 328 MB of old temp files\n89 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 38% used\n9.9 GB free.\n🟢 25 GB free on C:\n2 startup apps · up 0 h · 9.9 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "panel": "Laptop check-up\non this PC\nChecked in 44 ms\n🟡 328 MB of old temp files\n89 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 38% used\n9.9 GB free.\n🟢 25 GB free on C:\n2 startup apps · up 0 h · 9.9 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 2.1,
+  "log": []
+ },
+ {
+  "id": "j8-run2",
+  "title": "Sort photos into folders by date (demo photos)",
+  "group": "jarvis",
+  "at": "02:17:35",
+  "shots": [
+   "j8-run2-working.png",
+   "j8-run2-done.png",
+   "j8-run2-details.png"
+  ],
+  "said": "sort these photos into folders by date",
+  "checks": {
+   "files": {
+    "Wedding photos": 120,
+    "Wedding photos (sorted by date)": 120
+   },
+   "undo": "Undo",
+   "after undo": {
+    "Wedding photos": 120
+   }
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n0 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n15 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.0,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n33 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n68 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.8,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n85 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.2,
+    {
+     "bubble": "Done, with a few to check. 112 sorted into 3 date folders · 8 need a date check. Originals untouched.",
+     "tracker": "✓! Complete with issues\n112 of 120 sorted\ntook 0:01\n112 sorted into 3 date folders · 8 need a date check\nOpen sorted folders\nSee what changed\nUndo\nClose\nComplete with issues. 112 sorted into 3 date folders · 8 need a date check",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 15.3,
+  "log": []
+ },
+ {
+  "id": "j9-run2",
+  "title": "Make a stock sheet import-ready (demo sheet)",
+  "group": "jarvis",
+  "at": "02:17:52",
+  "shots": [
+   "j9-run2-preview.png",
+   "j9-run2-done.png"
+  ],
+  "said": "make this import-ready for DecorStock",
+  "checks": {
+   "original_unchanged": true,
+   "made": [
+    "stock-sheet - DecorStock TEST import.csv"
+   ],
+   "after undo": []
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n⏸\nPreview changes\n○\nWrite the import-ready copy\n○\nRead it back and check\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears under 2 SKUs (PLT-3 row 16, PLT-4 row 17). Kept all; check they are really different items.\nVALUES TIDIED (19)\nRow\tField\tFrom\tTo\n2\tpro",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.0,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✱\nWrite the import-ready copy\n○\nRead it back and check\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears under 2 SKUs (PLT-3 row 16, PLT-4 row 17). Kept all; check they are really different items.\nVALUES TIDIED (19)\nRow\tFi",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Done! 7 rows are ready, 10 need you. The original is untouched.",
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✓\nWrite the import-ready copy\nC:\\Users\\runneradmin\\Documents\\stock-sheet - DecorStock TEST import.csv\n✓\nRead it back and check\n7 rows match the format; original unchanged\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears u",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    7.3,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✓\nWrite the import-ready copy\nC:\\Users\\runneradmin\\Documents\\stock-sheet - DecorStock TEST import.csv\n✓\nRead it back and check\n7 rows match the format; original unchanged\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears u",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": false,
+  "error": null,
+  "secs": 48.4,
+  "log": []
+ },
+ {
+  "id": "j1-run3",
+  "title": "Open Notepad",
+  "group": "jarvis",
+  "at": "02:18:41",
+  "shots": [
+   "j1-run3-1.png"
+  ],
+  "said": "open notepad",
+  "checks": {
+   "opened": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Opening notepad!",
+     "cmd": "Lumi has taken command of your laptop\n· Opening notepad\n■ Stop",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "💖 Bond level 3: Pals! My heart core feels brighter.",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 3.3,
+  "log": []
+ },
+ {
+  "id": "j2-run3",
+  "title": "Play lofi on YouTube",
+  "group": "jarvis",
+  "at": "02:18:46",
+  "shots": [
+   "j2-run3-1.png"
+  ],
+  "said": "play lofi on youtube",
+  "checks": {
+   "windows": [
+    "Restore pages",
+    "christmas lofi 🎄 8 hours of cozy holiday music - YouTube - Profile 1 - Microsoft​ Edge",
+    "app.lumi.buddy-siw",
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Playing \"lofi\" on YouTube!",
+     "cmd": "Lumi has taken command of your laptop\n· Playing \"lofi\" on YouTube\n■ Stop",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    2.3,
+    {
+     "bubble": "Playing \"lofi\" on YouTube!",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 13.4,
+  "log": []
+ },
+ {
+  "id": "j3-run3",
+  "title": "What's on my calendar today",
+  "group": "jarvis",
+  "at": "02:19:01",
+  "shots": [
+   "j3-run3-1.png"
+  ],
+  "said": "what's on my calendar today",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "Your calendar\nread-only\nReading your calendar…\nReading…\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 226 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 226 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 3.2,
+  "log": []
+ },
+ {
+  "id": "j4-run3",
+  "title": "Explain how volcanoes work",
+  "group": "jarvis",
+  "at": "02:19:06",
+  "shots": [
+   "j4-run3.png"
+  ],
+  "said": "explain how volcanoes work",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "1 thing today: \"Christmas Eve\" (all day).",
+     "board": "Volcanoes\nFinding a real photo…\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.0,
+    {
+     "board": "Volcanoes\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    2.0,
+    {
+     "board": "Volcanoes: Nature's Fireworks\nFacts: Wikipedia · Volcano\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    7.1,
+    {
+     "board": "Volcanoes: Nature's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\n🌋 What is a volcano? · A volcano is like a natural tunnel in the Earth's crust that lets hot lava, ash, and gases come up from deep underground.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    16.1,
+    {
+     "board": "Volcanoes: Nature's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do they fo\nPhoto: Taro Taylor edit by Richard Bartz · CC BY 2.0 · Wikimedia Commons\n🌍 Where do they form? · Volcanoes usually appear where tectonic plates move—either apart or together.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    21.2,
+    {
+     "board": "Volcanoes: Nature's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do they fo\n⚠️\nHow do they diff\nClip: Buszmail · CC BY-SA 4.0 · Wikimedia Commons\n⚠️ How do they differ? · Some volcanoes spew gently, like a slow simmer, while others blast like a wild storm.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    28.2,
+    {
+     "board": "Volcanoes: Nature's Fireworks\nFacts: Wikipedia · Volcano\n🌋\nWhat is a volcan\n🌍\nWhere do they fo\n⚠️\nHow do they diff\nClip: Buszmail · CC BY-SA 4.0 · Wikimedia Commons\nSo: Volcanoes are natural powerhouses that shape our planet, and they come from the Earth’s deep, moving plates.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "video": "j4-volcano-run3.mp4",
+  "error": null,
+  "secs": 31.9,
+  "log": []
+ },
+ {
+  "id": "j5-run3",
+  "title": "Find my newest PDF",
+  "group": "jarvis",
+  "at": "02:19:39",
+  "shots": [
+   "j5-run3-1.png"
+  ],
+  "said": "find my newest pdf",
+  "checks": {
+   "windows": [
+    "app.lumi.buddy-siw",
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Found 1. The newest is newest one.pdf.",
+     "panel": "Find newest pdf\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 15 ms\nName\tChanged\tWhere\nnewest one.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Downloads\\newest one.pdf\nOpen newest one.pdf\nShow in folder\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "panel": "Find newest pdf\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 15 ms\nName\tChanged\tWhere\nnewest one.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Downloads\\newest one.pdf\nOpen newest one.pdf\nShow in folder\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 7.7,
+  "log": []
+ },
+ {
+  "id": "j6-run3",
+  "title": "Tidy my Downloads (preview only)",
+  "group": "jarvis",
+  "at": "02:19:48",
+  "shots": [
+   "j6-run3-1.png"
+  ],
+  "said": "tidy my downloads",
+  "checks": {
+   "nothing_moved": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n9 change(s) planned\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 3 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (9)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnewest one.pdf\tDocuments\\newest one.pdf\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nOK, do it\nCancel",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n9 change(s) planned\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 3 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (9)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnewest one.pdf\tDocuments\\newest one.pdf\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nOK, do it\nCancel",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 2.6,
+  "log": []
+ },
+ {
+  "id": "j7-run3",
+  "title": "Check up my PC",
+  "group": "jarvis",
+  "at": "02:19:53",
+  "shots": [
+   "j7-run3-1.png"
+  ],
+  "said": "check up my pc",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "Laptop check-up\non this PC\nChecked in 70 ms\n🟡 328 MB of old temp files\n115 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 39% used\n9.8 GB free.\n🟢 25 GB free on C:\n2 startup apps · up 0 h · 9.8 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "panel": "Laptop check-up\non this PC\nChecked in 70 ms\n🟡 328 MB of old temp files\n115 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 39% used\n9.8 GB free.\n🟢 25 GB free on C:\n2 startup apps · up 0 h · 9.8 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 2.6,
+  "log": []
+ },
+ {
+  "id": "j8-run3",
+  "title": "Sort photos into folders by date (demo photos)",
+  "group": "jarvis",
+  "at": "02:19:57",
+  "shots": [
+   "j8-run3-working.png",
+   "j8-run3-done.png",
+   "j8-run3-details.png"
+  ],
+  "said": "sort these photos into folders by date",
+  "checks": {
+   "files": {
+    "Wedding photos": 120,
+    "Wedding photos (sorted by date)": 120
+   },
+   "undo": "Undo",
+   "after undo": {
+    "Wedding photos": 120
+   }
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n0 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n9 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.0,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n16 of 120 sorted\n0:00\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n32 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.8,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n38 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.2,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n60 of 120 sorted\n0:01\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.6,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n81 of 120 sorted\n0:02\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    2.0,
+    {
+     "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
+     "tracker": "● Working\n91 of 120 sorted\n0:02\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    2.5,
+    {
+     "tracker": "● Working\n109 of 120 sorted\n0:03\nPause\nStop\nDetails\nWorking. 0 of 120 sorted",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    2.9,
+    {
+     "bubble": "Done, with a few to check. 112 sorted into 3 date folders · 8 need a date check. Originals untouched.",
+     "tracker": "✓! Complete with issues\n112 of 120 sorted\ntook 0:03\n112 sorted into 3 date folders · 8 need a date check\nOpen sorted folders\nSee what changed\nUndo\nClose\nComplete with issues. 112 sorted into 3 date folders · 8 need a date check",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 17.1,
+  "log": []
+ },
+ {
+  "id": "j9-run3",
+  "title": "Make a stock sheet import-ready (demo sheet)",
+  "group": "jarvis",
+  "at": "02:20:15",
+  "shots": [
+   "j9-run3-preview.png",
+   "j9-run3-done.png"
+  ],
+  "said": "make this import-ready for DecorStock",
+  "checks": {
+   "original_unchanged": true,
+   "made": [
+    "stock-sheet - DecorStock TEST import.csv"
+   ],
+   "after undo": []
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n⏸\nPreview changes\n○\nWrite the import-ready copy\n○\nRead it back and check\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears under 2 SKUs (PLT-3 row 16, PLT-4 row 17). Kept all; check they are really different items.\nVALUES TIDIED (19)\nRow\tField\tFrom\tTo\n2\tpro",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.0,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✱\nWrite the import-ready copy\n○\nRead it back and check\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears under 2 SKUs (PLT-3 row 16, PLT-4 row 17). Kept all; check they are really different items.\nVALUES TIDIED (19)\nRow\tFi",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Done! 7 rows are ready, 10 need you. The original is untouched.",
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✓\nWrite the import-ready copy\nC:\\Users\\runneradmin\\Documents\\stock-sheet - DecorStock TEST import.csv\n✓\nRead it back and check\n7 rows match the format; original unchanged\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears u",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    7.3,
+    {
+     "panel": "stock-sheet.csv → DecorStock import\nTEST FORMAT\nthe sheet open in \"stock-sheet.csv - Notepad\"\n✓\nRead the sheet\n18 rows, 0.8 KB\n✓\nMatch columns\nsku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\n✓\nClean values and check duplicates\n7 ready, 10 need you, 0 left out, 1 exact repeat(s)\n✓\nPreview changes\n19 values tidied\n✓\nWrite the import-ready copy\nC:\\Users\\runneradmin\\Documents\\stock-sheet - DecorStock TEST import.csv\n✓\nRead it back and check\n7 rows match the format; original unchanged\nTest format made by Lumi. DecorStock's real import template was not available, so this copy is not proven to import into DecorStock.\nSUMMARY\n7 of 18 rows ready · 10 need you · 0 left out · 1 exact repeat(s) dropped\nColumns: sku ← Item Code, product_name ← Product Name, quantity_on_hand ← Qty, unit_cost ← Unit Price, location ← Bin, condition ← Condition\nROWS THAT NEED YOU (NOT IN THE COPY)\nRow\tSKU\tWhy\n5\tLMP-11\tquantity is blank\n9\tRUG-3\tquantity \"1.5\" is not a whole number\n10\tRUG-4\tcost \"12,50\" uses a comma; can't tell if it is a decimal\n11\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n12\tFRM-1\tSKU FRM-1 appears on rows 11, 12 with different quantity_on_hand; not merged\n13\tCND 9\tsku \"CND 9\" has spaces inside\n14\tTRY-2\tnegative quantity \"-2\"\n15\tBSK-8\tunknown condition \"Gently used\"\n18\tCLK-1\t\"1.200\" could be 1200 or a decimal\n19\t—\tsku is blank\nWORTH A LOOK\n• \"Ceramic Planter\" appears u",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": false,
+  "error": null,
+  "secs": 49.2,
+  "log": []
+ }
+]
