@@ -1,0 +1,28 @@
+[
+ {
+  "id": "moments",
+  "title": "First-day moments (real 75+ minute wait)",
+  "group": "moments",
+  "shots": [
+   "moment-00-0.0min.png",
+   "moment-01-1.2min.png"
+  ],
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait."
+    }
+   ],
+   [
+    1.2,
+    {
+     "bubble": "I spotted 2 bugs on your PC (328 MB of junk). Want to see?\nShow me\nNot now\nDon't ask again"
+    }
+   ]
+  ],
+  "checks": {},
+  "said": null,
+  "error": null
+ }
+]
