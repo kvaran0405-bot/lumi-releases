@@ -263,6 +263,15 @@ def g_everyday2():
         close("recipe pad")
     F("recipe", "Show me once: record and replay a routine", rec)
 
+def g_extra():
+    samples(); L.launch(); L.onboard(); a, b = DOCS / "phone bill november.pdf", DOCS / "biology notes.pdf"
+    A("merge", "Merge PDFs", "merge these pdfs", before=lambda r: clipfiles(a, b), done=pan("Will make"), after=lambda r: (L.btn("Merge into one"), L.until(pan("Done in|Didn't work"), 60, r["states"]), time.sleep(0.6)), check=lambda: dict(made=[f for f in files(DOCS) if "merged" in f.lower()]))
+    A("text", "PDF to text", "turn this pdf to text", before=lambda r: clipfiles(a), done=lambda s: "panel" in s, after=lambda r: (L.btn("text", 4), L.until(pan("Done in|Didn't work"), 60, r["states"]), time.sleep(0.6)), check=lambda: dict(made=[(f, (DOCS / f).read_text(errors="replace")[:200]) for f in files(DOCS) if f.endswith(".txt")]))
+    C.windll.shell32.SHAddToRecentDocs(3, C.c_wchar_p(str(a))); time.sleep(3)  # what Explorer does when you open a file
+    A("recent", "Open my last file", "open my last pdf", settle=7, check=lambda: dict(windows=titles())); ps("Stop-Process -Name msedge -Force -EA 0")
+    A("settings", "Open the right settings page", "open bluetooth settings", done=lambda s: find("Settings"), settle=7); close("Settings")
+    A("ram", "Free up RAM", "free up ram", timeout=30, settle=3)
+
 # =============================== the local AI brain ===============================
 def g_brain():
     samples(); L.launch(); F("brain-install", "Install Lumi's local brain (one click)", lambda r: L.onboard(r, brain=True))

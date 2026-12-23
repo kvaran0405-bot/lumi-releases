@@ -118,6 +118,10 @@ jobs:
 
       # Real mouse and keyboard: Skip intro, then Smash and Playtime stopped with
       # the shortcut. The guard may never have to restart Lumi.
+      - uses: actions/checkout@v4 # the source checkout above cleaned this folder away
+        if: steps.need.outputs.go == 'True'
+        with:
+          path: rel
       - name: Skip intro and stop games on real Windows
         if: steps.need.outputs.go == 'True'
         shell: pwsh
