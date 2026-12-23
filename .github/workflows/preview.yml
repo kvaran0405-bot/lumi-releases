@@ -9,7 +9,7 @@ on:
     paths: [preview/**, .github/workflows/preview.yml]
 
 permissions:
-  contents: read
+  contents: write # only to save the captures on this same preview branch
 
 jobs:
   pick:
@@ -44,7 +44,11 @@ jobs:
           Start-Process "$env:RUNNER_TEMP\Lumi-setup.exe" -ArgumentList "/S" -Wait
           (Get-Item "$env:LOCALAPPDATA\Lumi\lumi.exe").VersionInfo | Format-List ProductName, FileVersion
           Get-Process lumi -ErrorAction SilentlyContinue | Stop-Process -Force
-          Set-TimeZone ("${{ matrix.g }}" -eq "moments" ? "E. Africa Standard Time" : "Singapore Standard Time")
+          # Lumi never runs as admin (she restarts herself without it), so the
+          # read-only view of her window is switched on with the WebView2 policy.
+          foreach ($hive in 'HKLM', 'HKCU') { reg add "$hive\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" /v lumi.exe /t REG_SZ /d "--remote-debugging-port=9222 --autoplay-policy=no-user-gesture-required" /f | Out-Null }
+          $tz = "${{ matrix.g }}" -eq "moments" ? "E. Africa Standard Time" : ((Get-TimeZone -ListAvailable | Where-Object Id -match '^Singapore|^Malay' | Select-Object -First 1).Id ?? "China Standard Time")
+          Set-TimeZone $tz; Write-Host "clock: $tz"
           try { Set-DisplayResolution -Width 1600 -Height 900 -Force } catch { Write-Host $_ }
           reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v HideFirstRunExperience /t REG_DWORD /d 1 /f | Out-Null
           Get-CimInstance Win32_OperatingSystem | Format-List Caption, Version, TotalVisibleMemorySize
@@ -200,10 +204,20 @@ jobs:
           if (-not $j.ok) { Write-Host "::error::Task tracking test failed on Windows"; exit 1 }
           } finally { Stop-Process -Id $v.Id -Force -ErrorAction SilentlyContinue; Get-ChildItem $env:RUNNER_TEMP -Filter "lumi-*test.json*" | Copy-Item -Destination out -ErrorAction SilentlyContinue }
 
+      # Saved on this preview branch (never on main, never in a release).
       - name: Keep the captures
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: preview-${{ matrix.g }}
-          path: out/*
-          retention-days: 14
+        shell: bash
+        run: |
+          ls -la out || exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import pathlib
+          from PIL import Image
+          for p in pathlib.Path("out").glob("*.png"):
+              Image.open(p).convert("RGB").save(p.with_suffix(".jpg"), quality=90); p.unlink()
+          PY
+          find out -size +45M -print -delete
+          mkdir -p "captures/${{ matrix.g }}"; rm -rf "captures/${{ matrix.g }}"/*; cp -r out/* "captures/${{ matrix.g }}/"
+          git add -f "captures/${{ matrix.g }}"; git commit -qm "Captures: ${{ matrix.g }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((RANDOM % 15 + 3)); done; exit 1

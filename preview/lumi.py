@@ -103,8 +103,7 @@ class Lumi:
     def __init__(s, group):
         s.group, s.recs, s.pw, s.page = group, [], None, None
     def launch(s, wait=60):
-        env = dict(os.environ, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=9222 --autoplay-policy=no-user-gesture-required")
-        s.proc = subprocess.Popen([EXE], env=env, cwd=os.path.dirname(EXE)); s.attach(wait)
+        subprocess.Popen([EXE], cwd=os.path.dirname(EXE)); s.attach(wait)
     def attach(s, wait=60):
         if s.pw: 
             try: s.pw.stop()
