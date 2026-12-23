@@ -222,47 +222,46 @@ def g_everyday():
 
 def g_everyday2():
     samples(); L.launch(); L.onboard()
+    def offer(r):
+        L.quiet(); u.SetCursorPos(200, 200); pdf(DL / "course outline.pdf", ["Sample course outline"]); r["checks"]["offered"] = bool(L.until(bub("course outline.*(open|Want)"), 240, r["states"], 1)); time.sleep(0.5); r["shots"].append(shot("offer-download"))
+        if r["checks"]["offered"]: L.btn("Open it"); time.sleep(6); r["shots"].append(shot("offer-opened")); r["checks"]["windows"] = titles()
+    F("offer", "Offers by herself when a download lands", offer)
+    ps("Stop-Process -Name msedge -Force -EA 0")
     A("checkup", "PC check-up", "check my pc", done=pan("Checked in"), timeout=30); A("ram", "Speed up PC", "speed up my pc", done=bub("GB free|couldn't"), timeout=20)
     def err(r):
-        subprocess.Popen(["explorer.exe"]); keys("win+r"); wait_win("^Run$", 6); typ("lumi-missing-program"); time.sleep(0.4); keys("enter"); h = wait_win("lumi-missing-program", 8); r["checks"]["real error box"] = bool(h)
+        keys("win+r"); front(wait_win("^Run$", 6), None); typ("lumi-missing-program"); time.sleep(0.4); keys("enter"); h = wait_win("lumi-missing-program", 8); r["checks"]["real error box"] = bool(h)
         r["checks"]["offered by herself"] = bool(L.until(bub("error|fix|Uh-oh"), 15, r["states"])); time.sleep(0.6); r["shots"].append(shot("error-offer")); L.btn("fix|explain", 4); L.until(lambda s: "panel" in s, 8, r["states"]); time.sleep(1); r["shots"].append(shot("error-fix")); close("lumi-missing-program"); r["states"].append(["end", L.state()])
     F("error", "Error rescue: notices a real error box by herself", err)
+    def watch(r):
+        r["said"] = "tell me when a pdf arrives in downloads"; r["input"] = L.say(r["said"]); L.until(lambda s: "bubble" in s, 6, r["states"]); time.sleep(1.5); r["shots"].append(shot("watch-set")); pdf(DL / "exam timetable.pdf", ["Sample timetable"]); r["checks"]["noticed"] = bool(L.until(bub("exam timetable"), 20, r["states"])); time.sleep(0.4); r["shots"].append(shot("watch-hit"))
+    F("watch", "Watch for a file", watch)
     A("connections", "Connections", "connections", done=pan("Google Drive"), timeout=12)
     F("calendar-connect", "Connect a calendar (public Singapore holidays calendar)", lambda r: (calendar_connect(r), time.sleep(1), r["shots"].append(shot("calendar-connected")), r["states"].append(["end", L.state()])))
     A("cal-week", "What's on this week", "what's on this week", done=pan("Only real events"), timeout=20); A("cal-free", "Am I free", "am i free tomorrow at 3", timeout=20, done=lambda s: "Only real events" in s.get("panel", ""))
     t = time.gmtime(time.time() + 3 * 3600); (DL / "invite.ics").write_text("BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:1\nDTSTART:" + time.strftime("%Y%m%dT%H0000Z", t) + "\nSUMMARY:Sample project catch-up\nLOCATION:Meeting room 2\nDESCRIPTION:Notes https://en.wikipedia.org/wiki/Meeting\nEND:VEVENT\nEND:VCALENDAR\n")
     A("meeting", "Meeting prep from an invite file", "prep me for my next meeting", done=lambda s: s.get("panel") and "Looking" not in s["panel"] or "couldn't" in s.get("bubble", ""), timeout=20)
-    def watch(r):
-        r["said"] = "tell me when a pdf arrives in downloads"; r["input"] = L.say(r["said"]); L.until(lambda s: "bubble" in s, 6, r["states"]); time.sleep(1.5); r["shots"].append(shot("watch-set")); pdf(DL / "exam timetable.pdf", ["Sample timetable"]); r["checks"]["noticed"] = bool(L.until(bub("exam timetable"), 20, r["states"])); time.sleep(0.4); r["shots"].append(shot("watch-hit"))
-    F("watch", "Watch for a file", watch)
     a, b = DOCS / "phone bill november.pdf", DOCS / "biology notes.pdf"
     A("merge", "Merge PDFs", "merge these pdfs", before=lambda r: clipfiles(a, b), done=pan("Will make"), after=lambda r: (L.btn("Merge into one"), L.until(pan("Done in|Didn't work"), 60, r["states"]), time.sleep(0.6)), check=lambda: dict(made=[f for f in files(DOCS) if "merged" in f.lower()]))
-    A("text", "PDF to text", "turn this into text", before=lambda r: clipfiles(a), done=lambda s: "panel" in s or "bubble" in s, after=lambda r: (L.btn("text", 4), L.until(pan("Done in|Didn't work"), 60, r["states"]), time.sleep(0.6)), check=lambda: dict(made=[f for f in files(DOCS) if f.endswith(".txt")]))
+    A("text", "PDF to text", "turn this into text", before=lambda r: clipfiles(a), done=lambda s: "panel" in s, after=lambda r: (L.btn("text", 4), L.until(pan("Done in|Didn't work"), 60, r["states"]), time.sleep(0.6)), check=lambda: dict(made=[f for f in files(DOCS) if f.endswith(".txt")]))
     junkdownloads(); before = files(DL)
     A("tidy", "Tidy Downloads (preview, move, undo)", "tidy my downloads", done=pan("OK, do it"), timeout=30, after=lambda r: (L.btn("OK, do it"), L.until(pan("Undo"), 40, r["states"]), time.sleep(1), r["checks"].update(before=before, tidied=files(DL)), r["shots"].append(shot("tidy-done")), L.btn("Undo", 5), time.sleep(3), r["checks"].update(undone_same=files(DL) == before)))
     A("rename", "Rename many files", r"rename files in my downloads replace old with new", done=lambda s: "OK, do it" in s.get("panel", "") or "bubble" in s, timeout=20)
     A("undo-day", "Undo everything today", "undo everything today", settle=3)
     cp = lambda s: ps(f"Set-Clipboard -Value @'\n{s}\n'@")
     A("chart", "Chart numbers you copied", "chart this", before=lambda r: cp("Month\tSales\nJan\t120\nFeb\t150\nMar\t90\nApr\t210\nMay\t260"), settle=2.5, done=lambda s: True, timeout=8)
+    L.js("()=>[...document.querySelectorAll('button')].filter(b=>/^[✕×]$/.test(b.innerText.trim())).forEach(b=>b.click())")
     A("spot", "Light pen spotlight", "spotlight this", before=lambda r: front(notepad("The light pen draws on top of your real screen.\n" * 6, "light pen"), (120, 120, 620, 320)), done=lambda s: True, settle=2); close("light pen")
     A("mag", "Magnifier", "turn on magnifier", settle=3); 
     A("mag-off", "Magnifier off", "magnifier off", settle=2); ps("Stop-Process -Name Magnify -Force -EA 0")
     A("read", "Read aloud", "read this aloud", before=lambda r: (front(notepad("Lumi can read this sentence out loud.", "read me")), keys("ctrl+a")), settle=1.2, check=lambda: dict(speaking=L.js("()=>speechSynthesis.speaking||speechSynthesis.pending"), voices=L.js("()=>speechSynthesis.getVoices().length"))); close("read me")
     def rec(r):
-        h = notepad("recipe test", "recipe pad"); r["said"] = "watch me"; r["input"] = L.say("watch me"); L.until(lambda s: "Recording" in s.get("panel", "") or "couldn't" in s.get("bubble", ""), 8, r["states"]); front(h); x, y, w, hh = rect(h)
-        el = ps("Add-Type -A UIAutomationClient,UIAutomationTypes; $h=[IntPtr]%d; $r=[Windows.Automation.AutomationElement]::FromHandle($h); $r.FindAll('Descendants',(New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::MenuItem))) | %% { $b=$_.Current.BoundingRectangle; \"$($_.Current.Name)|$([int]($b.X+$b.Width/2))|$([int]($b.Y+$b.Height/2))\" }" % h); r["checks"]["menu items"] = el[:300]
-        for nm in ("Help", "View"):
-            m = re.search(rf"^{nm}\|(\d+)\|(\d+)", el, re.M)
-            if m: click(int(m[1]), int(m[2])); time.sleep(1.2); keys("esc"); keys("esc"); time.sleep(0.8)
+        h = notepad("recipe test", "recipe pad"); front(h, (420, 330, 760, 360)); r["said"] = "watch me"; r["input"] = L.say("watch me"); L.until(lambda s: "Recording" in s.get("panel", "") or "couldn't" in s.get("bubble", ""), 8, r["states"]); front(h, (420, 330, 760, 360)); x, y, w, hh = rect(h)
+        for dx in (190, 145):  # Help, View on Notepad's menu bar
+            click(x + dx, y + 42); time.sleep(1.2); keys("esc"); keys("esc"); time.sleep(0.8)
         time.sleep(1); r["shots"].append(shot("recipe-recording")); L.btn("Stop and save", 5); time.sleep(1.5); r["shots"].append(shot("recipe-name")); r["states"].append(["saved", L.state()])
         if L.press(".jp-rname", wait=3): typ("menu tour"); L.btn("Save recipe"); time.sleep(1); front(h); L.say("run menu tour"); L.until(lambda s: re.search("Done!|Stopped", s.get("bubble", "")), 25, r["states"]); time.sleep(0.5); r["shots"].append(shot("recipe-run"))
         close("recipe pad")
     F("recipe", "Show me once: record and replay a routine", rec)
-    A("hello-offers", "Offers by herself: new download", "are you there", done=lambda s: True, settle=1)
-    def offer(r):
-        L.quiet(); u.SetCursorPos(200, 200); pdf(DL / "course outline.pdf", ["Sample course outline"]); r["checks"]["offered"] = bool(L.until(bub("course outline.*(open|Want)"), 240, r["states"], 1)); time.sleep(0.5); r["shots"].append(shot("offer-download"))
-        if r["checks"]["offered"]: L.btn("Open it"); time.sleep(6); r["shots"].append(shot("offer-opened")); r["checks"]["windows"] = titles()
-    F("offer", "Offers by herself when a download lands", offer)
 
 # =============================== the local AI brain ===============================
 def g_brain():
@@ -352,6 +351,7 @@ def g_jarvis():
 # =============================== auto-update: older release updates itself ===============================
 def g_update():
     ver = lambda: ps(f"(Get-Item '{EXE}').VersionInfo.FileVersion"); L.launch(); L.onboard()
+    L.end(); time.sleep(3); L.launch()  # the next day's start: her quiet check runs 45 s after opening
     def go(r):
         r["checks"]["before"] = ver(); r["reached"] = bool(L.until(bub("shiny new me"), 420, r["states"], 1)); time.sleep(0.8); r["shots"].append(shot("update-offer")); r["checks"]["clicked"] = L.btn("Update me"); time.sleep(2); r["shots"].append(shot("update-going")); t0 = time.time()
         while time.time() - t0 < 180 and ver() == r["checks"]["before"]: time.sleep(2)

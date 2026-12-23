@@ -116,6 +116,29 @@ jobs:
           $lg = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           if ((Test-Path $lg) -and ((Get-Content $lg -Raw) -match "GUARD:|STUCK:")) { Get-Content $lg | Write-Host; Write-Host "::error::Lumi's guard restarted her during the normal self-test (false alarm or a real hang)"; exit 1 }
 
+      # Real mouse and keyboard: Skip intro, then Smash and Playtime stopped with
+      # the shortcut. The guard may never have to restart Lumi.
+      - name: Skip intro and stop games on real Windows
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        timeout-minutes: 14
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          foreach ($hive in 'HKLM', 'HKCU') { reg add "$hive\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" /v lumi.exe /t REG_SZ /d "--remote-debugging-port=9222" /f | Out-Null }
+          pip install --quiet pillow playwright imageio-ffmpeg fpdf2 pycaw
+          $env:LUMI_EXE = (Resolve-Path src-tauri/target/release/lumi.exe).Path
+          foreach ($g in 'skip', 'soak') {
+            Get-Process lumi, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3
+            Remove-Item "$env:LOCALAPPDATA\app.lumi.buddy" -Recurse -Force -ErrorAction SilentlyContinue
+            $env:OUT = "$env:RUNNER_TEMP\out-$g"; python rel/preview/groups.py $g
+          }
+          Remove-Item HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments, HKCU:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments -Recurse -ErrorAction SilentlyContinue
+          $bad = python -c "import json,os;t=os.environ['RUNNER_TEMP'];a=json.load(open(t+r'\out-skip\report-skip.json',encoding='utf8'));b=json.load(open(t+r'\out-soak\report-soak.json',encoding='utf8'));print([r['id'] for r in a if not r['checks'].get('intro skipped')]+[r['id'] for r in b if r['log'] or not r['checks'].get('stopped') or not r['checks'].get('answers after')])"
+          Write-Host "failed: $bad"; if ($bad -ne '[]') { exit 1 }
+          Get-Process lumi, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force
+          Remove-Item "$env:LOCALAPPDATA\app.lumi.buddy" -Recurse -Force -ErrorAction SilentlyContinue
+
       # The screen reader now runs in a helper process (lumi.exe --lumi-read).
       # Prove it really reads a window: Notepad with a known line.
       - name: Screen read helper test on real Windows

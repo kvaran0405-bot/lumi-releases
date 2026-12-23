@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path(os.environ["OUT"]); OUT.mkdir(parents=True, exist_ok=True)
 LAD = os.environ["LOCALAPPDATA"]; HOME = Path(os.environ["USERPROFILE"])
-EXE = os.path.join(LAD, "Lumi", "lumi.exe")
+EXE = os.environ.get("LUMI_EXE") or os.path.join(LAD, "Lumi", "lumi.exe")
 u = C.windll.user32
 try: C.windll.shcore.SetProcessDpiAwareness(2)
 except Exception: pass
