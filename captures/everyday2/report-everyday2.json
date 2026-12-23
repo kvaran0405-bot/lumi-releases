@@ -1,9 +1,45 @@
 [
  {
+  "id": "offer",
+  "title": "Offers by herself when a download lands",
+  "group": "everyday2",
+  "at": "02:12:55",
+  "shots": [
+   "offer-download.png",
+   "offer-opened.png"
+  ],
+  "said": null,
+  "checks": {
+   "offered": true,
+   "windows": [
+    "course outline.pdf - Profile 1 - Microsoft​ Edge",
+    "app.lumi.buddy-siw",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait."
+    }
+   ],
+   [
+    3.0,
+    {
+     "bubble": "course outline.pdf is here. Want me to open it?\nOpen it\nShow me where\nNot now\nDon't ask again"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 11.7,
+  "log": []
+ },
+ {
   "id": "checkup",
   "title": "PC check-up",
   "group": "everyday2",
-  "at": "01:54:24",
+  "at": "02:13:08",
   "shots": [
    "checkup-1.png"
   ],
@@ -13,7 +49,6 @@
    [
     0.0,
     {
-     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
      "panel": "Laptop check-up\non this PC\nChecking memory, disk, startup apps and updates…\nLooking…\nClose"
     }
    ],
@@ -21,14 +56,14 @@
     0.4,
     {
      "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
-     "panel": "Laptop check-up\non this PC\nChecked in 213 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 20% used\n12.7 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.7 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
+     "panel": "Laptop check-up\non this PC\nChecked in 185 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.6 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.6 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
     }
    ],
    [
     "end",
     {
      "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
-     "panel": "Laptop check-up\non this PC\nChecked in 213 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 20% used\n12.7 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.7 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
+     "panel": "Laptop check-up\non this PC\nChecked in 185 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.6 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.6 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
     }
    ]
   ],
@@ -42,7 +77,7 @@
   "id": "ram",
   "title": "Speed up PC",
   "group": "everyday2",
-  "at": "01:54:28",
+  "at": "02:13:12",
   "shots": [
    "ram-1.png"
   ],
@@ -52,34 +87,40 @@
    [
     0.0,
     {
+     "panel": "Laptop check-up\non this PC\nChecked in 39 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.6 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.6 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
+    }
+   ],
+   [
+    0.4,
+    {
      "bubble": "Found 1 thing slowing you down. Tap a fix, I'll check again after.",
-     "panel": "Laptop check-up\non this PC\nChecked in 45 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.7 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.7 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
+     "panel": "Laptop check-up\non this PC\nChecked in 39 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.6 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.6 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
     }
    ],
    [
     7.3,
     {
-     "panel": "Laptop check-up\non this PC\nChecked in 45 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.7 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.7 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
+     "panel": "Laptop check-up\non this PC\nChecked in 39 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.6 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.6 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
     }
    ],
    [
     "end",
     {
-     "panel": "Laptop check-up\non this PC\nChecked in 45 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.7 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.7 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
+     "panel": "Laptop check-up\non this PC\nChecked in 39 ms\n🟡 327 MB of old temp files\n42 leftover files older than a day. Safe to clear.\nClear temp files\n🟢 Memory 21% used\n12.6 GB free.\n🟢 29 GB free on C:\n2 startup apps · up 0 h · 12.6 GB RAM free. Nothing changes until you tap a fix.\nCheck again\nClose"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": false,
   "error": null,
-  "secs": 22.4,
+  "secs": 22.8,
   "log": []
  },
  {
   "id": "error",
   "title": "Error rescue: notices a real error box by herself",
   "group": "everyday2",
-  "at": "01:54:52",
+  "at": "02:13:36",
   "shots": [
    "error-offer.png",
    "error-fix.png"
@@ -87,27 +128,75 @@
   "said": null,
   "checks": {
    "real error box": false,
-   "offered by herself": false
+   "offered by herself": true
   },
   "states": [
+   [
+    0.0,
+    {
+     "bubble": "Uh-oh, explorer hit an error. Want me to explain it?\nExplain it\nNot now"
+    }
+   ],
+   [
+    0.0,
+    {
+     "bubble": "Uh-oh, explorer hit an error. Want me to explain it?\nExplain it\nNot now",
+     "panel": "Error: umi-missing-program\nerror rescue\nHere's what it means\numi-missing-program\n\nThinking…\nClose"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "I don't know this one for sure.",
+     "panel": "Error: umi-missing-program\nerror rescue\nHere's what it means\numi-missing-program\n\nWhat it means: I don't know this one for sure.\nFix: Search the exact message (or its error code) on the app's support site, or restart the app and try again.\nLumi's best guess from the local brain. Double-check before changing anything.\nClose"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 12.1,
+  "log": []
+ },
+ {
+  "id": "watch",
+  "title": "Watch for a file",
+  "group": "everyday2",
+  "at": "02:13:50",
+  "shots": [
+   "watch-set.png",
+   "watch-hit.png"
+  ],
+  "said": "tell me when a pdf arrives in downloads",
+  "checks": {
+   "noticed": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Watching Downloads for pdf."
+    }
+   ],
    [
     0.0,
     {}
    ],
    [
-    "end",
-    {}
+    0.4,
+    {
+     "bubble": "It's here: exam timetable.pdf"
+    }
    ]
   ],
+  "input": "Ctrl+Space",
   "error": null,
-  "secs": 38.8,
+  "secs": 4.4,
   "log": []
  },
  {
   "id": "connections",
   "title": "Connections",
   "group": "everyday2",
-  "at": "01:55:31",
+  "at": "02:13:55",
   "shots": [
    "connections-1.png"
   ],
@@ -117,12 +206,14 @@
    [
     0.0,
     {
+     "bubble": "It's here: exam timetable.pdf",
      "panel": "Connections\non this PC\nConnect once, switch off any time. Secrets stay in Windows' own vault.\n📧\nEmail (Gmail, Yahoo, iCloud)\nNot connected\n\"what are my emails?\", \"any email from DBS?\"\nConnect\n📅\nCalendar (Google, Outlook, iCloud)\nNot connected\n\"what's on today?\", \"am I free tomorrow at 3?\"\nConnect\n🗂️\nGoogle Drive (Drive for desktop)\nDrive for desktop isn't installed\n\"find my tax return in Drive\", files show up in search\nConnect\nRead-only: Lumi never sends, deletes, edits or posts anything through these. Each one is only used when you ask.\nClose"
     }
    ],
    [
     "end",
     {
+     "bubble": "It's here: exam timetable.pdf",
      "panel": "Connections\non this PC\nConnect once, switch off any time. Secrets stay in Windows' own vault.\n📧\nEmail (Gmail, Yahoo, iCloud)\nNot connected\n\"what are my emails?\", \"any email from DBS?\"\nConnect\n📅\nCalendar (Google, Outlook, iCloud)\nNot connected\n\"what's on today?\", \"am I free tomorrow at 3?\"\nConnect\n🗂️\nGoogle Drive (Drive for desktop)\nDrive for desktop isn't installed\n\"find my tax return in Drive\", files show up in search\nConnect\nRead-only: Lumi never sends, deletes, edits or posts anything through these. Each one is only used when you ask.\nClose"
     }
    ]
@@ -130,14 +221,14 @@
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.5,
+  "secs": 2.1,
   "log": []
  },
  {
   "id": "calendar-connect",
   "title": "Connect a calendar (public Singapore holidays calendar)",
   "group": "everyday2",
-  "at": "01:55:35",
+  "at": "02:13:59",
   "shots": [
    "everyday2-connections.png",
    "everyday2-calendar-setup.png",
@@ -157,54 +248,48 @@
     0.4,
     {
      "bubble": "1 thing today: \"Christmas Eve\" (all day).",
-     "panel": "Your calendar\nread-only\ntoday · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 28 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
     }
    ],
    [
     6.1,
     {
-     "panel": "Your calendar\nread-only\ntoday · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 28 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose"
     }
    ],
    [
-    28.0,
+    35.7,
     {
-     "panel": "Your calendar\nread-only\ntoday · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 28 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
      "gift": "(shown)"
     }
    ],
    [
-    28.8,
+    36.5,
     {
      "bubble": "Ooh, a present just landed! Click it!",
-     "panel": "Your calendar\nread-only\ntoday · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
-     "gift": "(shown)"
-    }
-   ],
-   [
-    34.5,
-    {
-     "panel": "Your calendar\nread-only\ntoday · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 28 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
      "gift": "(shown)"
     }
    ],
    [
     "end",
     {
-     "panel": "Your calendar\nread-only\ntoday · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "bubble": "Ooh, a present just landed! Click it!",
+     "panel": "Your calendar\nread-only\ntoday · 1 event · 28 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
      "gift": "(shown)"
     }
    ]
   ],
   "error": null,
-  "secs": 48.0,
+  "secs": 48.1,
   "log": []
  },
  {
   "id": "cal-week",
   "title": "What's on this week",
   "group": "everyday2",
-  "at": "01:56:24",
+  "at": "02:14:48",
   "shots": [
    "cal-week-1.png"
   ],
@@ -215,7 +300,7 @@
     0.0,
     {
      "bubble": "2 things the next 7 days: \"Christmas Eve\" (all day, Thu, Dec 24), \"Christmas Day\" (all day, Fri, Dec 25).",
-     "panel": "Your calendar\nread-only\nthe next 7 days · 2 events · 56 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "panel": "Your calendar\nread-only\nthe next 7 days · 2 events · 38 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
      "gift": "(shown)"
     }
    ],
@@ -223,7 +308,7 @@
     "end",
     {
      "bubble": "2 things the next 7 days: \"Christmas Eve\" (all day, Thu, Dec 24), \"Christmas Day\" (all day, Fri, Dec 25).",
-     "panel": "Your calendar\nread-only\nthe next 7 days · 2 events · 56 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "panel": "Your calendar\nread-only\nthe next 7 days · 2 events · 38 ms\nWhen\tWhat\tWhere\nall day\tChristmas Eve\t\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
      "gift": "(shown)"
     }
    ]
@@ -231,14 +316,14 @@
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.6,
+  "secs": 2.2,
   "log": []
  },
  {
   "id": "cal-free",
   "title": "Am I free",
   "group": "everyday2",
-  "at": "01:56:28",
+  "at": "02:14:51",
   "shots": [
    "cal-free-1.png"
   ],
@@ -249,7 +334,7 @@
     0.0,
     {
      "bubble": "Yes, you're free at 3:00 PM (1 other thing tomorrow).",
-     "panel": "Your calendar\nread-only\ntomorrow · 1 event · 45 ms\nWhen\tWhat\tWhere\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "panel": "Your calendar\nread-only\ntomorrow · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
      "gift": "(shown)"
     }
    ],
@@ -257,7 +342,7 @@
     "end",
     {
      "bubble": "Yes, you're free at 3:00 PM (1 other thing tomorrow).",
-     "panel": "Your calendar\nread-only\ntomorrow · 1 event · 45 ms\nWhen\tWhat\tWhere\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
+     "panel": "Your calendar\nread-only\ntomorrow · 1 event · 35 ms\nWhen\tWhat\tWhere\nall day\tChristmas Day\t\nOnly real events from your calendar. Lumi can't add or change events.\nClose",
      "gift": "(shown)"
     }
    ]
@@ -265,14 +350,14 @@
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.6,
+  "secs": 2.3,
   "log": []
  },
  {
   "id": "meeting",
   "title": "Meeting prep from an invite file",
   "group": "everyday2",
-  "at": "01:56:32",
+  "at": "02:14:55",
   "shots": [
    "meeting-1.png"
   ],
@@ -282,32 +367,24 @@
    [
     0.0,
     {
-     "bubble": "Yes, you're free at 3:00 PM (1 other thing tomorrow).",
-     "panel": "Next meeting\nLooking at your calendar invites and the screen…\nLooking…\nClose",
-     "gift": "(shown)"
-    }
-   ],
-   [
-    1.6,
-    {
      "bubble": "💖 Bond level 2: Buddies! My heart core feels brighter.",
      "panel": "Next meeting\nLooking at your calendar invites and the screen…\nLooking…\nClose",
      "gift": "(shown)"
     }
    ],
    [
-    3.3,
+    3.2,
     {
-     "bubble": "Sample project catch-up, today at 4:00 AM.",
-     "panel": "Sample project catch-up\nmeeting\ntoday at 4:00 AM\n📍 Meeting room 2\n🔗 en.wikipedia.org/wiki/Meeting\nNotes https://en.wikipedia.org/wiki/Meeting\nOpen everything now\nRemind me 5 min before\nClose",
+     "bubble": "Sample project catch-up, today at 5:00 AM.",
+     "panel": "Sample project catch-up\nmeeting\ntoday at 5:00 AM\n📍 Meeting room 2\n🔗 en.wikipedia.org/wiki/Meeting\nNotes https://en.wikipedia.org/wiki/Meeting\nOpen everything now\nRemind me 5 min before\nClose",
      "gift": "(shown)"
     }
    ],
    [
     "end",
     {
-     "bubble": "Sample project catch-up, today at 4:00 AM.",
-     "panel": "Sample project catch-up\nmeeting\ntoday at 4:00 AM\n📍 Meeting room 2\n🔗 en.wikipedia.org/wiki/Meeting\nNotes https://en.wikipedia.org/wiki/Meeting\nOpen everything now\nRemind me 5 min before\nClose",
+     "bubble": "Sample project catch-up, today at 5:00 AM.",
+     "panel": "Sample project catch-up\nmeeting\ntoday at 5:00 AM\n📍 Meeting room 2\n🔗 en.wikipedia.org/wiki/Meeting\nNotes https://en.wikipedia.org/wiki/Meeting\nOpen everything now\nRemind me 5 min before\nClose",
      "gift": "(shown)"
     }
    ]
@@ -317,90 +394,32 @@
   "error": null,
   "secs": 6.0,
   "log": [
-   "1798048597 v0.1.0 screen read took over 3 s, answered without it"
-  ]
- },
- {
-  "id": "watch",
-  "title": "Watch for a file",
-  "group": "everyday2",
-  "at": "01:56:39",
-  "shots": [
-   "watch-error.png"
-  ],
-  "said": "tell me when a pdf arrives in downloads",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: Lumi's ask bar never opened",
-  "secs": 10.9,
-  "log": [
-   "1798048605 v0.1.0 HANG: UI thread did not answer for over 3 s",
-   "1798048607 v0.1.0 GUARD: Lumi (pid 4632) stopped answering; closed it and restarted it"
+   "1798049700 v0.1.0 screen read took over 3 s, answered without it"
   ]
  },
  {
   "id": "merge",
   "title": "Merge PDFs",
   "group": "everyday2",
-  "at": "01:56:52",
+  "at": "02:15:02",
   "shots": [
-   "merge-1.png",
-   "merge-2.png"
+   "merge-error.png"
   ],
   "said": "merge these pdfs",
-  "checks": {
-   "made": [
-    "phone bill november (merged).pdf"
-   ]
-  },
-  "states": [
-   [
-    0.0,
-    {
-     "bubble": "Lumi is here! Press Ctrl+Space to ask me anything.",
-     "panel": "Merge into one PDF\ndry run\n2 files · originals are never changed\n#\tFile\n1\tphone bill november.pdf\n2\tbiology notes.pdf\nWill make: 1 PDF \"… (merged).pdf\" with all pages, in this order.\nMerge into one PDF\nClose"
-    }
-   ],
-   [
-    "end",
-    {
-     "bubble": "Lumi is here! Press Ctrl+Space to ask me anything.",
-     "panel": "Merge into one PDF\ndry run\n2 files · originals are never changed\n#\tFile\n1\tphone bill november.pdf\n2\tbiology notes.pdf\nWill make: 1 PDF \"… (merged).pdf\" with all pages, in this order.\nMerge into one PDF\nClose"
-    }
-   ],
-   [
-    0.0,
-    {
-     "bubble": "Hi! Your daily gift and quests are ready ✨\n📅 1 thing on today.\n🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM.\nShow my day\nOpen Daily\nLater",
-     "panel": "Merge into one PDF\non this PC\nWorking… (you can keep using your PC)\nConverting 2 file(s)…\nClose"
-    }
-   ],
-   [
-    0.4,
-    {
-     "bubble": "Done! Made 1 file.",
-     "panel": "Merge into one PDF\nchecked\nDone in 0.0 s\nNew file\tSize\nphone bill november (merged).pdf\t1 KB\nOriginals untouched. Undo removes only these new files.\nShow file\nUndo\nClose"
-    }
-   ],
-   [
-    "after",
-    {
-     "bubble": "Done! Made 1 file.",
-     "panel": "Merge into one PDF\nchecked\nDone in 0.0 s\nNew file\tSize\nphone bill november (merged).pdf\t1 KB\nOriginals untouched. Undo removes only these new files.\nShow file\nUndo\nClose"
-    }
-   ]
-  ],
-  "input": "Ctrl+Space",
-  "reached": true,
-  "error": null,
-  "secs": 5.5,
-  "log": []
+  "checks": {},
+  "states": [],
+  "error": "RuntimeError: Lumi's ask bar never opened",
+  "secs": 11.8,
+  "log": [
+   "1798049711 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798049711 v0.1.0 GUARD: Lumi (pid 3496) stopped answering; closed it and restarted it"
+  ]
  },
  {
   "id": "text",
   "title": "PDF to text",
   "group": "everyday2",
-  "at": "01:56:58",
+  "at": "02:15:15",
   "shots": [
    "text-1.png",
    "text-2.png"
@@ -417,29 +436,35 @@
     }
    ],
    [
+    2.1,
+    {
+     "bubble": "Hi! Your daily gift and quests are ready ✨\n📅 1 thing on today.\n🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM.\nShow my day\nOpen Daily\nLater"
+    }
+   ],
+   [
     "end",
     {
-     "bubble": "To think, I need a brain that lives on your PC: one free download, about 2.5 GB, then I work offline and nothing you show me leaves this computer. I picked my speedy brain, made to run great on laptops!\nDownload now\nLater"
+     "bubble": "Hi! Your daily gift and quests are ready ✨\n📅 1 thing on today.\n🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM.\nShow my day\nOpen Daily\nLater"
     }
    ],
    [
     "after",
     {
-     "bubble": "To think, I need a brain that lives on your PC: one free download, about 2.5 GB, then I work offline and nothing you show me leaves this computer. I picked my speedy brain, made to run great on laptops!\nDownload now\nLater"
+     "bubble": "Hi! Your daily gift and quests are ready ✨\n📅 1 thing on today.\n🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM.\nShow my day\nOpen Daily\nLater"
     }
    ]
   ],
   "input": "Ctrl+Space",
-  "reached": true,
+  "reached": false,
   "error": null,
-  "secs": 69.7,
+  "secs": 99.1,
   "log": []
  },
  {
   "id": "tidy",
   "title": "Tidy Downloads (preview, move, undo)",
   "group": "everyday2",
-  "at": "01:58:09",
+  "at": "02:16:56",
   "shots": [
    "tidy-1.png",
    "tidy-done.png",
@@ -451,7 +476,9 @@
     "beach.png",
     "budget 2026.xlsx",
     "clip.mp4",
+    "course outline.pdf",
     "desktop.ini",
+    "exam timetable.pdf",
     "holiday photo.jpg",
     "invite.ics",
     "notes.txt",
@@ -468,7 +495,9 @@
     "Music\\song demo.mp3",
     "Sheets\\budget 2026.xlsx",
     "Videos\\clip.mp4",
+    "course outline.pdf",
     "desktop.ini",
+    "exam timetable.pdf",
     "invite.ics"
    ],
    "undone_same": true
@@ -477,43 +506,41 @@
    [
     0.0,
     {
-     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
-     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\ninvite.ics\tchanged in the last 5 minutes\nOK, do it\nCancel"
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 3 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (3)\nFile\tWhy\ncourse outline.pdf\tchanged in the last 5 minutes\nexam timetable.pdf\tchanged in the last 5 minutes\ninvite.ics\tchanged in the last 5 minutes\nOK, do it\nCancel"
     }
    ],
    [
     "end",
     {
-     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
-     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\ninvite.ics\tchanged in the last 5 minutes\nOK, do it\nCancel"
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 3 skipped\n⏸\nPreview\n○\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (3)\nFile\tWhy\ncourse outline.pdf\tchanged in the last 5 minutes\nexam timetable.pdf\tchanged in the last 5 minutes\ninvite.ics\tchanged in the last 5 minutes\nOK, do it\nCancel"
     }
    ],
    [
-    0.0,
+    0.1,
     {
-     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
-     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n✓\nPreview\nApproved\n✱\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\ninvite.ics\tchanged in the last 5 minutes\nPause\nCancel"
+     "bubble": "💖 Bond level 2: Buddies! My heart core feels brighter.",
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 3 skipped\n✓\nPreview\nApproved\n✱\nTidy Downloads\n○\nCheck every file\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nWILL MOVE (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (3)\nFile\tWhy\ncourse outline.pdf\tchanged in the last 5 minutes\nexam timetable.pdf\tchanged in the last 5 minutes\ninvite.ics\tchanged in the last 5 minutes\nPause\nCancel"
     }
    ],
    [
     "after",
     {
      "bubble": "Put back all 8 file(s).",
-     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 1 skipped\n✓\nPreview\nApproved\n✓\nTidy Downloads\n8 done\n✓\nCheck every file\nAll 8 file(s) are in place\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nMOVED (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (1)\nFile\tWhy\ninvite.ics\tchanged in the last 5 minutes\nChecked: 8 file(s) are in their new place and gone from the old one.\nShow file\nUndo\nClose"
+     "panel": "Tidy Downloads\nNothing changes until you press OK. Undo puts everything back.\n✓\nLook and plan\n8 change(s) planned, 3 skipped\n✓\nPreview\nApproved\n✓\nTidy Downloads\n8 done\n✓\nCheck every file\nAll 8 file(s) are in place\n2 → Images, 1 → Sheets, 1 → Videos, 2 → Documents, 1 → Archives, 1 → Music\nMOVED (8)\nFrom\tTo\nbeach.png\tImages\\beach.png\nbudget 2026.xlsx\tSheets\\budget 2026.xlsx\nclip.mp4\tVideos\\clip.mp4\nholiday photo.jpg\tImages\\holiday photo.jpg\nnotes.txt\tDocuments\\notes.txt\nold invoice.pdf\tDocuments\\old invoice.pdf\nproject.zip\tArchives\\project.zip\nsong demo.mp3\tMusic\\song demo.mp3\nLEFT ALONE (3)\nFile\tWhy\ncourse outline.pdf\tchanged in the last 5 minutes\nexam timetable.pdf\tchanged in the last 5 minutes\ninvite.ics\tchanged in the last 5 minutes\nChecked: 8 file(s) are in their new place and gone from the old one.\nShow file\nUndo\nClose"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 7.8,
+  "secs": 8.6,
   "log": []
  },
  {
   "id": "rename",
   "title": "Rename many files",
   "group": "everyday2",
-  "at": "01:58:18",
+  "at": "02:17:05",
   "shots": [
    "rename-1.png"
   ],
@@ -538,14 +565,14 @@
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.0,
+  "secs": 3.1,
   "log": []
  },
  {
   "id": "undo-day",
   "title": "Undo everything today",
   "group": "everyday2",
-  "at": "01:58:22",
+  "at": "02:17:10",
   "shots": [
    "undo-day-1.png"
   ],
@@ -555,27 +582,27 @@
    [
     0.0,
     {
-     "bubble": "Undid 1 job(s) from today: 1 change(s) reversed."
+     "bubble": "Nothing from today to undo."
     }
    ],
    [
     "end",
     {
-     "bubble": "I spotted 2 bugs on your PC (328 MB of junk). Want to see?\nShow me\nNot now\nDon't ask again"
+     "bubble": "Nothing from today to undo."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 4.3,
+  "secs": 4.8,
   "log": []
  },
  {
   "id": "chart",
   "title": "Chart numbers you copied",
   "group": "everyday2",
-  "at": "01:58:28",
+  "at": "02:17:16",
   "shots": [
    "chart-1.png"
   ],
@@ -588,20 +615,22 @@
    ],
    [
     "end",
-    {}
+    {
+     "bubble": "I spotted 2 bugs on your PC (328 MB of junk). Want to see?\nShow me\nNot now\nDon't ask again"
+    }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": false,
   "error": null,
-  "secs": 4.4,
+  "secs": 4.7,
   "log": []
  },
  {
   "id": "spot",
   "title": "Light pen spotlight",
   "group": "everyday2",
-  "at": "01:58:34",
+  "at": "02:17:22",
   "shots": [
    "spot-1.png"
   ],
@@ -620,14 +649,14 @@
   "input": "Ctrl+Space",
   "reached": false,
   "error": null,
-  "secs": 4.7,
+  "secs": 5.2,
   "log": []
  },
  {
   "id": "mag",
   "title": "Magnifier",
   "group": "everyday2",
-  "at": "01:58:40",
+  "at": "02:17:28",
   "shots": [
    "mag-1.png"
   ],
@@ -635,11 +664,11 @@
   "checks": {},
   "states": [
    [
-    0.0,
+    0.1,
     {}
    ],
    [
-    0.4,
+    0.5,
     {
      "bubble": "Magnifier on. Win and + zooms more, or say \"magnifier off\"."
     }
@@ -654,14 +683,14 @@
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 5.7,
+  "secs": 5.9,
   "log": []
  },
  {
   "id": "mag-off",
   "title": "Magnifier off",
   "group": "everyday2",
-  "at": "01:58:47",
+  "at": "02:17:36",
   "shots": [
    "mag-off-1.png"
   ],
@@ -673,7 +702,7 @@
     {}
    ],
    [
-    0.9,
+    0.5,
     {
      "bubble": "Magnifier off."
     }
@@ -688,14 +717,14 @@
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 8.7,
+  "secs": 5.0,
   "log": []
  },
  {
   "id": "read",
   "title": "Read aloud",
   "group": "everyday2",
-  "at": "01:58:57",
+  "at": "02:17:42",
   "shots": [
    "read-1.png"
   ],
@@ -725,22 +754,21 @@
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 4.8,
+  "secs": 4.5,
   "log": []
  },
  {
   "id": "recipe",
   "title": "Show me once: record and replay a routine",
   "group": "everyday2",
-  "at": "01:59:03",
+  "at": "02:17:48",
   "shots": [
    "recipe-recording.png",
-   "recipe-name.png"
+   "recipe-name.png",
+   "recipe-run.png"
   ],
   "said": "watch me",
-  "checks": {
-   "menu items": ""
-  },
+  "checks": {},
   "states": [
    [
     0.0,
@@ -752,81 +780,40 @@
    [
     "saved",
     {
-     "bubble": "I didn't catch any buttons. Try again and click the controls (not keyboard shortcuts)."
+     "panel": "Name this recipe\nsave\n3 steps\n1. Open notepad\n2. Press \"Help\" (menuitem) in notepad\n3. Press \"View\" (menuitem) in notepad\nSave recipe\nClose"
+    }
+   ],
+   [
+    0.0,
+    {
+     "bubble": "Saved! Say \"run menu tour\" any time.",
+     "panel": "Running \"menu tour\"\nrecipe\n3 steps · no AI needed\n… Open notepad\n○ Press \"Help\" (menuitem) in notepad\n○ Press \"View\" (menuitem) in notepad\nStop\nClose"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Saved! Say \"run menu tour\" any time.",
+     "panel": "Running \"menu tour\"\nrecipe\n3 steps · no AI needed\n✓ Open notepad\n… Press \"Help\" (menuitem) in notepad\n○ Press \"View\" (menuitem) in notepad\nStop\nClose"
+    }
+   ],
+   [
+    0.8,
+    {
+     "panel": "Running \"menu tour\"\nrecipe\n3 steps · no AI needed\n✓ Open notepad\n✓ Press \"Help\" (menuitem) in notepad\n✓ Press \"View\" (menuitem) in notepad\nClose"
+    }
+   ],
+   [
+    1.2,
+    {
+     "bubble": "Done! \"menu tour\" ran in 0.9 s.",
+     "panel": "Running \"menu tour\"\nrecipe\n3 steps · no AI needed\n✓ Open notepad\n✓ Press \"Help\" (menuitem) in notepad\n✓ Press \"View\" (menuitem) in notepad\nClose"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "error": null,
-  "secs": 10.7,
-  "log": []
- },
- {
-  "id": "hello-offers",
-  "title": "Offers by herself: new download",
-  "group": "everyday2",
-  "at": "01:59:15",
-  "shots": [
-   "hello-offers-1.png"
-  ],
-  "said": "are you there",
-  "checks": {},
-  "states": [
-   [
-    0.0,
-    {
-     "bubble": "To think, I need a brain that lives on your PC: one free download, about 2.5 GB, then I work offline and nothing you show me leaves this computer. I picked my speedy brain, made to run great on laptops!\nDownload now\nLater"
-    }
-   ],
-   [
-    "end",
-    {
-     "bubble": "To think, I need a brain that lives on your PC: one free download, about 2.5 GB, then I work offline and nothing you show me leaves this computer. I picked my speedy brain, made to run great on laptops!\nDownload now\nLater"
-    }
-   ]
-  ],
-  "input": "Ctrl+Space",
-  "reached": true,
-  "error": null,
-  "secs": 2.2,
-  "log": []
- },
- {
-  "id": "offer",
-  "title": "Offers by herself when a download lands",
-  "group": "everyday2",
-  "at": "01:59:18",
-  "shots": [
-   "offer-download.png"
-  ],
-  "said": null,
-  "checks": {
-   "offered": false
-  },
-  "states": [
-   [
-    0.0,
-    {
-     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait."
-    }
-   ],
-   [
-    5.0,
-    {}
-   ],
-   [
-    171.9,
-    {
-     "bubble": "Peekaboo! 👀"
-    }
-   ],
-   [
-    175.9,
-    {}
-   ]
-  ],
-  "error": null,
-  "secs": 242.0,
+  "secs": 18.3,
   "log": []
  }
 ]
