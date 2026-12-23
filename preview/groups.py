@@ -187,6 +187,7 @@ def g_moments():
             elif "shard" in st: L.press(".shard", wait=1); time.sleep(1.2)
             elif "memory" in st and L.at(".memory button"): time.sleep(5); L.press(".memory button", wait=1); time.sleep(1)
             elif re.search("Wear it now", st.get("bubble", "")): L.btn("Wear it", 1)
+            elif re.search("Not now|Later", st.get("bubble", "")): time.sleep(4); L.btn("^(Not now|Later)$", 1)  # answer her offers, as a person would
         except Exception as x: print("act", x)
         time.sleep(0.6); L.recs = [r]; (OUT / f"report-{G}.json").write_text(json.dumps(L.recs, indent=1, ensure_ascii=False), encoding="utf-8")
 
