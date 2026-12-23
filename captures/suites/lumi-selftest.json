@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "fps": 64,
+  "frameErrors": 0,
+  "errors": [],
+  "steps": [
+    {
+      "name": "screen read (UI Automation + OCR)",
+      "ok": true,
+      "ms": 3005,
+      "note": "0 elements in 3000 ms"
+    },
+    {
+      "name": "window platforms",
+      "ok": true,
+      "ms": 5,
+      "note": "3 windows"
+    },
+    {
+      "name": "screenshot of an area",
+      "ok": true,
+      "ms": 19,
+      "note": "36043 bytes"
+    },
+    {
+      "name": "daily hub",
+      "ok": true,
+      "ms": 1211
+    },
+    {
+      "name": "dress up",
+      "ok": true,
+      "ms": 806
+    },
+    {
+      "name": "playtime",
+      "ok": true,
+      "ms": 5534
+    },
+    {
+      "name": "smash",
+      "ok": true,
+      "ms": 18299
+    },
+    {
+      "name": "Lumi's language (chirps)",
+      "ok": true,
+      "ms": 1849,
+      "note": "peak 1.00; peak 0.42"
+    },
+    {
+      "name": "copy selection can't freeze Lumi",
+      "ok": true,
+      "ms": 7,
+      "note": "copy_selection answered in 4 ms (got text); clipboard write works"
+    },
+    {
+      "name": "reading a window's text can't freeze Lumi",
+      "ok": true,
+      "ms": 2,
+      "note": "read_window_text answered in 2 ms (Desktop: 0 characters)"
+    },
+    {
+      "name": "hero mode (you drive)",
+      "ok": true,
+      "ms": 4452,
+      "note": "moves, punches, charged shot, pause and stop all work; a Hollowling showed up and is drawn on screen (1600x851 @1x); can't test the hook here (sent 1+1 (err WIN32_ERROR(0)); thread 1232 active true hook calls 0 sent 0 last vk 0x0 ui alive true err '')"
+    },
+    {
+      "name": "bug hunt: finds real junk, cleans it, undo puts it back",
+      "ok": true,
+      "ms": 205,
+      "note": "scan 177 ms, found both, cleaned both, refused outside paths, undo put both back"
+    },
+    {
+      "name": "bug hunt in Hero mode: each beaten Hollowling cleans one item",
+      "ok": true,
+      "ms": 2841,
+      "note": "2 Hollowlings, 2 items cleaned once each, ended by itself, HUD shows bugs left"
+    },
+    {
+      "name": "right-click Lumi: Let me drive menu",
+      "ok": true,
+      "ms": 313,
+      "note": "🎮 Let me drive · 🐛 Bug hunt · Close"
+    },
+    {
+      "name": "quick menu: every button clickable",
+      "ok": true,
+      "ms": 2122,
+      "note": "7 buttons inside the clickable area; a real mouse click works"
+    },
+    {
+      "name": "window control: side by side, focus, bring back, close",
+      "ok": true,
+      "ms": 11470,
+      "note": "side by side in 10 ms (Untitled - Notepad | Settings); focus hid and brought back 2; close works"
+    },
+    {
+      "name": "Word file: save a real .docx",
+      "ok": true,
+      "ms": 11,
+      "note": "Lumi self-test trip.docx 2457 bytes"
+    },
+    {
+      "name": "Excel file: save a real .xlsx",
+      "ok": true,
+      "ms": 6,
+      "note": "Lumi self-test budget.xlsx 2317 bytes"
+    },
+    {
+      "name": "weather: real forecast from MET Norway",
+      "ok": true,
+      "ms": 637,
+      "note": "36 hours in 637 ms, now 25°C fog"
+    },
+    {
+      "name": "privacy switch: no screen reading while on, back when off",
+      "ok": true,
+      "ms": 3215,
+      "note": "blocked get_context, read_window_text, copy_selection; pill shown; reading back after"
+    },
+    {
+      "name": "remembers you: 'exam on Thursday' -> luck on the day, 'how did it go?' after",
+      "ok": true,
+      "ms": 3,
+      "note": "noted 'exam' for Fri Dec 25 2026; follow-up ready the day after; deleted"
+    },
+    {
+      "name": "morning hello: 3 short lines, real data only",
+      "ok": true,
+      "ms": 612,
+      "note": "Good morning! | 🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM."
+    },
+    {
+      "name": "automatic offers: senses + a new Downloads file noticed",
+      "ok": true,
+      "ms": 851,
+      "note": "memory 20%, battery none, C: 26.2 GB free, busy false; Downloads file noticed in 43 ms"
+    },
+    {
+      "name": "clean up",
+      "ok": true,
+      "ms": 5506
+    }
+  ]
+}

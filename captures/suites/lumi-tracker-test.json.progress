@@ -1,0 +1,22 @@
+2026-12-23T17:36:03.059Z start: baseline idle (feature not used yet), 10 s
+2026-12-23T17:36:13.073Z ok: baseline idle (feature not used yet), 10 s (10014 ms) {"cpu_pct_of_one_core":3.74,"cpu_pct_of_all_cores":0.93,"ram_mb":723,"private_mb":305,"procs":9,"frame_gap_p95_ms":16,"frame_gap_max_ms":16}
+2026-12-23T17:36:13.073Z start: make the 120-photo demo
+2026-12-23T17:36:13.193Z ok: make the 120-photo demo (120 ms) 120 photos
+2026-12-23T17:36:13.193Z start: normal run: request to status, pause/resume acks, counts vs real files, originals unchanged
+2026-12-23T17:36:15.478Z ok: normal run: request to status, pause/resume acks, counts vs real files, originals unchanged (2284 ms) 112 sorted, 8 to check (7 with a name hint, not guessed), 2 renamed instead of overwritten; 120 files on disk match; originals unchanged
+2026-12-23T17:36:15.478Z start: undo removes only this run's copies
+2026-12-23T17:36:15.741Z ok: undo removes only this run's copies (263 ms) removed 120, folders 5
+2026-12-23T17:36:15.741Z start: unwritable destination: blocker, then Retry
+2026-12-23T17:36:17.195Z ok: unwritable destination: blocker, then Retry (1454 ms) "Can't write to this folder" with Choose another folder / Retry / Stop; Retry finished the job
+2026-12-23T17:36:17.195Z start: change mid-run: skip screenshots + new destination (remaining files only)
+2026-12-23T17:36:18.524Z ok: change mid-run: skip screenshots + new destination (remaining files only) (1329 ms) issues: 35 in the first folder, 82 in the new one, 3 screenshots skipped
+2026-12-23T17:36:18.524Z start: stop during a real file operation (256 MB photo)
+2026-12-23T17:36:22.457Z ok: stop during a real file operation (256 MB photo) (3933 ms) stop acknowledged in 33 ms, fully stopped in 33 ms; the big copy was cleaned; 3 files = 3 counted; 3 queued photos never started
+2026-12-23T17:36:22.457Z start: burst: 20,000 progress events while the status is on screen
+2026-12-23T17:36:22.886Z ok: burst: 20,000 progress events while the status is on screen (429 ms) {"listener_calls":3,"merged":19998,"frame_gap_max_ms":16}
+2026-12-23T17:36:22.886Z start: the same 120 photos without the status view (engine only)
+2026-12-23T17:36:24.183Z ok: the same 120 photos without the status view (engine only) (1297 ms) 1072 ms
+2026-12-23T17:36:24.183Z start: idle after all jobs, 10 s
+2026-12-23T17:36:34.197Z ok: idle after all jobs, 10 s (10015 ms) {"cpu_pct_of_one_core":2.03,"cpu_pct_of_all_cores":0.51,"ram_mb":759,"private_mb":322,"procs":9,"frame_gap_p95_ms":16,"frame_gap_max_ms":16}
+2026-12-23T17:36:34.197Z start: idle again 20 s later, 10 s
+2026-12-23T17:37:04.213Z ok: idle again 20 s later, 10 s (30016 ms) {"cpu_pct_of_one_core":3.75,"cpu_pct_of_all_cores":0.94,"ram_mb":748,"private_mb":313,"procs":9,"frame_gap_p95_ms":16,"frame_gap_max_ms":16}

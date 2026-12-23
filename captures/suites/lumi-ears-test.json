@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "name": "read the test plan",
+      "ok": true,
+      "ms": 3,
+      "note": "12 phrases"
+    },
+    {
+      "name": "hearing: spoken requests land on the right skill",
+      "ok": true,
+      "ms": 6708,
+      "note": {
+        "right": "12/12",
+        "warm_p50_ms": 247,
+        "heard": [
+          {
+            "said": "What are my emails? Read them to me.",
+            "heard": "What are my emails? Read them to me.",
+            "routed": "What are my emails? Read them to me.",
+            "ok": true,
+            "ms": 3861
+          },
+          {
+            "said": "Run a quick scan on my computer.",
+            "heard": "Run a quick scan on my computer",
+            "routed": "check my pc",
+            "ok": true,
+            "ms": 296
+          },
+          {
+            "said": "Um, can you check my inbox please?",
+            "heard": "Um, can you check my inbox please?",
+            "routed": "Um, can you check my inbox please?",
+            "ok": true,
+            "ms": 338
+          },
+          {
+            "said": "Is something wrong with my laptop?",
+            "heard": "Is something wrong with my laptop?",
+            "routed": "check my pc",
+            "ok": true,
+            "ms": 248
+          },
+          {
+            "said": "Do I have any new emails?",
+            "heard": "Do I have any new emails?",
+            "routed": "Do I have any new emails?",
+            "ok": true,
+            "ms": 226
+          },
+          {
+            "said": "Why is my computer so slow?",
+            "heard": "Why is my computer so slow?",
+            "routed": "Why is my computer so slow?",
+            "ok": true,
+            "ms": 246
+          },
+          {
+            "said": "Tidy up my downloads folder.",
+            "heard": "Tidy up my downloads folder",
+            "routed": "Tidy up my downloads folder",
+            "ok": true,
+            "ms": 262
+          },
+          {
+            "said": "Turn on dark mode.",
+            "heard": "Turn on dark mode",
+            "routed": "Turn on dark mode",
+            "ok": true,
+            "ms": 170
+          },
+          {
+            "said": "Any emails from D B S?",
+            "heard": "Any emails from dbs?",
+            "routed": "Any emails from dbs?",
+            "ok": true,
+            "ms": 220
+          },
+          {
+            "said": "Find my phone bill from last month.",
+            "heard": "Find my phone bill from last month.",
+            "routed": "Find my phone bill from last month.",
+            "ok": true,
+            "ms": 247
+          },
+          {
+            "said": "What's on my calendar today?",
+            "heard": "What's on my calendar today?",
+            "routed": "What's on my calendar today?",
+            "ok": true,
+            "ms": 232
+          },
+          {
+            "said": "Am I free tomorrow at three?",
+            "heard": "Am I free tomorrow at 3?",
+            "routed": "Am I free tomorrow at 3?",
+            "ok": true,
+            "ms": 248
+          }
+        ]
+      }
+    },
+    {
+      "name": "email: connect (test mail server, Windows vault)",
+      "ok": true,
+      "ms": 229,
+      "note": "connected, password stored in Credential Manager"
+    },
+    {
+      "name": "email: newest messages, real only, still unread",
+      "ok": true,
+      "ms": 92,
+      "note": {
+        "said": "4 recent emails, 4 unread. Heads up, DBS: a card or bank transaction alert. Etsy: your order is on its way. GitHub: a build failed. Plus 1 promo you can skip.",
+        "previews": [
+          "Hello, this is test message number 3 for",
+          "Hello, this is test message number 2 for",
+          "A transaction of SGD 12.50 was made toda",
+          "Hello, this is test message number 0 for"
+        ]
+      }
+    },
+    {
+      "name": "email: 'What are my emails? Read them to me' is handled by the inbox skill",
+      "ok": true,
+      "ms": 1,
+      "note": "routed"
+    },
+    {
+      "name": "email: wrong password is refused and nothing is saved",
+      "ok": true,
+      "ms": 47,
+      "note": "The mail server said no to that address or app password. Make a new app password and paste it again. (No Response: LOGIN failed. Invalid login/password for user id lumitest@gmail.com)"
+    }
+  ]
+}

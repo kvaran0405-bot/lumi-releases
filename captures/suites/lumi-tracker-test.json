@@ -1,0 +1,156 @@
+{
+  "ok": true,
+  "suite": "tracker",
+  "network": "Lumi and WebView2 blocked by the Windows firewall for this run",
+  "cores": 4,
+  "perf": {
+    "idle_before": {
+      "cpu_pct_of_one_core": 3.74,
+      "cpu_pct_of_all_cores": 0.93,
+      "ram_mb": 723,
+      "private_mb": 305,
+      "procs": 9,
+      "frame_gap_p95_ms": 16,
+      "frame_gap_max_ms": 16
+    },
+    "request_to_status_ms": 44,
+    "normal_run": {
+      "completion_ms": 1997,
+      "frame_gap_p95_ms": 16,
+      "frame_gap_max_ms": 16
+    },
+    "stop": {
+      "ack_ms": 33,
+      "stopped_ms": 33,
+      "during": "cleaned",
+      "copied_before_stop": 3
+    },
+    "burst": {
+      "listener_calls": 3,
+      "merged": 19998,
+      "frame_gap_max_ms": 16
+    },
+    "engine_only_ms": 1072,
+    "idle_after": {
+      "cpu_pct_of_one_core": 2.03,
+      "cpu_pct_of_all_cores": 0.51,
+      "ram_mb": 759,
+      "private_mb": 322,
+      "procs": 9,
+      "frame_gap_p95_ms": 16,
+      "frame_gap_max_ms": 16
+    },
+    "idle_after_2": {
+      "cpu_pct_of_one_core": 3.75,
+      "cpu_pct_of_all_cores": 0.94,
+      "ram_mb": 748,
+      "private_mb": 313,
+      "procs": 9,
+      "frame_gap_p95_ms": 16,
+      "frame_gap_max_ms": 16
+    },
+    "ack_ms": {
+      "n": 24,
+      "p50": 31,
+      "p95": 33,
+      "max": 33
+    }
+  },
+  "errors": [],
+  "steps": [
+    {
+      "name": "baseline idle (feature not used yet), 10 s",
+      "ok": true,
+      "ms": 10014,
+      "note": {
+        "cpu_pct_of_one_core": 3.74,
+        "cpu_pct_of_all_cores": 0.93,
+        "ram_mb": 723,
+        "private_mb": 305,
+        "procs": 9,
+        "frame_gap_p95_ms": 16,
+        "frame_gap_max_ms": 16
+      }
+    },
+    {
+      "name": "make the 120-photo demo",
+      "ok": true,
+      "ms": 120,
+      "note": "120 photos"
+    },
+    {
+      "name": "normal run: request to status, pause/resume acks, counts vs real files, originals unchanged",
+      "ok": true,
+      "ms": 2284,
+      "note": "112 sorted, 8 to check (7 with a name hint, not guessed), 2 renamed instead of overwritten; 120 files on disk match; originals unchanged"
+    },
+    {
+      "name": "undo removes only this run's copies",
+      "ok": true,
+      "ms": 263,
+      "note": "removed 120, folders 5"
+    },
+    {
+      "name": "unwritable destination: blocker, then Retry",
+      "ok": true,
+      "ms": 1454,
+      "note": "\"Can't write to this folder\" with Choose another folder / Retry / Stop; Retry finished the job"
+    },
+    {
+      "name": "change mid-run: skip screenshots + new destination (remaining files only)",
+      "ok": true,
+      "ms": 1329,
+      "note": "issues: 35 in the first folder, 82 in the new one, 3 screenshots skipped"
+    },
+    {
+      "name": "stop during a real file operation (256 MB photo)",
+      "ok": true,
+      "ms": 3933,
+      "note": "stop acknowledged in 33 ms, fully stopped in 33 ms; the big copy was cleaned; 3 files = 3 counted; 3 queued photos never started"
+    },
+    {
+      "name": "burst: 20,000 progress events while the status is on screen",
+      "ok": true,
+      "ms": 429,
+      "note": {
+        "listener_calls": 3,
+        "merged": 19998,
+        "frame_gap_max_ms": 16
+      }
+    },
+    {
+      "name": "the same 120 photos without the status view (engine only)",
+      "ok": true,
+      "ms": 1297,
+      "note": "1072 ms"
+    },
+    {
+      "name": "idle after all jobs, 10 s",
+      "ok": true,
+      "ms": 10015,
+      "note": {
+        "cpu_pct_of_one_core": 2.03,
+        "cpu_pct_of_all_cores": 0.51,
+        "ram_mb": 759,
+        "private_mb": 322,
+        "procs": 9,
+        "frame_gap_p95_ms": 16,
+        "frame_gap_max_ms": 16
+      }
+    },
+    {
+      "name": "idle again 20 s later, 10 s",
+      "ok": true,
+      "ms": 30016,
+      "note": {
+        "cpu_pct_of_one_core": 3.75,
+        "cpu_pct_of_all_cores": 0.94,
+        "ram_mb": 748,
+        "private_mb": 313,
+        "procs": 9,
+        "frame_gap_p95_ms": 16,
+        "frame_gap_max_ms": 16
+      }
+    }
+  ]
+}
