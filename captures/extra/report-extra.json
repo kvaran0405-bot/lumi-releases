@@ -1,0 +1,223 @@
+[
+ {
+  "id": "merge",
+  "title": "Merge PDFs",
+  "group": "extra",
+  "at": "02:40:09",
+  "shots": [
+   "merge-1.png",
+   "merge-2.png"
+  ],
+  "said": "merge these pdfs",
+  "checks": {
+   "made": [
+    "phone bill november (merged).pdf"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
+     "panel": "Merge into one PDF\ndry run\n2 files · originals are never changed\n#\tFile\n1\tphone bill november.pdf\n2\tbiology notes.pdf\nWill make: 1 PDF \"… (merged).pdf\" with all pages, in this order.\nMerge into one PDF\nClose"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
+     "panel": "Merge into one PDF\ndry run\n2 files · originals are never changed\n#\tFile\n1\tphone bill november.pdf\n2\tbiology notes.pdf\nWill make: 1 PDF \"… (merged).pdf\" with all pages, in this order.\nMerge into one PDF\nClose"
+    }
+   ],
+   [
+    0.0,
+    {
+     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
+     "panel": "Merge into one PDF\non this PC\nWorking… (you can keep using your PC)\nConverting 2 file(s)…\nClose"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Done! Made 1 file.",
+     "panel": "Merge into one PDF\nchecked\nDone in 0.0 s\nNew file\tSize\nphone bill november (merged).pdf\t1 KB\nOriginals untouched. Undo removes only these new files.\nShow file\nUndo\nClose"
+    }
+   ],
+   [
+    "after",
+    {
+     "bubble": "Done! Made 1 file.",
+     "panel": "Merge into one PDF\nchecked\nDone in 0.0 s\nNew file\tSize\nphone bill november (merged).pdf\t1 KB\nOriginals untouched. Undo removes only these new files.\nShow file\nUndo\nClose"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 5.7,
+  "log": []
+ },
+ {
+  "id": "text",
+  "title": "PDF to text",
+  "group": "extra",
+  "at": "02:40:16",
+  "shots": [
+   "text-1.png",
+   "text-2.png"
+  ],
+  "said": "turn this pdf to text",
+  "checks": {
+   "made": [
+    [
+     "phone bill november.txt",
+     "\n\nStarLink Mobile (sample bill)\n\nBill for November 2026\n\nPlan charge S$38.00\n\nRoaming S$6.40\n\nTotal due S$44.40 by 12 December 2026"
+    ]
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "PDF to text\ndry run\n1 file · originals are never changed\n#\tFile\n1\tphone bill november.pdf\nWill make: 1 .txt file with the text inside.\nPDF to text\nClose"
+    }
+   ],
+   [
+    "end",
+    {
+     "panel": "PDF to text\ndry run\n1 file · originals are never changed\n#\tFile\n1\tphone bill november.pdf\nWill make: 1 .txt file with the text inside.\nPDF to text\nClose"
+    }
+   ],
+   [
+    0.0,
+    {
+     "panel": "PDF to text\non this PC\nWorking… (you can keep using your PC)\nConverting 1 file(s)…\nClose"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Done! Made 1 file.",
+     "panel": "PDF to text\nchecked\nDone in 0.0 s\nNew file\tSize\nphone bill november.txt\t1 KB\nOriginals untouched. Undo removes only these new files.\nShow file\nUndo\nClose"
+    }
+   ],
+   [
+    "after",
+    {
+     "bubble": "Done! Made 1 file.",
+     "panel": "PDF to text\nchecked\nDone in 0.0 s\nNew file\tSize\nphone bill november.txt\t1 KB\nOriginals untouched. Undo removes only these new files.\nShow file\nUndo\nClose"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 5.4,
+  "log": []
+ },
+ {
+  "id": "recent",
+  "title": "Open my last file",
+  "group": "extra",
+  "at": "02:40:26",
+  "shots": [
+   "recent-1.png"
+  ],
+  "said": "open my last pdf",
+  "checks": {
+   "windows": [
+    "app.lumi.buddy-siw",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "cmd": "Lumi has taken command of your laptop\n· Opening your last pdf file\n■ Stop"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "I can't find a recent pdf file.. Want to try another name?",
+     "cmd": "Lumi has taken command of your laptop\n· Opening your last pdf file\n■ Stop"
+    }
+   ],
+   [
+    "end",
+    {}
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 8.8,
+  "log": []
+ },
+ {
+  "id": "settings",
+  "title": "Open the right settings page",
+  "group": "extra",
+  "at": "02:40:36",
+  "shots": [
+   "settings-1.png"
+  ],
+  "said": "open bluetooth settings",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Opening Bluetooth settings!",
+     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+    }
+   ],
+   [
+    "end",
+    {}
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 9.8,
+  "log": []
+ },
+ {
+  "id": "ram",
+  "title": "Free up RAM",
+  "group": "extra",
+  "at": "02:40:48",
+  "shots": [
+   "ram-1.png"
+  ],
+  "said": "free up ram",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Checking your memory…"
+    }
+   ],
+   [
+    0.8,
+    {
+     "bubble": "⚡ I freed 0.1 GB! 12.7 GB of 16 GB free · Auto speed boost: ON\nTurn auto OFF\nDone"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "⚡ I freed 0.1 GB! 12.7 GB of 16 GB free · Auto speed boost: ON\nTurn auto OFF\nDone"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 5.3,
+  "log": []
+ }
+]
