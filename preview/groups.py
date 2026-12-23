@@ -334,6 +334,20 @@ def g_brain():
     A("report", "Write a report as a Word file", "write a short report on coral reefs", done=lambda s: any("oral" in f for f in files(DOCS)), timeout=1200, settle=3, check=lambda: dict(docx=[f for f in files(DOCS) if f.endswith(".docx")], windows=titles()))
     for f in DOCS.rglob("*.docx"): shutil.copy(f, OUT / f.name)
     ps("Stop-Process -Name msedge,WINWORD,wordpad -Force -EA 0")
+def g_last():
+    samples(); L.launch(); L.onboard(brain=True)
+    def go(r):
+        v = video("trip", 5); r["said"] = "plan a 3D2N trip to penang"
+        try:
+            r["input"] = L.say(r["said"]); t0 = time.time(); r["reached"] = bool(L.until(lambda s: re.search(r"Day 3 · Evening|Tip", s.get("board", "")), 240, r["states"], 1)); r["checks"]["secs"] = round(time.time() - t0); time.sleep(4); r["shots"].append(shot("trip-done"))
+            r["checks"]["save"] = L.btn("Save as Word", 5); time.sleep(8); r["shots"].append(shot("trip-saved")); r["checks"]["docx"] = [f for f in files(DOCS) if f.endswith(".docx")]
+            for f in DOCS.rglob("*.docx"): shutil.copy(f, OUT / f.name)
+        finally: r["video"] = v.stop()
+    F("trip", "Trip planner", go); L.press(".lb button", "✕", 3); keys("esc"); time.sleep(2)
+    def summ(r):
+        edge("https://en.wikipedia.org/wiki/Merlion", "Merlion"); click(700, 500); r["said"] = "[button] Sum it up"; L.open_ask(); time.sleep(0.6); L.press(".askbar-chips button", "Sum it up"); r["reached"] = bool(L.until(lambda s: len(s.get("bubble", "")) > 150, 180, r["states"])); time.sleep(8); r["shots"].append(shot("sum-again")); r["states"].append(["end", L.state()])
+    F("sum", "Sum it up", summ)
+
 # =============================== cute Jarvis test drive, 3 times each ===============================
 def g_jarvis():
     samples(); L.launch(); L.onboard(brain=True); F("cal", "calendar connect", lambda r: calendar_connect(r))
