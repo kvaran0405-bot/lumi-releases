@@ -1,0 +1,393 @@
+[
+ {
+  "id": "skip-intro",
+  "title": "Skip the intro",
+  "group": "skip",
+  "at": "01:53:10",
+  "shots": [
+   "skip-skip-before.png",
+   "skip-skip-after.png",
+   "skip-first-name.png",
+   "skip-first-neon.png",
+   "skip-first-dress.png",
+   "skip-first-tips.png",
+   "skip-first-heart.png",
+   "skip-brain-offer.png"
+  ],
+  "said": null,
+  "checks": {
+   "what is under the Skip button": [
+    "rect.",
+    "svg.lumi-svg",
+    "DIV.lumi",
+    "BUTTON.cine-skip"
+   ],
+   "intro skipped": false,
+   "ask bar opened instead": true
+  },
+  "states": [
+   [
+    0.1,
+    {}
+   ],
+   [
+    "3 s after clicking Skip",
+    {
+     "ask": "✦\n💡 Explain my screen\n✦ Sum it up\n📧 Check my email\n✍️ Fix my writing\n✅ To-do from this\n🔎 Find a file\n🚀 Speed up PC",
+     "cine": "It's home to the"
+    }
+   ],
+   [
+    0.0,
+    {
+     "cine": "It's home to the Glo"
+    }
+   ],
+   [
+    0.4,
+    {
+     "cine": "It's home to the Glowborn: little"
+    }
+   ],
+   [
+    0.8,
+    {
+     "cine": "It's home to the Glowborn: little robots who ha"
+    }
+   ],
+   [
+    1.2,
+    {
+     "cine": "It's home to the Glowborn: little robots who hatch strong, a"
+    }
+   ],
+   [
+    1.6,
+    {
+     "cine": "It's home to the Glowborn: little robots who hatch strong, armored and s"
+    }
+   ],
+   [
+    2.0,
+    {
+     "cine": "It's home to the Glowborn: little robots who hatch strong, armored and shining."
+    }
+   ],
+   [
+    3.7,
+    {
+     "cine": "All of"
+    }
+   ],
+   [
+    4.1,
+    {
+     "cine": "All of them… except"
+    }
+   ],
+   [
+    4.5,
+    {
+     "cine": "All of them… except one. Small."
+    }
+   ],
+   [
+    4.9,
+    {
+     "cine": "All of them… except one. Small. Plain. Its co"
+    }
+   ],
+   [
+    5.3,
+    {
+     "cine": "All of them… except one. Small. Plain. Its core barely fli"
+    }
+   ],
+   [
+    5.7,
+    {
+     "cine": "All of them… except one. Small. Plain. Its core barely flickers."
+    }
+   ],
+   [
+    7.3,
+    {
+     "cine": "But sea"
+    }
+   ],
+   [
+    7.7,
+    {
+     "cine": "But sealed inside it"
+    }
+   ],
+   [
+    8.1,
+    {
+     "cine": "But sealed inside it sleeps the"
+    }
+   ],
+   [
+    8.6,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart,"
+    }
+   ],
+   [
+    9.0,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of th"
+    }
+   ],
+   [
+    9.4,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of the very first"
+    }
+   ],
+   [
+    9.8,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of the very first Glowborn."
+    }
+   ],
+   [
+    11.4,
+    {
+     "cine": "Onl"
+    }
+   ],
+   [
+    11.8,
+    {
+     "cine": "Only a true bond"
+    }
+   ],
+   [
+    12.2,
+    {
+     "cine": "Only a true bond with one per"
+    }
+   ],
+   [
+    12.7,
+    {
+     "cine": "Only a true bond with one person can break"
+    }
+   ],
+   [
+    13.1,
+    {
+     "cine": "Only a true bond with one person can break its seals. To"
+    }
+   ],
+   [
+    13.5,
+    {
+     "cine": "Only a true bond with one person can break its seals. Tonight, it's s"
+    }
+   ],
+   [
+    13.9,
+    {
+     "cine": "Only a true bond with one person can break its seals. Tonight, it's searching for y"
+    }
+   ],
+   [
+    14.3,
+    {
+     "cine": "Only a true bond with one person can break its seals. Tonight, it's searching for you…"
+    }
+   ],
+   [
+    15.9,
+    {
+     "cine": "A little",
+     "star": "(shown)"
+    }
+   ],
+   [
+    16.3,
+    {
+     "cine": "A little Glowborn is l",
+     "star": "(shown)"
+    }
+   ],
+   [
+    16.8,
+    {
+     "cine": "A little Glowborn is lost out there.",
+     "star": "(shown)"
+    }
+   ],
+   [
+    17.2,
+    {
+     "cine": "A little Glowborn is lost out there. Click it to",
+     "star": "(shown)"
+    }
+   ],
+   [
+    17.6,
+    {
+     "cine": "A little Glowborn is lost out there. Click it to guide it to yo",
+     "star": "(shown)"
+    }
+   ],
+   [
+    18.0,
+    {
+     "cine": "A little Glowborn is lost out there. Click it to guide it to you ✦",
+     "star": "(shown)"
+    }
+   ],
+   [
+    24.6,
+    {
+     "cine": "A little Glowborn is lost out there. Click it to guide it to you ✦"
+    }
+   ],
+   [
+    25.0,
+    {
+     "cine": "It found yo"
+    }
+   ],
+   [
+    25.4,
+    {
+     "cine": "It found you anyway. It'"
+    }
+   ],
+   [
+    25.8,
+    {
+     "cine": "It found you anyway. It's turning tow"
+    }
+   ],
+   [
+    26.2,
+    {
+     "cine": "It found you anyway. It's turning toward YOUR scre"
+    }
+   ],
+   [
+    26.6,
+    {
+     "cine": "It found you anyway. It's turning toward YOUR screen."
+    }
+   ],
+   [
+    28.3,
+    {
+     "cine": "Br"
+    }
+   ],
+   [
+    28.7,
+    {
+     "cine": "Brace yourself…"
+    }
+   ],
+   [
+    29.9,
+    {}
+   ],
+   [
+    35.8,
+    {
+     "cine": "…so"
+    }
+   ],
+   [
+    36.3,
+    {
+     "cine": "…something i"
+    }
+   ],
+   [
+    36.7,
+    {
+     "cine": "…something is moving in"
+    }
+   ],
+   [
+    37.1,
+    {
+     "cine": "…something is moving in there."
+    }
+   ],
+   [
+    38.4,
+    {
+     "cine": "…something is moving in there.",
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    38.8,
+    {
+     "cine": "Click the cap",
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    39.2,
+    {
+     "cine": "Click the capsule to open",
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    39.6,
+    {
+     "cine": "Click the capsule to open it",
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    2.1,
+    {
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    2.5,
+    {}
+   ],
+   [
+    4.6,
+    {
+     "bubble": "…Where am I?"
+    }
+   ],
+   [
+    6.2,
+    {
+     "bubble": "Whoa. It's so bright here."
+    }
+   ],
+   [
+    8.3,
+    {
+     "bubble": "Wait… are you the one my Prism Heart was pulling me toward?"
+    }
+   ],
+   [
+    10.3,
+    {
+     "bubble": "It's you! I found you! 🥹"
+    }
+   ],
+   [
+    12.3,
+    {
+     "bubble": "Back home, a light gets its name from its person. What will you call me?"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 177.5,
+  "log": []
+ }
+]
