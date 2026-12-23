@@ -3,7 +3,7 @@
   "id": "update",
   "title": "Updates herself: 0.2.19 to 0.2.37",
   "group": "update",
-  "at": "01:36:58",
+  "at": "01:54:27",
   "shots": [
    "update-offer.png",
    "update-going.png",
@@ -20,14 +20,36 @@
    [
     0.0,
     {
-     "bubble": "Back home, a light gets its name from its person. What will you call me?",
-     "ask": "✦\n💡 Explain my screen\n✦ Sum it up\n📧 Check my email\n✍️ Fix my writing\n✅ To-do from this\n🔎 Find a file\n🚀 Speed up PC",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait."
+    }
+   ],
+   [
+    6.0,
+    {}
+   ],
+   [
+    107.5,
+    {
+     "gift": "(shown)"
+    }
+   ],
+   [
+    108.5,
+    {
+     "bubble": "Ooh, a present just landed! Click it!",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    113.6,
+    {
+     "gift": "(shown)"
     }
    ]
   ],
   "reached": false,
   "error": null,
-  "secs": 638.1
+  "secs": 640.4,
+  "log": []
  }
 ]
