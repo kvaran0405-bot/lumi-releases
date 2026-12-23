@@ -8,7 +8,26 @@
    "moment-01-1.2min.png",
    "moment-02-1.8min.png",
    "moment-03-1.8min.png",
-   "moment-04-1.9min.png"
+   "moment-04-1.9min.png",
+   "moment-05-1.9min.png",
+   "moment-06-2.0min.png",
+   "moment-07-5.7min.png",
+   "moment-08-7.8min.png",
+   "moment-09-9.4min.png",
+   "moment-10-17.8min.png",
+   "moment-11-17.8min.png",
+   "moment-12-27.8min.png",
+   "moment-13-34.8min.png",
+   "moment-14-34.8min.png",
+   "moment-15-34.8min.png",
+   "moment-16-34.9min.png",
+   "moment-17-34.9min.png",
+   "moment-18-34.9min.png",
+   "moment-19-34.9min.png",
+   "moment-20-34.9min.png",
+   "moment-21-35.1min.png",
+   "moment-22-69.8min.png",
+   "moment-23-69.9min.png"
   ],
   "states": [
    [
@@ -32,13 +51,127 @@
    [
     1.8,
     {
-     "bubble": "You got: Pixel Shades! Wear it now?\nWear it\nLater"
+     "bubble": "You got: Heart Glasses! Wear it now?\nWear it\nLater"
     }
    ],
    [
     1.9,
     {
      "bubble": "Quest done: Change Lumi's outfit! Claim ✦ 15 in Daily 🔥\nClaim"
+    }
+   ],
+   [
+    1.9,
+    {
+     "hub": "Daily\n✦ 0\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🔥\n0-day streak\nBest 0 · 🛡 1 shield (covers a missed day)\nLOGIN GIFTS\nDay 1\n✦\n20\nDay 2\n✦\n30\nDay 3\n✦\n40\nDay 4\n✦\n50\nDay 5\n✦\n60\nDay 6\n✦\n80\nDay 7\n🎁\n150\nClaim today's ✦ 20\nTODAY'S QUESTS\nChange Lumi's outfit\n+15 ✦\nUse an instant power (open, play, timer…)\n✦ 20\nTry Smash mode\n✦ 20\n\nNew quests and gifts every day at midnight."
+    }
+   ],
+   [
+    2.0,
+    {
+     "pill": "✦ +10 Sparks! 8 more things to discover."
+    }
+   ],
+   [
+    5.7,
+    {
+     "bubble": "Aww, thank you!"
+    }
+   ],
+   [
+    7.8,
+    {
+     "bubble": "Peekaboo! 👀"
+    }
+   ],
+   [
+    9.4,
+    {
+     "bubble": "Hehe, that tickles!"
+    }
+   ],
+   [
+    17.8,
+    {
+     "bubble": "Hold on, I'm making you something…"
+    }
+   ],
+   [
+    17.8,
+    {
+     "bubble": "For you 💖 No reason. Just because."
+    }
+   ],
+   [
+    27.8,
+    {
+     "bubble": "💖 Bond level 2: Buddies! My heart core feels brighter."
+    }
+   ],
+   [
+    34.8,
+    {
+     "bubble": "Wait… a memory is coming back to me…"
+    }
+   ],
+   [
+    34.8,
+    {
+     "memory": "MEMORY 1 · THE GLOW\n\nI remember now… I'm"
+    }
+   ],
+   [
+    34.8,
+    {
+     "memory": "MEMORY 1 · THE GLOW\n\nI remember now… I'm a Glowborn. Back home, every Glowborn hatches s"
+    }
+   ],
+   [
+    34.9,
+    {
+     "memory": "MEMORY 1 · THE GLOW\n\nI remember now… I'm a Glowborn. Back home, every Glowborn hatches strong and armored.\n\nI hat"
+    }
+   ],
+   [
+    34.9,
+    {
+     "memory": "MEMORY 1 · THE GLOW\n\nI remember now… I'm a Glowborn. Back home, every Glowborn hatches strong and armored.\n\nI hatched tiny. No armor. Everyone said I was a mist"
+    }
+   ],
+   [
+    34.9,
+    {
+     "memory": "MEMORY 1 · THE GLOW\n\nI remember now… I'm a Glowborn. Back home, every Glowborn hatches strong and armored.\n\nI hatched tiny. No armor. Everyone said I was a mistake.\n\nSo I left to find t"
+    }
+   ],
+   [
+    34.9,
+    {
+     "memory": "MEMORY 1 · THE GLOW\n\nI remember now… I'm a Glowborn. Back home, every Glowborn hatches strong and armored.\n\nI hatched tiny. No armor. Everyone said I was a mistake.\n\nSo I left to find the one person who could prove them wrong. I fou"
+    }
+   ],
+   [
+    34.9,
+    {
+     "memory": "MEMORY 1 · THE GLOW\n\nI remember now… I'm a Glowborn. Back home, every Glowborn hatches strong and armored.\n\nI hatched tiny. No armor. Everyone said I was a mistake.\n\nSo I left to find the one person who could prove them wrong. I found you.\n\nI'm glad you did\nWait, why me?"
+    }
+   ],
+   [
+    35.1,
+    {
+     "bubble": "Me too. More than you know. 💖"
+    }
+   ],
+   [
+    69.8,
+    {
+     "bubble": "We've been hanging out for over an hour! This calls for a dance!"
+    }
+   ],
+   [
+    69.9,
+    {
+     "bubble": "Bond level 2: Buddies! 🎉"
     }
    ]
   ],
