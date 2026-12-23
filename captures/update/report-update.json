@@ -3,7 +3,7 @@
   "id": "update",
   "title": "Updates herself: 0.2.19 to 0.2.37",
   "group": "update",
-  "at": "01:54:27",
+  "at": "02:12:45",
   "shots": [
    "update-offer.png",
    "update-going.png",
@@ -12,44 +12,37 @@
   "said": null,
   "checks": {
    "before": "0.2.19",
-   "clicked": null,
-   "after": "0.2.19",
+   "clicked": "Update me!",
+   "after": "0.2.37",
    "running again": true
   },
   "states": [
    [
     0.0,
-    {
-     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait."
-    }
-   ],
-   [
-    6.0,
     {}
    ],
    [
-    107.5,
+    2.0,
     {
-     "gift": "(shown)"
+     "bubble": "Lumi is here! Press Ctrl+Space to ask me anything."
     }
    ],
    [
-    108.5,
+    7.0,
     {
-     "bubble": "Ooh, a present just landed! Click it!",
-     "gift": "(shown)"
+     "bubble": "Hi! Your daily gift and quests are ready ✨\n🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM.\nOpen Daily\nLater"
     }
    ],
    [
-    113.6,
+    45.2,
     {
-     "gift": "(shown)"
+     "bubble": "Psst! A shiny new me (v0.2.37) is ready ✨ It takes a few seconds.\nUpdate me!\nLater"
     }
    ]
   ],
-  "reached": false,
+  "reached": true,
   "error": null,
-  "secs": 640.4,
+  "secs": 77.3,
   "log": []
  }
 ]
