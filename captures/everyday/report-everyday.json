@@ -3,7 +3,7 @@
   "id": "open-app",
   "title": "Open an app",
   "group": "everyday",
-  "at": "01:36:52",
+  "at": "01:54:14",
   "shots": [
    "open-app-1.png"
   ],
@@ -12,8 +12,8 @@
    "windows": [
     "Untitled - Notepad",
     "app.lumi.buddy-siw",
-    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent",
-    "System Properties"
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
    ]
   },
   "states": [
@@ -36,21 +36,21 @@
     "end",
     {
      "bubble": "Opening notepad!",
-     "pill": "✦ +20 Sparks! 8 more things to discover.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening notepad\n■ Stop"
+     "pill": "✦ +20 Sparks! 8 more things to discover."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.1
+  "secs": 3.1,
+  "log": []
  },
  {
   "id": "type",
   "title": "Type for you",
   "group": "everyday",
-  "at": "01:36:58",
+  "at": "01:54:20",
   "shots": [
    "type-1.png"
   ],
@@ -67,21 +67,21 @@
    [
     "end",
     {
-     "bubble": "Typing!",
-     "cmd": "Lumi has taken command of your laptop\n· Typing\n■ Stop"
+     "bubble": "Typing!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.1
+  "secs": 3.4,
+  "log": []
  },
  {
   "id": "app-chain",
   "title": "Two steps in one request",
   "group": "everyday",
-  "at": "01:37:02",
+  "at": "01:54:25",
   "shots": [
    "app-chain-1.png"
   ],
@@ -91,8 +91,8 @@
     "*Untitled - Notepad",
     "*Untitled - Notepad",
     "app.lumi.buddy-siw",
-    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent",
-    "System Properties"
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
    ]
   },
   "states": [
@@ -106,21 +106,21 @@
    [
     "end",
     {
-     "bubble": "Typing!",
-     "cmd": "Lumi has taken command of your laptop\n· Typing\n■ Stop"
+     "bubble": "Typing!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 7.1
+  "secs": 7.1,
+  "log": []
  },
  {
   "id": "website",
   "title": "Open a website",
   "group": "everyday",
-  "at": "01:37:12",
+  "at": "01:54:34",
   "shots": [
    "website-1.png"
   ],
@@ -128,36 +128,41 @@
   "checks": {
    "windows": [
     "Wikipedia - Profile 1 - Microsoft​ Edge",
-    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent",
     "app.lumi.buddy-siw",
-    "System Properties"
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
    ]
   },
   "states": [
    [
-    0.3,
+    0.1,
     {
      "bubble": "Opening wikipedia!",
      "cmd": "Lumi has taken command of your laptop\n· Opening wikipedia\n■ Stop"
     }
    ],
    [
-    "end",
+    1.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n· Opening wikipedia\n■ Stop"
+     "bubble": "Opening wikipedia!"
     }
+   ],
+   [
+    "end",
+    {}
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 7.8
+  "secs": 12.4,
+  "log": []
  },
  {
   "id": "search",
   "title": "Search the web for you",
   "group": "everyday",
-  "at": "01:37:21",
+  "at": "01:54:48",
   "shots": [
    "search-1.png"
   ],
@@ -165,14 +170,14 @@
   "checks": {
    "windows": [
     "Merlion - Wikipedia and 1 more page - Profile 1 - Microsoft​ Edge",
-    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent",
     "app.lumi.buddy-siw",
-    "System Properties"
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
    ]
   },
   "states": [
    [
-    0.1,
+    0.0,
     {
      "bubble": "Searching Wikipedia for \"merlion\"!",
      "cmd": "Lumi has taken command of your laptop\n· Searching Wikipedia for \"merlion\"\n■ Stop"
@@ -180,31 +185,30 @@
    ],
    [
     "end",
-    {
-     "cmd": "Lumi has taken command of your laptop\n· Searching Wikipedia for \"merlion\"\n■ Stop"
-    }
+    {}
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 9.0
+  "secs": 8.5,
+  "log": []
  },
  {
   "id": "maps",
   "title": "Directions",
   "group": "everyday",
-  "at": "01:37:31",
+  "at": "01:54:58",
   "shots": [
    "maps-1.png"
   ],
-  "said": "directions to changi airport from orchard road",
+  "said": "directions to changi airport from orchard road singapore",
   "checks": {
    "windows": [
-    "Orchard Rd, Choctaw, OK 73020 to Singapore Changi Airport - Google Maps and 2 more pages - Profile 1 - Microsoft​ Edge",
-    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent",
+    "Orchard Rd, Singapore to Singapore Changi Airport - Google Maps and 2 more pages - Profile 1 - Microsoft​ Edge",
     "app.lumi.buddy-siw",
-    "System Properties"
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
    ]
   },
   "states": [
@@ -217,21 +221,20 @@
    ],
    [
     "end",
-    {
-     "cmd": "Lumi has taken command of your laptop\n· Getting directions to changi airport\n■ Stop"
-    }
+    {}
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 10.2
+  "secs": 9.9,
+  "log": []
  },
  {
   "id": "volume",
   "title": "Volume by words",
   "group": "everyday",
-  "at": "01:37:43",
+  "at": "01:55:09",
   "shots": [
    "volume-1.png"
   ],
@@ -242,7 +245,7 @@
   },
   "states": [
    [
-    0.1,
+    0.0,
     {
      "bubble": "Volume to 30%!",
      "cmd": "Lumi has taken command of your laptop\n· Volume to 30%\n■ Stop"
@@ -251,21 +254,21 @@
    [
     "end",
     {
-     "bubble": "💖 Bond level 2: Buddies! My heart core feels brighter.",
-     "cmd": "Lumi has taken command of your laptop\n· Volume to 30%\n■ Stop"
+     "bubble": "💖 Bond level 2: Buddies! My heart core feels brighter."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.9
+  "secs": 4.0,
+  "log": []
  },
  {
   "id": "dark",
   "title": "Change a Windows setting: dark mode",
   "group": "everyday",
-  "at": "01:37:48",
+  "at": "01:55:14",
   "shots": [
    "dark-1.png"
   ],
@@ -278,28 +281,27 @@
    [
     0.0,
     {
-     "bubble": "Dark mode on.",
-     "cmd": "Lumi has taken command of your laptop\n· Volume to 30%\n■ Stop"
+     "bubble": "Dark mode on."
     }
    ],
    [
     "end",
     {
-     "bubble": "Dark mode on.",
-     "cmd": "Lumi has taken command of your laptop\n· Volume to 30%\n■ Stop"
+     "bubble": "Dark mode on."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.9
+  "secs": 3.9,
+  "log": []
  },
  {
   "id": "light",
   "title": "…and back",
   "group": "everyday",
-  "at": "01:37:53",
+  "at": "01:55:20",
   "shots": [
    "light-1.png"
   ],
@@ -309,30 +311,29 @@
   },
   "states": [
    [
-    0.0,
+    0.1,
     {
-     "bubble": "Light mode on.",
-     "cmd": "Lumi has taken command of your laptop\n· Volume to 30%\n■ Stop"
+     "bubble": "Light mode on."
     }
    ],
    [
     "end",
     {
-     "bubble": "Light mode on.",
-     "cmd": "Lumi has taken command of your laptop\n· Volume to 30%\n■ Stop"
+     "bubble": "Light mode on."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 4.3
+  "secs": 3.9,
+  "log": []
  },
  {
   "id": "settings",
   "title": "Open the right settings page",
   "group": "everyday",
-  "at": "01:37:58",
+  "at": "01:55:25",
   "shots": [
    "settings-1.png"
   ],
@@ -340,14 +341,14 @@
   "checks": {
    "windows": [
     "Settings",
-    "Default",
     "app.lumi.buddy-siw",
-    "System Properties"
+    "System Properties",
+    "Default"
    ]
   },
   "states": [
    [
-    0.3,
+    0.7,
     {
      "bubble": "Opening Bluetooth settings!",
      "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
@@ -356,21 +357,21 @@
    [
     "end",
     {
-     "bubble": "Opening Bluetooth settings!",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Opening Bluetooth settings!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 5.0
+  "secs": 5.3,
+  "log": []
  },
  {
   "id": "timer",
   "title": "Timer",
   "group": "everyday",
-  "at": "01:38:05",
+  "at": "01:55:31",
   "shots": [
    "timer-1.png",
    "timer-2.png"
@@ -383,48 +384,43 @@
    [
     0.0,
     {
-     "bubble": "Timer set for 8 seconds! ⏱️",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Timer set for 8 seconds! ⏱️"
     }
    ],
    [
     "end",
     {
-     "bubble": "Timer set for 8 seconds! ⏱️",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Timer set for 8 seconds! ⏱️"
     }
    ],
    [
     4.4,
-    {
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
-    }
+    {}
    ],
    [
     7.3,
     {
-     "bubble": "⏰ Time's up!\nGot it!",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "⏰ Time's up!\nGot it!"
     }
    ],
    [
     "after",
     {
-     "bubble": "⏰ Time's up!\nGot it!",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "⏰ Time's up!\nGot it!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 9.7
+  "secs": 10.0,
+  "log": []
  },
  {
   "id": "remind",
   "title": "Reminder",
   "group": "everyday",
-  "at": "01:38:16",
+  "at": "01:55:43",
   "shots": [
    "remind-1.png",
    "remind-2.png"
@@ -437,48 +433,43 @@
    [
     0.0,
     {
-     "bubble": "I'll remind you to drink water! 📝",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "I'll remind you to drink water! 📝"
     }
    ],
    [
     "end",
     {
-     "bubble": "I'll remind you to drink water! 📝",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "I'll remind you to drink water! 📝"
     }
    ],
    [
     4.9,
-    {
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
-    }
+    {}
    ],
    [
     5.3,
     {
-     "bubble": "⏰ Reminder: drink water\nGot it!",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "⏰ Reminder: drink water\nGot it!"
     }
    ],
    [
     "after",
     {
-     "bubble": "⏰ Reminder: drink water\nGot it!",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "⏰ Reminder: drink water\nGot it!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 7.9
+  "secs": 8.1,
+  "log": []
  },
  {
   "id": "math",
   "title": "Exact maths",
   "group": "everyday",
-  "at": "01:38:25",
+  "at": "01:55:52",
   "shots": [
    "math-1.png"
   ],
@@ -488,28 +479,27 @@
    [
     0.0,
     {
-     "bubble": "17.5% of 2,340 is 409.5.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "17.5% of 2,340 is 409.5."
     }
    ],
    [
     "end",
     {
-     "bubble": "17.5% of 2,340 is 409.5.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "17.5% of 2,340 is 409.5."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.4
+  "secs": 2.6,
+  "log": []
  },
  {
   "id": "units",
   "title": "Unit conversion",
   "group": "everyday",
-  "at": "01:38:28",
+  "at": "01:55:56",
   "shots": [
    "units-1.png"
   ],
@@ -519,28 +509,27 @@
    [
     0.0,
     {
-     "bubble": "26.2 miles is 42.16 km.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "26.2 miles is 42.16 km."
     }
    ],
    [
     "end",
     {
-     "bubble": "26.2 miles is 42.16 km.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "26.2 miles is 42.16 km."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.6
+  "secs": 2.1,
+  "log": []
  },
  {
   "id": "money",
   "title": "Currency (live rate)",
   "group": "everyday",
-  "at": "01:38:32",
+  "at": "01:55:59",
   "shots": [
    "money-1.png"
   ],
@@ -550,28 +539,27 @@
    [
     0.0,
     {
-     "bubble": "26.2 miles is 42.16 km.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "26.2 miles is 42.16 km."
     }
    ],
    [
     "end",
     {
-     "bubble": "100 USD is about 130.12 SGD (rate 1.3012, 2026-12-23).",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "100 USD is about 130.12 SGD (rate 1.3012, 2026-12-23)."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.1
+  "secs": 2.5,
+  "log": []
  },
  {
   "id": "weather",
   "title": "Weather",
   "group": "everyday",
-  "at": "01:38:35",
+  "at": "01:56:03",
   "shots": [
    "weather-1.png"
   ],
@@ -581,35 +569,33 @@
    [
     0.0,
     {
-     "bubble": "Checking the sky…",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Checking the sky…"
     }
    ],
    [
-    1.2,
+    0.8,
     {
-     "bubble": "🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM."
     }
    ],
    [
     "end",
     {
-     "bubble": "🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "🌧️ Today in Singapore: 24-30°C, heavy rain, rain on and off from about 2 PM."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.5
+  "secs": 3.5,
+  "log": []
  },
  {
   "id": "umbrella",
   "title": "Do I need an umbrella",
   "group": "everyday",
-  "at": "01:38:40",
+  "at": "01:56:08",
   "shots": [
    "umbrella-1.png"
   ],
@@ -619,35 +605,33 @@
    [
     0.0,
     {
-     "bubble": "Checking the sky…",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Checking the sky…"
     }
    ],
    [
     0.8,
     {
-     "bubble": "☁️ Tomorrow in Singapore: 24-30°C, cloudy.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "☁️ Tomorrow in Singapore: 24-30°C, cloudy."
     }
    ],
    [
     "end",
     {
-     "bubble": "☁️ Tomorrow in Singapore: 24-30°C, cloudy.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "☁️ Tomorrow in Singapore: 24-30°C, cloudy."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.2
+  "secs": 3.5,
+  "log": []
  },
  {
   "id": "remember",
   "title": "Remembers things you say",
   "group": "everyday",
-  "at": "01:38:45",
+  "at": "01:56:12",
   "shots": [
    "remember-1.png"
   ],
@@ -657,59 +641,57 @@
    [
     0.0,
     {
-     "bubble": "Got it! I'll remember your favourite food: laksa.\nThanks\nForget it",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Got it! I'll remember your favourite food: laksa.\nThanks\nForget it"
     }
    ],
    [
     "end",
     {
-     "bubble": "Got it! I'll remember your favourite food: laksa.\nThanks\nForget it",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Got it! I'll remember your favourite food: laksa.\nThanks\nForget it"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.3
+  "secs": 2.7,
+  "log": []
  },
  {
   "id": "exam",
   "title": "Remembers what's coming up",
   "group": "everyday",
-  "at": "01:38:48",
+  "at": "01:56:16",
   "shots": [
    "exam-1.png"
   ],
-  "said": "I have an exam on Thursday",
+  "said": "I have an exam on Monday",
   "checks": {},
   "states": [
    [
     0.0,
     {
-     "bubble": "Noted 📝 your exam today. I'll ask how it went!\nThanks\nForget it",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Noted 📝 your exam on Monday. I'll ask how it went!\nThanks\nForget it"
     }
    ],
    [
     "end",
     {
-     "bubble": "Noted 📝 your exam today. I'll ask how it went!\nThanks\nForget it",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Noted 📝 your exam on Monday. I'll ask how it went!\nThanks\nForget it"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.7
+  "secs": 2.2,
+  "log": []
  },
  {
   "id": "memory",
   "title": "See and delete what Lumi remembers",
   "group": "everyday",
-  "at": "01:38:52",
+  "at": "01:56:20",
   "shots": [
    "memory-1.png"
   ],
@@ -719,28 +701,27 @@
    [
     0.0,
     {
-     "panel": "What Lumi remembers\nmemory\nWhat you told me, so I can help and check in. It stays on this PC. Tap Forget on anything.\nmy favourite food fact\nlaksa\nForget\nexam coming up · Thu, Dec 24\nThu Dec 24 2026\nForget\nForget everything\nClose",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "panel": "What Lumi remembers\nmemory\nWhat you told me, so I can help and check in. It stays on this PC. Tap Forget on anything.\nmy favourite food fact\nlaksa\nForget\nexam coming up · Mon, Dec 28\nMon Dec 28 2026\nForget\nForget everything\nClose"
     }
    ],
    [
     "end",
     {
-     "panel": "What Lumi remembers\nmemory\nWhat you told me, so I can help and check in. It stays on this PC. Tap Forget on anything.\nmy favourite food fact\nlaksa\nForget\nexam coming up · Thu, Dec 24\nThu Dec 24 2026\nForget\nForget everything\nClose",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "panel": "What Lumi remembers\nmemory\nWhat you told me, so I can help and check in. It stays on this PC. Tap Forget on anything.\nmy favourite food fact\nlaksa\nForget\nexam coming up · Mon, Dec 28\nMon Dec 28 2026\nForget\nForget everything\nClose"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.1
+  "secs": 2.5,
+  "log": []
  },
  {
   "id": "plan-add",
   "title": "Daily plan: add",
   "group": "everyday",
-  "at": "01:38:55",
+  "at": "01:56:23",
   "shots": [
    "plan-add-1.png"
   ],
@@ -750,28 +731,27 @@
    [
     0.0,
     {
-     "bubble": "Added 3 things. 3 on your plan.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Added 3 things. 3 on your plan."
     }
    ],
    [
     "end",
     {
-     "bubble": "Added 3 things. 3 on your plan.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Added 3 things. 3 on your plan."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.1
+  "secs": 3.2,
+  "log": []
  },
  {
   "id": "plan-done",
   "title": "Daily plan: tick off",
   "group": "everyday",
-  "at": "01:39:00",
+  "at": "01:56:28",
   "shots": [
    "plan-done-1.png"
   ],
@@ -781,28 +761,27 @@
    [
     0.0,
     {
-     "bubble": "Ticked off \"call the bank\"! 2 to go.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Ticked off \"call the bank\"! 2 to go."
     }
    ],
    [
     "end",
     {
-     "bubble": "Ticked off \"call the bank\"! 2 to go.",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "Ticked off \"call the bank\"! 2 to go."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.7
+  "secs": 2.6,
+  "log": []
  },
  {
   "id": "plan",
   "title": "Daily plan: show",
   "group": "everyday",
-  "at": "01:39:04",
+  "at": "01:56:32",
   "shots": [
    "plan-1.png"
   ],
@@ -819,28 +798,27 @@
    [
     0.0,
     {
-     "bubble": "2 on your plan: buy milk; finish slides",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "2 on your plan: buy milk; finish slides"
     }
    ],
    [
     "end",
     {
-     "bubble": "2 on your plan: buy milk; finish slides",
-     "cmd": "Lumi has taken command of your laptop\n· Opening Bluetooth settings\n■ Stop"
+     "bubble": "2 on your plan: buy milk; finish slides"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.6
+  "secs": 2.2,
+  "log": []
  },
  {
   "id": "side",
   "title": "Windows side by side",
   "group": "everyday",
-  "at": "01:39:10",
+  "at": "01:56:38",
   "shots": [
    "side-1.png"
   ],
@@ -872,27 +850,28 @@
    [
     "end",
     {
-     "bubble": "Notepad on the left, settings on the right!",
-     "cmd": "Lumi has taken command of your laptop\n· Notepad on the left, settings on the right\n■ Stop"
+     "bubble": "Notepad on the left, settings on the right!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.2
+  "secs": 3.2,
+  "log": []
  },
  {
   "id": "focus",
   "title": "Focus mode",
   "group": "everyday",
-  "at": "01:39:15",
+  "at": "01:56:42",
   "shots": [
    "focus-1.png"
   ],
   "said": "focus on notepad",
   "checks": {
    "minimised": [
+    "System Properties",
     "Default",
     "Settings"
    ]
@@ -908,31 +887,33 @@
    [
     "end",
     {
-     "bubble": "Say \"bring my windows back\" when you're done.",
-     "cmd": "Lumi has taken command of your laptop\n· Just notepad. Everything else is tucked away.\n■ Stop"
+     "bubble": "Say \"bring my windows back\" when you're done."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.6
+  "secs": 3.5,
+  "log": []
  },
  {
   "id": "restore",
   "title": "Bring my windows back",
   "group": "everyday",
-  "at": "01:39:20",
+  "at": "01:56:47",
   "shots": [
    "restore-1.png"
   ],
   "said": "bring my windows back",
   "checks": {
-   "minimised": []
+   "minimised": [
+    "System Properties"
+   ]
   },
   "states": [
    [
-    0.0,
+    0.1,
     {
      "bubble": "Bringing everything back!",
      "cmd": "Lumi has taken command of your laptop\n· Bringing everything back\n■ Stop"
@@ -941,21 +922,21 @@
    [
     "end",
     {
-     "bubble": "Bringing everything back!",
-     "cmd": "Lumi has taken command of your laptop\n· Bringing everything back\n■ Stop"
+     "bubble": "Bringing everything back!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.7
+  "secs": 3.7,
+  "log": []
  },
  {
   "id": "close",
   "title": "Close an app",
   "group": "everyday",
-  "at": "01:39:25",
+  "at": "01:56:52",
   "shots": [
    "close-1.png"
   ],
@@ -970,7 +951,7 @@
   },
   "states": [
    [
-    0.1,
+    0.0,
     {
      "bubble": "Closing settings.",
      "cmd": "Lumi has taken command of your laptop\n· Closing settings.\n■ Stop"
@@ -979,21 +960,21 @@
    [
     "end",
     {
-     "bubble": "Closing settings.",
-     "cmd": "Lumi has taken command of your laptop\n· Closing settings.\n■ Stop"
+     "bubble": "Closing settings."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 3.9
+  "secs": 3.9,
+  "log": []
  },
  {
   "id": "folder",
   "title": "Open a folder",
   "group": "everyday",
-  "at": "01:39:30",
+  "at": "01:56:57",
   "shots": [
    "folder-1.png"
   ],
@@ -1017,21 +998,21 @@
    [
     "end",
     {
-     "bubble": "Opening your downloads!",
-     "cmd": "Lumi has taken command of your laptop\n· Opening your downloads\n■ Stop"
+     "bubble": "Opening your downloads!"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 4.4
+  "secs": 4.2,
+  "log": []
  },
  {
   "id": "recent",
   "title": "Open my last file",
   "group": "everyday",
-  "at": "01:39:36",
+  "at": "01:57:11",
   "shots": [
    "recent-1.png"
   ],
@@ -1045,7 +1026,7 @@
   },
   "states": [
    [
-    0.0,
+    0.1,
     {
      "bubble": "I can't find a recent pdf file.. Want to try another name?",
      "cmd": "Lumi has taken command of your laptop\n· Opening your last pdf file\n■ Stop"
@@ -1054,21 +1035,21 @@
    [
     "end",
     {
-     "bubble": "I can't find a recent pdf file.. Want to try another name?",
-     "cmd": "Lumi has taken command of your laptop\n· Opening your last pdf file\n■ Stop"
+     "bubble": "I can't find a recent pdf file.. Want to try another name?"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 6.4
+  "secs": 6.8,
+  "log": []
  },
  {
   "id": "find",
   "title": "Find a file by name",
   "group": "everyday",
-  "at": "01:39:44",
+  "at": "01:57:20",
   "shots": [
    "find-1.png"
   ],
@@ -1084,37 +1065,35 @@
    [
     0.0,
     {
-     "panel": "Find phone bill\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n✱\nSearch\nPause\nCancel",
-     "cmd": "Lumi has taken command of your laptop\n· Opening your last pdf file\n■ Stop"
+     "panel": "Find phone bill\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n✱\nSearch\nPause\nCancel"
     }
    ],
    [
     0.4,
     {
      "bubble": "Found 1. The newest is phone bill november.pdf.",
-     "panel": "Find phone bill\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 144 ms\nName\tChanged\tWhere\nphone bill november.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Documents\\phone bill november.pdf\nOpen phone bill november.pdf\nShow in folder\nClose",
-     "cmd": "Lumi has taken command of your laptop\n· Opening your last pdf file\n■ Stop"
+     "panel": "Find phone bill\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 173 ms\nName\tChanged\tWhere\nphone bill november.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Documents\\phone bill november.pdf\nOpen phone bill november.pdf\nShow in folder\nClose"
     }
    ],
    [
     "end",
     {
      "bubble": "Found 1. The newest is phone bill november.pdf.",
-     "panel": "Find phone bill\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 144 ms\nName\tChanged\tWhere\nphone bill november.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Documents\\phone bill november.pdf\nOpen phone bill november.pdf\nShow in folder\nClose",
-     "cmd": "Lumi has taken command of your laptop\n· Opening your last pdf file\n■ Stop"
+     "panel": "Find phone bill\nSearching your Desktop, Documents, Downloads, Pictures and OneDrive…\n1 found in 173 ms\nName\tChanged\tWhere\nphone bill november.pdf\t12/24/2026\tC:\\Users\\runneradmin\\Documents\\phone bill november.pdf\nOpen phone bill november.pdf\nShow in folder\nClose"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 7.1
+  "secs": 6.7,
+  "log": []
  },
  {
   "id": "snip",
   "title": "Screenshot tool",
   "group": "everyday",
-  "at": "01:39:52",
+  "at": "01:57:28",
   "shots": [
    "snip-1.png"
   ],
@@ -1128,7 +1107,7 @@
   },
   "states": [
    [
-    0.0,
+    0.1,
     {
      "bubble": "Snip away! ✂️",
      "cmd": "Lumi has taken command of your laptop\n· Snip away!\n■ Stop"
@@ -1137,271 +1116,14 @@
    [
     "end",
     {
-     "bubble": "Snip away! ✂️",
-     "cmd": "Lumi has taken command of your laptop\n· Snip away!\n■ Stop"
+     "bubble": "Snip away! ✂️"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 4.6
- },
- {
-  "id": "checkup",
-  "title": "PC check-up",
-  "group": "everyday",
-  "at": "01:39:58",
-  "shots": [
-   "checkup-error.png"
-  ],
-  "said": "check my pc",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.3
- },
- {
-  "id": "ram",
-  "title": "Speed up PC",
-  "group": "everyday",
-  "at": "01:40:03",
-  "shots": [
-   "ram-error.png"
-  ],
-  "said": "speed up my pc",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 1.8
- },
- {
-  "id": "error",
-  "title": "Error rescue: notices a real error box by herself",
-  "group": "everyday",
-  "at": "01:40:07",
-  "shots": [
-   "error-offer.png",
-   "error-fix.png"
-  ],
-  "said": null,
-  "checks": {
-   "real error box": false,
-   "offered by herself": false
-  },
-  "states": [
-   [
-    0.0,
-    {
-     "ask": "✦\n💡 Explain my screen\n✦ Sum it up\n📧 Check my email\n✍️ Fix my writing\n✅ To-do from this\n🔎 Find a file\n🚀 Speed up PC",
-     "cmd": "Lumi has taken command of your laptop\n· Snip away!\n■ Stop"
-    }
-   ],
-   [
-    "end",
-    {
-     "ask": "✦\n💡 Explain my screen\n✦ Sum it up\n📧 Check my email\n✍️ Fix my writing\n✅ To-do from this\n🔎 Find a file\n🚀 Speed up PC",
-     "cmd": "Lumi has taken command of your laptop\n· Snip away!\n■ Stop"
-    }
-   ]
-  ],
-  "error": null,
-  "secs": 38.6
- },
- {
-  "id": "connections",
-  "title": "Connections",
-  "group": "everyday",
-  "at": "01:40:48",
-  "shots": [
-   "connections-error.png"
-  ],
-  "said": "connections",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 1.7
- },
- {
-  "id": "calendar-connect",
-  "title": "Connect a calendar (public Singapore holidays calendar)",
-  "group": "everyday",
-  "at": "01:40:52",
-  "shots": [
-   "calendar-connect-error.png"
-  ],
-  "said": null,
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 1.7
- },
- {
-  "id": "cal-week",
-  "title": "What's on this week",
-  "group": "everyday",
-  "at": "01:40:56",
-  "shots": [
-   "cal-week-error.png"
-  ],
-  "said": "what's on this week",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 1.9
- },
- {
-  "id": "cal-free",
-  "title": "Am I free",
-  "group": "everyday",
-  "at": "01:41:00",
-  "shots": [
-   "cal-free-error.png"
-  ],
-  "said": "am i free tomorrow at 3",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.0
- },
- {
-  "id": "meeting",
-  "title": "Meeting prep from an invite file",
-  "group": "everyday",
-  "at": "01:41:05",
-  "shots": [
-   "meeting-error.png"
-  ],
-  "said": "prep me for my next meeting",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.1
- },
- {
-  "id": "watch",
-  "title": "Watch for a file",
-  "group": "everyday",
-  "at": "01:41:09",
-  "shots": [
-   "watch-error.png"
-  ],
-  "said": "tell me when a pdf arrives in downloads",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.4
- },
- {
-  "id": "merge",
-  "title": "Merge PDFs",
-  "group": "everyday",
-  "at": "01:41:14",
-  "shots": [
-   "merge-error.png"
-  ],
-  "said": "merge these pdfs",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.6
- },
- {
-  "id": "text",
-  "title": "PDF to text",
-  "group": "everyday",
-  "at": "01:41:19",
-  "shots": [
-   "text-error.png"
-  ],
-  "said": "turn this into text",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.6
- },
- {
-  "id": "tidy",
-  "title": "Tidy Downloads (preview, move, undo)",
-  "group": "everyday",
-  "at": "01:41:24",
-  "shots": [
-   "tidy-error.png"
-  ],
-  "said": "tidy my downloads",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 1.9
- },
- {
-  "id": "rename",
-  "title": "Rename many files",
-  "group": "everyday",
-  "at": "01:41:28",
-  "shots": [
-   "rename-error.png"
-  ],
-  "said": "rename files in my downloads replace old with new",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.8
- },
- {
-  "id": "undo-day",
-  "title": "Undo everything today",
-  "group": "everyday",
-  "at": "01:41:34",
-  "shots": [
-   "undo-day-error.png"
-  ],
-  "said": "undo everything today",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.0
- },
- {
-  "id": "chart",
-  "title": "Chart numbers you copied",
-  "group": "everyday",
-  "at": "01:41:38",
-  "shots": [
-   "chart-error.png"
-  ],
-  "said": "chart this",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 2.2
- },
- {
-  "id": "spot",
-  "title": "Light pen spotlight",
-  "group": "everyday",
-  "at": "01:41:43",
-  "shots": [
-   "spot-error.png"
-  ],
-  "said": "spotlight this",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 3.3
- },
- {
-  "id": "mag",
-  "title": "Magnifier",
-  "group": "everyday",
-  "at": "01:41:48",
-  "shots": [
-   "mag-error.png"
-  ],
-  "said": "turn on magnifier",
-  "checks": {},
-  "states": [],
-  "error": "RuntimeError: typed text didn't arrive: ''",
-  "secs": 1.8
+  "secs": 4.4,
+  "log": []
  }
 ]
