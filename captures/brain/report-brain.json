@@ -1,0 +1,2025 @@
+[
+ {
+  "id": "index",
+  "title": "Read my files (stays on this PC)",
+  "group": "brain",
+  "at": "03:18:02",
+  "shots": [
+   "index-1.png"
+  ],
+  "said": "index my files",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Reading your Documents, Desktop, Downloads, Pictures and OneDrive. It stays on this PC. I'll tell you when I'm done."
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "I've finished reading your files. Ask me to find anything now!"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 3.6,
+  "log": []
+ },
+ {
+  "id": "meaning",
+  "title": "Find by meaning",
+  "group": "brain",
+  "at": "03:18:32",
+  "shots": [
+   "meaning-1.png"
+  ],
+  "said": "find the pdf about my lease",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "panel": "Find PDFs \"lease\"\non this PC\nSearching your own files (nothing leaves this PC)…\nSearching…\nClose"
+    }
+   ],
+   [
+    2.9,
+    {
+     "bubble": "Found 1. Best match: tenancy agreement 2026.pdf (page 1).",
+     "panel": "Find PDFs \"lease\"\non this PC\n1 found in 2874 ms\ntenancy agreement 2026.pdf 12/24/2026 · page 1\n…ch month. Security deposit: S$4,300, refundable within 14 days of the end of the lease. The lease ends on 30 June 2027. Either side must give two months notice. Pets are not allowed without written pe…\nAlso searched: file, document, topic, synonym, company, term.\nTap a result to show it in its folder.\nOpen the top one\nClose"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Found 1. Best match: tenancy agreement 2026.pdf (page 1).",
+     "panel": "Find PDFs \"lease\"\non this PC\n1 found in 2874 ms\ntenancy agreement 2026.pdf 12/24/2026 · page 1\n…ch month. Security deposit: S$4,300, refundable within 14 days of the end of the lease. The lease ends on 30 June 2027. Either side must give two months notice. Pets are not allowed without written pe…\nAlso searched: file, document, topic, synonym, company, term.\nTap a result to show it in its folder.\nOpen the top one\nClose"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 5.3,
+  "log": []
+ },
+ {
+  "id": "askdocs",
+  "title": "Ask your documents, with sources",
+  "group": "brain",
+  "at": "03:18:38",
+  "shots": [
+   "askdocs-1.png"
+  ],
+  "said": "ask my files how much is the security deposit?",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Found 1. Best match: tenancy agreement 2026.pdf (page 1).",
+     "panel": "Ask your files\non this PC\nhow much is the security deposit?\nClose"
+    }
+   ],
+   [
+    2.8,
+    {
+     "panel": "Ask your files\non this PC\nhow much is the security deposit?\nClose"
+    }
+   ],
+   [
+    4.9,
+    {
+     "panel": "Ask your files\non this PC\nhow much is the security deposit?\nThe security deposit is\nClose"
+    }
+   ],
+   [
+    5.3,
+    {
+     "panel": "Ask your files\non this PC\nhow much is the security deposit?\nThe security deposit is S$4,3\nClose"
+    }
+   ],
+   [
+    5.7,
+    {
+     "panel": "Ask your files\non this PC\nhow much is the security deposit?\nThe security deposit is S$4,300 [1].\nClose"
+    }
+   ],
+   [
+    6.1,
+    {
+     "bubble": "The security deposit is S$4,300.",
+     "panel": "Ask your files\non this PC\nhow much is the security deposit?\nThe security deposit is S$4,300 [1].\nSOURCES\n[1] tenancy agreement 2026.pdf page 1\nOnly from your files, on this PC. Tap a source to see it.\nClose"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "The security deposit is S$4,300.",
+     "panel": "Ask your files\non this PC\nhow much is the security deposit?\nThe security deposit is S$4,300 [1].\nSOURCES\n[1] tenancy agreement 2026.pdf page 1\nOnly from your files, on this PC. Tap a source to see it.\nClose"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 8.8,
+  "log": []
+ },
+ {
+  "id": "explain",
+  "title": "Explain anything with a live diagram",
+  "group": "brain",
+  "at": "03:18:49",
+  "shots": [
+   "explain-start.png",
+   "explain-01.png",
+   "explain-02.png",
+   "explain-03.png",
+   "explain-04.png",
+   "explain-05.png",
+   "explain-06.png",
+   "explain-end.png"
+  ],
+  "said": "explain how black holes work",
+  "checks": {},
+  "states": [
+   [
+    1,
+    {
+     "board": "Black holes\nFacts: Wikipedia · Black hole\nPhoto: ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillime · CC BY 4.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    6,
+    {
+     "board": "Black Hole Mystery\nFacts: Wikipedia · Black hole\nPhoto: ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillime · CC BY 4.0 · Wikimedia Commons\nThinking how to explain it simply…\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    10,
+    {
+     "board": "Black Hole Mystery\nFacts: Wikipedia · Black hole\n🌌\nWhat is a black\nPhoto: ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillime · CC BY 4.0 · Wikimedia Commons\n🌌 What is a black · A black hole is a super dense object so massive that nothing, including light, can escape it.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    17,
+    {
+     "board": "Black Hole Mystery\nFacts: Wikipedia · Black hole\n🌌\nWhat is a black\n🧩\nHow do black hol\nPhoto: ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillime · CC BY 4.0 · Wikimedia Commons\n🧩 How do black holes · They form when a huge star collapses at the end of its life.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    23,
+    {
+     "board": "Black Hole Mystery\nFacts: Wikipedia · Black hole\n🌌\nWhat is a black\n🧩\nHow do black hol\n🌍\nWhat is the even\nClip: ESO/Digitized Sky Survey 2/P. Crowther/L. Calçada · CC BY 4.0 · Wikimedia Commons\n🌍 What is the event · It's the \"point of no return\" where light can't escape.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    28,
+    {
+     "board": "Black Hole Mystery\nFacts: Wikipedia · Black hole\n🌌\nWhat is a black\n🧩\nHow do black hol\n🌍\nWhat is the even\nClip: ESO/Digitized Sky Survey 2/P. Crowther/L. Calçada · CC BY 4.0 · Wikimedia Commons\nSo: Black holes are cosmic monsters that trap light and hide their secrets.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ],
+   [
+    "end",
+    {
+     "board": "Black Hole Mystery\nFacts: Wikipedia · Black hole\n🌌\nWhat is a black\n🧩\nHow do black hol\n🌍\nWhat is the even\nClip: ESO/Digitized Sky Survey 2/P. Crowther/L. Calçada · CC BY 4.0 · Wikimedia Commons\nSo: Black holes are cosmic monsters that trap light and hide their secrets.\n◀\nPause\nNext ▶\nSimpler\nTell me more\n✕"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "video": "explain.mp4",
+  "error": null,
+  "secs": 36.3,
+  "log": []
+ },
+ {
+  "id": "compare",
+  "title": "Compare two things",
+  "group": "brain",
+  "at": "03:19:26",
+  "shots": [
+   "compare-start.png",
+   "compare-01.png",
+   "compare-02.png",
+   "compare-03.png",
+   "compare-04.png",
+   "compare-05.png",
+   "compare-06.png",
+   "compare-07.png",
+   "compare-08.png",
+   "compare-end.png"
+  ],
+  "said": "compare malacca vs johor bahru",
+  "checks": {},
+  "states": [
+   [
+    1,
+    {
+     "bubble": "Ooh, a present just landed! Click it!",
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\nWeighing them up…\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    15,
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n🌍 Location · Malacca: 🛫 · Johor Bahru: 🛫 · About even.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    18,
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\n⏱️ Travel Time\n10 min\n15 min\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n⏱️ Travel Time · Malacca: 10 min · Johor Bahru: 15 min · About even.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    21,
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\n⏱️ Travel Time\n10 min\n15 min\n💵 Price\n$100\n$100\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n💵 Price · Malacca: $100 · Johor Bahru: $100 · About even.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    24,
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\n⏱️ Travel Time\n10 min\n15 min\n💵 Price\n$100\n$100\n🛣️ Distance\n10 km\n10 km\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n🛣️ Distance · Malacca: 10 km · Johor Bahru: 10 km · About even.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    27,
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\n⏱️ Travel Time\n10 min\n15 min\n💵 Price\n$100\n$100\n🛣️ Distance\n10 km\n10 km\n🏛️ Experience\n🏛️\n🏛️\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n🏛️ Experience · Malacca: 🏛️ · Johor Bahru: 🏛️ · About even.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    31,
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\n⏱️ Travel Time\n10 min\n15 min\n💵 Price\n$100\n$100\n🛣️ Distance\n10 km\n10 km\n🏛️ Experience\n🏛️\n🏛️\n🏛️ Culture\n🏛️\n🏛️\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n🏛️ Culture · Malacca: 🏛️ · Johor Bahru: 🏛️ · About even.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    57,
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\n⏱️ Travel Time\n10 min\n15 min\n💵 Price\n$100\n$100\n🛣️ Distance\n10 km\n10 km\n🏛️ Experience\n🏛️\n🏛️\n🏛️ Culture\n🏛️\n🏛️\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n👑 Malacca · The journey to Malacca is shorter, and the city offers a rich historical and cultural experience with unique local food and a quieter atmosphere. It's ideal for those who appreciate heritage and a more relaxed pace. You Say \"why?\" for the reasons.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "board": "Malacca vs Johor Bahru\nFacts: Wikivoyage · Malacca, Johor Bahru\nMalacca\n👑\nJohor Bahru\n👑\n🌍 Location\n🛫\n🛫\n⏱️ Travel Time\n10 min\n15 min\n💵 Price\n$100\n$100\n🛣️ Distance\n10 km\n10 km\n🏛️ Experience\n🏛️\n🏛️\n🏛️ Culture\n🏛️\n🏛️\nPhoto: Bjørn Christian Tørrissen · CC BY-SA 3.0 · Wikimedia Commons\n👑 Malacca · The journey to Malacca is shorter, and the city offers a rich historical and cultural experience with unique local food and a quieter atmosphere. It's ideal for those who appreciate heritage and a more relaxed pace. You Say \"why?\" for the reasons.\n◀\nPause\nNext ▶\nWhy?\nMore details\n✕",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "video": "compare.mp4",
+  "error": null,
+  "secs": 65.8,
+  "log": []
+ },
+ {
+  "id": "trip",
+  "title": "Trip planner",
+  "group": "brain",
+  "at": "03:20:33",
+  "shots": [
+   "trip-start.png",
+   "trip-01.png",
+   "trip-end.png",
+   "trip-word.png"
+  ],
+  "said": "plan a 3D2N trip to penang",
+  "checks": {
+   "save": "Save as Word",
+   "docx": []
+  },
+  "states": [
+   [
+    1,
+    {
+     "board": "3 days in Penang\nPlaces from Wikivoyage · Penang\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nPlanning your days…\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "board": "3 days in Penang\nPlaces from Wikivoyage · Penang\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nPlanning your days…\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "video": "trip.mp4",
+  "error": null,
+  "secs": 16.5,
+  "log": []
+ },
+ {
+  "id": "report",
+  "title": "Write a report as a Word file",
+  "group": "brain",
+  "at": "03:20:51",
+  "shots": [
+   "report-1.png"
+  ],
+  "said": "write a short report on coral reefs",
+  "checks": {
+   "docx": [
+    "Coral reef report.docx"
+   ],
+   "windows": [
+    "app.lumi.buddy-siw",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "board": "Coral reefs: report\nFinding a real photo…\nReading about coral reefs…\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nFinding a real photo…\nReading about coral reefs…\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nReading about coral reefs…\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.7,
+    {
+     "bubble": "💖 Bond level 2: Buddies! My heart core feels brighter.",
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nReading about coral reefs…\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    8.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nReading about coral reefs…\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    9.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · C\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    10.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    10.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building cor\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    11.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    11.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anth\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    11.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    12.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    12.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    13.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    13.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    13.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate skeletons, creating structures that\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    14.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · Coral reefs are underwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    14.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · nderwater ecosystems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the reef. They first\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    15.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · systems built by reef-building corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    15.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · lding corals, which are part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485 million years ago during\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    16.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · re part of the class Anthozoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    16.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · zoa in the phylum Cnidaria. These corals form colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    16.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · These corals form colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    17.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · m colonies that are held together by calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    17.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · eld together by calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    18.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · calcium carbonate skeletons, creating structures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and ag\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    18.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · ons, creating structures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    18.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · tures that support and protect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    19.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · otect the reef. They first appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    19.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · irst appeared 485 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    20.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · 5 million years ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    20.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · rs ago during the Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    21.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · e Early Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    21.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · y Ordovician period, replacing earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    21.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · ng earlier microbial and sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    22.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · nd sponge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    22.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · nge reefs. Reefs thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    23.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · thrive in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    23.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · in warm, shallow, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    24.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · w, clear, sunny, and agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they are among Earth\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    24.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · nd agitated waters, where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they are among Earth’s most biodiverse\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    24.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · , where they provide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they are among Earth’s most biodiverse ecosystems, often\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    25.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · ovide a home for a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they are among Earth’s most biodiverse ecosystems, often referred to as\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    25.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · or a wide variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they are among Earth’s most biodiverse ecosystems, often referred to as the \"rainfore\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    26.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · variety of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they are among Earth’s most biodiverse ecosystems, often referred to as the \"rainforests of the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    26.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Introduction (1 of 5) · y of marine life, including fish, mollusks, worms, crustaceans, and more than 25% of all marine species. Despite occupying less than 0.1% of the ocean’s area, they are among Earth’s most biodiverse ecosystems, often referred to as the \"rainforests of the sea.\"\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    36.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · C\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    36.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    37.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    37.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    37.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    38.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    38.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    39.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    39.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    39.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    40.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    40.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    41.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    41.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    42.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    42.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Coral reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    42.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · al reefs formed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Re\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    43.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ed after the Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    43.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Last Glacial Period, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    44.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · riod, with sea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    44.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ea levels rising due to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    45.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · e to melting ice and flooding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    45.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ding continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    46.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ing continental shelves. Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    46.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · Reefs grew upward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    46.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · pward as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    47.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · as communities established themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    47.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · shed themselves, but those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    48.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · those that rose too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subs\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    48.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · too slowly could become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of ocean\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    49.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · d become drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    49.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · drowned without sufficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    49.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · fficient light. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    50.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ight. Reefs are found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    50.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · e found in deep sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    51.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · sea, around islands, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    51.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · s, and atolls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    51.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ls, with most islands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    52.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · lands being volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    52.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ng volcanic in origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor subside.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    53.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · origin. Charles Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor subside. As subsidence\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    53.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · s Darwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor subside. As subsidence continues, the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    54.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · arwin proposed a theory for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor subside. As subsidence continues, the fr\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    54.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · for atoll formation, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor subside. As subsidence continues, the fringing reef evolves into\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    54.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · tion, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor subside. As subsidence continues, the fringing reef evolves into a barrier reef\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    55.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Formation (2 of 5) · ion, suggesting that uplift and subsidence of oceanic crust created atolls. He described three stages: a fringing reef forms around an extinct island as the island and ocean floor subside. As subsidence continues, the fringing reef evolves into a barrier reef.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    62.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    62.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    63.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    63.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    64.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    64.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    65.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel or lagoon.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    65.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel or lagoon. They are the most common\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    65.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    66.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and typically form near the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    66.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    67.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · Fringing reefs, also known as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    67.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · wn as shore reefs, are directly attached to the shoreline and border it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    67.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · tly attached to the shoreline and border it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    68.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · horeline and border it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    68.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · er it with a narrow, shallow channel or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    69.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · shallow channel or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 1\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    69.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · l or lagoon. They are the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    70.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · re the most common type of coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    70.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · f coral reef and typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    70.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · nd typically form near the coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    71.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · he coast, extending for many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    71.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · or many kilometres. Initially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    72.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · ially, they develop at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    72.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · at low water levels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    72.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · vels and gradually expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    73.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · y expand seaward as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    73.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · as they grow. These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    74.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · . These reefs are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    74.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · are usually less than 100 metres wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    75.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · res wide, though some can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with their development influenced\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    75.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · me can be hundreds of metres wide. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    75.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · e. As they grow, they may reach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    76.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · ach the high tide line and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    76.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · ne and expand further into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    77.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · urther into the ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    77.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · he ocean. Fringing reefs are often formed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    78.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · efs are often formed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    78.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · rmed on volcanic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    78.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · nic islands and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, at\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    79.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · nds and can be found in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, atoll, and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    79.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · nd in tropical regions, with their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, atoll, and table reefs, with\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    80.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · h their development influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, atoll, and table reefs, with additional structures like\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    80.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · nt influenced by wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, atoll, and table reefs, with additional structures like bank or platform\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    80.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · wave action and sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, atoll, and table reefs, with additional structures like bank or platform reefs and patch\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    81.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · sediment deposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, atoll, and table reefs, with additional structures like bank or platform reefs and patch reefs also being\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    81.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Types (3 of 5) · eposition. While some sources identify only three reef types, others, such as Thomas and Stoddart, recognize four main types: fringing, barrier, atoll, and table reefs, with additional structures like bank or platform reefs and patch reefs also being observed.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    94.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · C\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    94.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    95.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    95.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    96.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    96.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    97.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    97.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    97.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    98.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    98.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    99.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    99.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    99.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    100.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    100.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    101.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    101.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · Coral reef ecosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    102.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · cosystems are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    102.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · ms are divided into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    102.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · into distinct zones, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    103.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · s, with three major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    103.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · ree major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they sho\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    104.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · major zones—fore reef, reef crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    104.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · crest, and back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    105.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · back reef—being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    105.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · being widely recognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    105.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · ognized. These zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    106.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · zones are interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    106.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · interconnected and support different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    107.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · port different habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    107.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · habitats, with the reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    108.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · reef surface being the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    108.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · ng the shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    108.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · shallowest part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    109.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · part, subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    109.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · subject to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    110.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · to surge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef l\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    110.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · rge and tides. As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    110.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · As waves pass over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallow\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    111.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · s over shallow areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    111.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · areas, they shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    112.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · ey shoal, influencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    112.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · uencing water depth and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    113.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · th and marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    113.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · marine life. The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and in\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    113.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · The reef crest marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    114.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · est marks the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    114.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · the upper edge of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    115.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · of the reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    115.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · reef, where coral structures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    116.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · tructures grow and where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    116.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · where nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    116.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · nutrient exchange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    117.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · ange occurs. The back reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    117.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · ack reef, also known as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    118.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · wn as the reef lagoon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by oceanic processes\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    118.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · goon, is the shallowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by oceanic processes and the physical\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    118.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · lowest and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by oceanic processes and the physical structure of the\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    119.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · and most protected area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by oceanic processes and the physical structure of the reef,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    119.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · cted area, serving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by oceanic processes and the physical structure of the reef, which can vary\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    120.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · rving as a critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by oceanic processes and the physical structure of the reef, which can vary in depth and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    120.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Zones (4 of 5) · critical habitat for fish and invertebrates. It is often the most biodiverse zone, with coral reefs forming around islands or atolls. These zones are influenced by oceanic processes and the physical structure of the reef, which can vary in depth and location.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    128.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · C\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    128.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    129.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    129.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    129.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    130.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    130.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sun\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    131.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    131.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    132.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    132.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    132.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-gl\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    133.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    133.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    134.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    134.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    135.0,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    135.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · Coral reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    135.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · l reefs are vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    136.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · vital marine ecosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest,\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    136.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · cosystems formed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    137.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · ormed by reef-building corals, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    137.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · als, which thrive in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    137.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · in shallow, sunlit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    138.4,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · lit waters. They develop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    138.8,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · elop on continental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    139.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · ontinental shelves as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    139.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · es as sea levels rise post-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and are crucial for\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    140.1,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · ost-glacially, creating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and are crucial for coastal protection and\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    140.5,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · eating unique habitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and are crucial for coastal protection and fisheries. Their\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    140.9,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · bitats. The reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and are crucial for coastal protection and fisheries. Their health is vital\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    141.3,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · reef system is divided into three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and are crucial for coastal protection and fisheries. Their health is vital for global\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    141.7,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · nto three zones: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and are crucial for coastal protection and fisheries. Their health is vital for global biodiversity and oceanic\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    142.2,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nWriting Conclusion (5 of 5) · nes: fore reef, reef crest, and back reef, each with distinct ecological roles. These ecosystems support a rich diversity of marine life and are crucial for coastal protection and fisheries. Their health is vital for global biodiversity and oceanic resilience.\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    142.6,
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nDone! 585 words in 5 sections, with sources. Saved as Coral reef report.docx in Documents. Opening it…\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "board": "Coral reef: report\nSource: Wikipedia · Coral reef\n📖\nIntroduction\n🔬\nFormation\n⚙️\nTypes\n🌍\nZones\n✅\nConclusion\nPhoto: Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons\nDone! 585 words in 5 sections, with sources. Saved as Coral reef report.docx in Documents. Opening it…\n◀\nPause\nNext ▶\nStop\nOpen file\n✕",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 147.6,
+  "log": []
+ }
+]
