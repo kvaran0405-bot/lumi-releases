@@ -1,0 +1,19 @@
+Item Code,Product Name ,Qty,Unit Price,Bin,Condition,Notes
+VS-001,  Ceramic Vase  Large,12,$24.5,A1,New,
+vs-002,Ceramic Vase Small,"1,200",12.00,A1,new,
+LMP-10,Brass Table Lamp,8 pcs,45,B2,Used,display unit
+LMP-11,Rattan Floor Lamp,,60.00,B2,New,
+CSH-5,Velvet Cushion Teal,2 dozen,9.90,C3,New,
+CSH-5,Velvet Cushion Teal,2 dozen,9.90,C3,New,
+MIR-7,Round Wall Mirror,3,89.00,D1,Damaged,cracked glass
+RUG-3,Jute Rug 160x230,1.5,120.00,D4,New,
+RUG-4,Wool Rug 200x300,4,"12,50",D4,New,
+FRM-1,Oak Photo Frame,15,7.5,E2,New,box crushed
+FRM-1,Oak Photo Frame,14,7.5,E2,New,
+CND 9,Soy Candle Fig,20,6,E5,New,
+TRY-2,Marble Serving Tray,-2,35,E6,New,
+BSK-8,Seagrass Basket,twelve,18,F1,Gently used,
+PLT-3,Ceramic Planter,6,22,F2,New,no damage
+PLT-4,Ceramic Planter,5,22,F2,New,
+CLK-1,Wall Clock Nordic,"1.200",30,G1,New,
+,Linen Throw Grey,7,28,G2,New,

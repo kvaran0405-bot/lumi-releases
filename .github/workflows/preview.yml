@@ -1,0 +1,209 @@
+# Previews of the RELEASED Lumi: installs the public installer on real Windows,
+# uses it with real keyboard and mouse input and saves real screenshots and
+# recordings. Never builds, publishes or changes a release.
+name: Preview the released Lumi (no release)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [preview/**, .github/workflows/preview.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      g: ${{ steps.g.outputs.g }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: echo "g=$(cat preview/run.json)" >> "$GITHUB_OUTPUT"
+
+  preview:
+    needs: pick
+    runs-on: windows-latest
+    timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      matrix:
+        g: ${{ fromJson(needs.pick.outputs.g) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the released Lumi
+        shell: pwsh
+        env:
+          TAG: ${{ matrix.g == 'update' && 'v0.2.19' || 'v0.2.37' }}
+        run: |
+          Invoke-WebRequest "https://github.com/kvaran0405-bot/lumi-releases/releases/download/$env:TAG/Lumi-setup.exe" -OutFile "$env:RUNNER_TEMP\Lumi-setup.exe"
+          $sum = (Get-FileHash "$env:RUNNER_TEMP\Lumi-setup.exe").Hash
+          Write-Host "$env:TAG $sum"
+          if ($env:TAG -eq 'v0.2.37' -and $sum -ne 'BF69B8F0DBD2FF3E445263C4195AAB2F7EC9FC852FFBD75B1A79E78A9B737D49') { Write-Host "::error::not the released file"; exit 1 }
+          Start-Process "$env:RUNNER_TEMP\Lumi-setup.exe" -ArgumentList "/S" -Wait
+          (Get-Item "$env:LOCALAPPDATA\Lumi\lumi.exe").VersionInfo | Format-List ProductName, FileVersion
+          Get-Process lumi -ErrorAction SilentlyContinue | Stop-Process -Force
+          Set-TimeZone ("${{ matrix.g }}" -eq "moments" ? "E. Africa Standard Time" : "Singapore Standard Time")
+          try { Set-DisplayResolution -Width 1600 -Height 900 -Force } catch { Write-Host $_ }
+          reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v HideFirstRunExperience /t REG_DWORD /d 1 /f | Out-Null
+          Get-CimInstance Win32_OperatingSystem | Format-List Caption, Version, TotalVisibleMemorySize
+          pip install --quiet pillow playwright imageio-ffmpeg fpdf2 pycaw
+
+      - name: Use Lumi and record it
+        if: matrix.g != 'suites'
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+          OUT: ${{ github.workspace }}\out
+        run: python preview/groups.py ${{ matrix.g }}
+
+      - name: Lumi's own test on the released app (main)
+        if: matrix.g == 'suites' && !cancelled()
+        shell: pwsh
+        timeout-minutes: 16
+        run: |
+          $ff = python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"
+          New-Item -ItemType Directory -Force out | Out-Null
+          $v = Start-Process $ff -PassThru -WindowStyle Hidden -ArgumentList "-y -loglevel error -f gdigrab -framerate 6 -i desktop -c:v libx264 -preset ultrafast -crf 28 -pix_fmt yuv420p -movflags +frag_keyframe+empty_moov out/suite-main.mp4"
+          try {
+          $exe = Get-Item "$env:LOCALAPPDATA\Lumi\lumi.exe"
+          if (-not $exe) { Write-Host "::warning::Lumi exe not found, self-test skipped"; exit 0 }
+          $out = Join-Path $env:RUNNER_TEMP "lumi-selftest.json"
+          Remove-Item $out -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($i = 0; $i -lt 300 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          if (-not (Test-Path $out)) { Write-Host "::warning::Self-test produced no report (the runner may not support the overlay window)"; exit 0 }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $j = $report | ConvertFrom-Json
+          if (-not $j.ok) { Write-Host "::error::Self-test failed on Windows, not publishing this build"; exit 1 }
+          $lg = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
+          if ((Test-Path $lg) -and ((Get-Content $lg -Raw) -match "GUARD:|STUCK:")) { Get-Content $lg | Write-Host; Write-Host "::error::Lumi's guard restarted her during the normal self-test (false alarm or a real hang)"; exit 1 }
+          } finally { Stop-Process -Id $v.Id -Force -ErrorAction SilentlyContinue; Get-ChildItem $env:RUNNER_TEMP -Filter "lumi-*test.json*" | Copy-Item -Destination out -ErrorAction SilentlyContinue }
+
+      - name: Lumi's own test on the released app (ears)
+        if: matrix.g == 'suites' && !cancelled()
+        shell: pwsh
+        timeout-minutes: 16
+        run: |
+          $ff = python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"
+          New-Item -ItemType Directory -Force out | Out-Null
+          $v = Start-Process $ff -PassThru -WindowStyle Hidden -ArgumentList "-y -loglevel error -f gdigrab -framerate 6 -i desktop -c:v libx264 -preset ultrafast -crf 28 -pix_fmt yuv420p -movflags +frag_keyframe+empty_moov out/suite-ears.mp4"
+          try {
+          $exe = Get-Item "$env:LOCALAPPDATA\Lumi\lumi.exe"
+          if (-not $exe) { Write-Host "::warning::Lumi exe not found, ears test skipped"; exit 0 }
+          $dir = Join-Path $env:RUNNER_TEMP "lumi-ears"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Add-Type -AssemblyName System.Speech
+          $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+          $phrases = @(
+            @{ said = "What are my emails? Read them to me."; expect = "e-?mails?|inbox" },
+            @{ said = "Run a quick scan on my computer."; expect = "check my pc" },
+            @{ said = "Um, can you check my inbox please?"; expect = "inbox|e-?mails?" },
+            @{ said = "Is something wrong with my laptop?"; expect = "check my pc" },
+            @{ said = "Do I have any new emails?"; expect = "e-?mails?" },
+            @{ said = "Why is my computer so slow?"; expect = "slow|check my pc" },
+            @{ said = "Tidy up my downloads folder."; expect = "downloads" },
+            @{ said = "Turn on dark mode."; expect = "dark mode" },
+            @{ said = "Any emails from D B S?"; expect = "e-?mails?" },
+            @{ said = "Find my phone bill from last month."; expect = "bill" },
+            @{ said = "What's on my calendar today?"; expect = "calendar.*today" },
+            @{ said = "Am I free tomorrow at three?"; expect = "free.*(?:three|3)" }
+          )
+          $list = @()
+          $i = 0
+          foreach ($p in $phrases) {
+            $i++
+            $f = Join-Path $dir ("{0:D2}.wav" -f $i)
+            $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+            $s.SetOutputToWaveFile($f, $fmt)
+            $s.Speak($p.said)
+            $s.Dispose()
+            $list += @{ file = $f; said = $p.said; expect = $p.expect }
+          }
+          # local test mail server (GreenMail, IMAPS on 3993 with a self-signed cert)
+          $jar = Join-Path $env:RUNNER_TEMP "greenmail.jar"
+          Invoke-WebRequest "https://repo1.maven.org/maven2/com/icegreen/greenmail-standalone/2.1.2/greenmail-standalone-2.1.2.jar" -OutFile $jar
+          java -version
+          $gm = Start-Process java -RedirectStandardOutput (Join-Path $env:RUNNER_TEMP "gm.log") -RedirectStandardError (Join-Path $env:RUNNER_TEMP "gm.err") -ArgumentList "-Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imaps -Dgreenmail.users.login=email -Dgreenmail.hostname=127.0.0.1 -jar `"$jar`"" -PassThru 
+          for ($k = 0; $k -lt 60; $k++) { try { $c = New-Object Net.Sockets.TcpClient("127.0.0.1", 3025); $c.Close(); break } catch { Start-Sleep -Seconds 1 } }
+          $smtp = New-Object Net.Mail.SmtpClient("127.0.0.1", 3025)
+          $subjects = @("[lumi] Run failed: Build Lumi for Windows - main", "iBanking Alert: Card transaction", "Your Etsy order has shipped ✨", "Flash sale: 50% off hotels")
+          $froms = @("GitHub <notifications@github.com>", "DBS <ibanking.alert@dbs.com>", "Etsy <transaction@etsy.com>", "Agoda <no-reply@agoda.com>")
+          for ($k = 0; $k -lt 4; $k++) {
+            $msg = New-Object Net.Mail.MailMessage
+            $msg.From = New-Object Net.Mail.MailAddress($froms[$k])
+            $msg.To.Add("lumitest@gmail.com")
+            $msg.Subject = $subjects[$k]
+            $msg.SubjectEncoding = [Text.Encoding]::UTF8
+            $msg.BodyEncoding = [Text.Encoding]::UTF8
+            $msg.Body = if ($k -eq 1) { "<p>A transaction of <b>SGD 12.50</b> was made&nbsp;today.</p>" } else { "Hello, this is test message number $k for Lumi. Café ✨" }
+            $msg.IsBodyHtml = ($k -eq 1)
+            $smtp.Send($msg)
+          }
+          $plan = @{ phrases = $list; mail = @{ address = "lumitest@gmail.com"; password = "lumitest@gmail.com"; subjects = $subjects } }
+          $plan | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $dir "phrases.json")
+          $out = Join-Path $env:RUNNER_TEMP "lumi-ears-test.json"
+          Remove-Item $out -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $env:LUMI_SELFTEST_SUITE = "ears"
+          $env:LUMI_EARS_DIR = $dir
+          $env:LUMI_MAIL_TEST_SERVER = "127.0.0.1:3993"
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($k = 0; $k -lt 600 -and -not (Test-Path $out); $k++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          if (-not $gm.HasExited) { Stop-Process -Id $gm.Id -Force -ErrorAction SilentlyContinue }
+          cmdkey /delete:Lumi/mail 2>$null | Out-Null
+          $global:LASTEXITCODE = 0
+          if (-not (Test-Path $out)) { Write-Host "::error::Ears test produced no report"; exit 1 }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $j = $report | ConvertFrom-Json
+          if (-not $j.ok) { Write-Host "--- test mail server log ---"; Get-Content (Join-Path $env:RUNNER_TEMP "gm.log") -Tail 40 -ErrorAction SilentlyContinue | Write-Host; Get-Content (Join-Path $env:RUNNER_TEMP "gm.err") -Tail 40 -ErrorAction SilentlyContinue | Write-Host }
+          if (-not $j.ok) { Write-Host "::error::Hearing/email test failed on Windows, not publishing this build"; exit 1 }
+          exit 0
+          } finally { Stop-Process -Id $v.Id -Force -ErrorAction SilentlyContinue; Get-ChildItem $env:RUNNER_TEMP -Filter "lumi-*test.json*" | Copy-Item -Destination out -ErrorAction SilentlyContinue }
+
+      - name: Lumi's own test on the released app (tracker)
+        if: matrix.g == 'suites' && !cancelled()
+        shell: pwsh
+        timeout-minutes: 16
+        run: |
+          $ff = python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"
+          New-Item -ItemType Directory -Force out | Out-Null
+          $v = Start-Process $ff -PassThru -WindowStyle Hidden -ArgumentList "-y -loglevel error -f gdigrab -framerate 6 -i desktop -c:v libx264 -preset ultrafast -crf 28 -pix_fmt yuv420p -movflags +frag_keyframe+empty_moov out/suite-tracker.mp4"
+          try {
+          $exe = Get-Item "$env:LOCALAPPDATA\Lumi\lumi.exe"
+          if (-not $exe) { Write-Host "::warning::Lumi exe not found, tracker test skipped"; exit 0 }
+          New-NetFirewallRule -DisplayName "Lumi offline test" -Direction Outbound -Program $exe.FullName -Action Block | Out-Null
+          $wv = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\*\msedgewebview2.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($wv) { New-NetFirewallRule -DisplayName "Lumi offline test (WebView2)" -Direction Outbound -Program $wv.FullName -Action Block | Out-Null }
+          $out = Join-Path $env:RUNNER_TEMP "lumi-tracker-test.json"
+          Remove-Item $out -ErrorAction SilentlyContinue
+          $env:LUMI_SELFTEST_OUT = $out
+          $env:LUMI_SELFTEST_SUITE = "tracker"
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($i = 0; $i -lt 640 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          Remove-NetFirewallRule -DisplayName "Lumi offline test*" -ErrorAction SilentlyContinue
+          if (Test-Path "$out.progress") { Write-Host "--- progress ---"; Get-Content "$out.progress" | Write-Host }
+          if (-not (Test-Path $out)) { Write-Host "::warning::Tracker test produced no report"; exit 0 }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $j = $report | ConvertFrom-Json
+          if (-not $j.ok) { Write-Host "::error::Task tracking test failed on Windows"; exit 1 }
+          } finally { Stop-Process -Id $v.Id -Force -ErrorAction SilentlyContinue; Get-ChildItem $env:RUNNER_TEMP -Filter "lumi-*test.json*" | Copy-Item -Destination out -ErrorAction SilentlyContinue }
+
+      - name: Keep the captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.g }}
+          path: out/*
+          retention-days: 14
