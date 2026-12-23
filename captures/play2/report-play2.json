@@ -1,0 +1,120 @@
+[
+ {
+  "id": "bughunt",
+  "title": "Bug hunt: real junk becomes Hollowlings, with Undo",
+  "group": "play2",
+  "at": "01:54:20",
+  "shots": [
+   "bughunt-list.png",
+   "bughunt-3.png",
+   "bughunt-9.png",
+   "bughunt-result.png",
+   "bughunt-undo.png"
+  ],
+  "said": "bug hunt",
+  "checks": {
+   "before": [
+    true,
+    true,
+    true
+   ],
+   "clicked": "🎮 Let me drive",
+   "after": [
+    true,
+    true,
+    true
+   ],
+   "left in cache": 0,
+   "undo": "Undo",
+   "after undo": [
+    true,
+    true,
+    true
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Okay! Ask me again whenever you're ready. Lumi will wait.",
+     "panel": "Bug hunt\non this PC\nLooking for junk: old temp files, Downloads leftovers, startup apps…\nScanning…\nClose"
+    }
+   ],
+   [
+    0.4,
+    {
+     "panel": "Bug hunt\non this PC\n3 found in 198 ms · nothing changes until you choose\nEach one is a Hollowling. Untick anything you want to keep.\n🗑️ Old temp files: VSTelem\n15 files older than a day · 326 MB\n🗑️ Old temp files: old-app-cache\n3 files older than a day · 17 MB\n🗑️ Old temp files: VSLogs\n18 files older than a day · 2 MB\nFiles go to Lumi's bin for 7 days, so Undo puts them back. Startup apps still open when you click them.\nFix it\n🎮 Let me drive\nClose"
+    }
+   ],
+   [
+    "result",
+    {
+     "bubble": "All clean! 3 bugs squashed, 345 MB cleaned up. ✨",
+     "panel": "Bug hunt\non this PC\n3 cleaned · 345 MB cleaned up\n✓\nOld temp files: VSTelem\n326 MB cleaned\n✓\nOld temp files: old-app-cache\n17 MB cleaned\n✓\nOld temp files: VSLogs\n2 MB cleaned\nCleaned files wait in Lumi's bin for 7 days, then they're gone for good. Undo puts everything back.\nUndo\nEmpty bin now\nClose"
+    }
+   ],
+   [
+    "undo",
+    {
+     "bubble": "Undone. Everything is back where it was.",
+     "panel": "Bug hunt\non this PC\nUndone\nEverything is back where it was (36 items).\nClose"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "video": "bug-hunt.mp4",
+  "error": null,
+  "secs": 30.3,
+  "log": []
+ },
+ {
+  "id": "privacy",
+  "title": "Privacy switch",
+  "group": "play2",
+  "at": "01:54:52",
+  "shots": [
+   "privacy-on.png",
+   "privacy-off.png"
+  ],
+  "said": null,
+  "checks": {
+   "screen read while private": "Lumi isn't watching (privacy mode is on)"
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "privacy": "Lumi isn't watching"
+    }
+   ],
+   [
+    "off",
+    {
+     "bubble": "report final.pdf is here. Want me to open it?\nOpen it\nShow me where\nNot now\nDon't ask again"
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 4.0,
+  "log": []
+ },
+ {
+  "id": "hide",
+  "title": "Hide and bring back",
+  "group": "play2",
+  "at": "01:54:57",
+  "shots": [
+   "hidden.png",
+   "back.png"
+  ],
+  "said": null,
+  "checks": {
+   "window visible after Hide": false,
+   "back after shortcut": true
+  },
+  "states": [],
+  "error": null,
+  "secs": 4.7,
+  "log": []
+ }
+]
