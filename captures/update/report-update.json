@@ -1,0 +1,33 @@
+[
+ {
+  "id": "update",
+  "title": "Updates herself: 0.2.19 to 0.2.37",
+  "group": "update",
+  "at": "01:36:58",
+  "shots": [
+   "update-offer.png",
+   "update-going.png",
+   "update-after.png"
+  ],
+  "said": null,
+  "checks": {
+   "before": "0.2.19",
+   "clicked": null,
+   "after": "0.2.19",
+   "running again": true
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Back home, a light gets its name from its person. What will you call me?",
+     "ask": "✦\n💡 Explain my screen\n✦ Sum it up\n📧 Check my email\n✍️ Fix my writing\n✅ To-do from this\n🔎 Find a file\n🚀 Speed up PC",
+     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+    }
+   ]
+  ],
+  "reached": false,
+  "error": null,
+  "secs": 638.1
+ }
+]
