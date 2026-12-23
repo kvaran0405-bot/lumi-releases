@@ -1,3 +1,1 @@
-1798047519 v0.1.0 screen read took over 3 s, answered without it
-1798047537 v0.1.0 HANG: UI thread did not answer for over 3 s
-1798047541 v0.1.0 GUARD: Lumi (pid 9040) stopped answering; closed it and restarted it
+1798048626 v0.1.0 screen read took over 3 s, answered without it

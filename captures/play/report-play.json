@@ -3,7 +3,7 @@
   "id": "intro",
   "title": "First launch: the arrival story, naming Lumi, first look",
   "group": "play",
-  "at": "01:34:07",
+  "at": "01:52:29",
   "shots": [
    "play-intro-1.png",
    "play-intro-star.png",
@@ -20,217 +20,185 @@
   "states": [
    [
     0.0,
-    {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
-    }
+    {}
    ],
    [
     0.0,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "Far, far away, past the last star you can see, lies a nebula called the Glow."
     }
    ],
    [
     0.8,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "It's home"
     }
    ],
    [
     1.2,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "It's home to the Glowb"
     }
    ],
    [
-    1.6,
+    1.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "It's home to the Glowborn: little r"
+     "cine": "It's home to the Glowborn: little"
     }
    ],
    [
-    2.0,
+    2.1,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "It's home to the Glowborn: little robots who hat"
+     "cine": "It's home to the Glowborn: little robots who ha"
     }
    ],
    [
-    2.4,
+    2.5,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "It's home to the Glowborn: little robots who hatch strong, ar"
+     "cine": "It's home to the Glowborn: little robots who hatch strong, a"
     }
    ],
    [
     2.9,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "It's home to the Glowborn: little robots who hatch strong, armored and shi"
+     "cine": "It's home to the Glowborn: little robots who hatch strong, armored and sh"
     }
    ],
    [
     3.3,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "It's home to the Glowborn: little robots who hatch strong, armored and shining."
     }
    ],
    [
     4.9,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "All of t"
+     "cine": "All o"
     }
    ],
    [
     5.3,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "All of them… except o"
+     "cine": "All of them… excep"
     }
    ],
    [
     5.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "All of them… except one. Small. Pl"
+     "cine": "All of them… except one. Small."
     }
    ],
    [
     6.1,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "All of them… except one. Small. Plain. Its core"
+     "cine": "All of them… except one. Small. Plain. Its co"
     }
    ],
    [
     6.5,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "All of them… except one. Small. Plain. Its core barely flick"
+     "cine": "All of them… except one. Small. Plain. Its core barely fl"
     }
    ],
    [
     6.9,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "All of them… except one. Small. Plain. Its core barely flickers."
     }
    ],
    [
     8.6,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "But sea"
+     "cine": "But s"
     }
    ],
    [
     9.0,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "But sealed inside it"
+     "cine": "But sealed inside"
     }
    ],
    [
     9.4,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "But sealed inside it sleeps the P"
+     "cine": "But sealed inside it sleeps the"
     }
    ],
    [
     9.8,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "But sealed inside it sleeps the Prism Heart, t"
+     "cine": "But sealed inside it sleeps the Prism Heart,"
     }
    ],
    [
     10.2,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "But sealed inside it sleeps the Prism Heart, the core of the"
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of"
     }
    ],
    [
     10.6,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "But sealed inside it sleeps the Prism Heart, the core of the very first"
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of the very firs"
     }
    ],
    [
     11.0,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "But sealed inside it sleeps the Prism Heart, the core of the very first Glowborn."
     }
    ],
    [
-    12.6,
+    12.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Onl"
+     "cine": "O"
     }
    ],
    [
-    13.0,
+    13.1,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Only a true bond"
+     "cine": "Only a true bo"
     }
    ],
    [
     13.5,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Only a true bond with one per"
+     "cine": "Only a true bond with one p"
     }
    ],
    [
     13.9,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Only a true bond with one person can break"
+     "cine": "Only a true bond with one person can bre"
     }
    ],
    [
     14.3,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Only a true bond with one person can break its seals. T"
+     "cine": "Only a true bond with one person can break its seals."
     }
    ],
    [
     14.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Only a true bond with one person can break its seals. Tonight, it's s"
+     "cine": "Only a true bond with one person can break its seals. Tonight, it'"
     }
    ],
    [
     15.1,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Only a true bond with one person can break its seals. Tonight, it's searching for"
+     "cine": "Only a true bond with one person can break its seals. Tonight, it's searching f"
     }
    ],
    [
     15.5,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "Only a true bond with one person can break its seals. Tonight, it's searching for you…"
     }
    ],
    [
-    17.1,
+    17.2,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "A littl",
      "star": "(shown)"
     }
@@ -238,90 +206,76 @@
    [
     0.0,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "I"
     }
    ],
    [
     0.4,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "It heard you."
     }
    ],
    [
     0.8,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "It heard you. It's turning…"
+     "cine": "It heard you. It's turning"
     }
    ],
    [
     1.2,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "It heard you. It's turning… toward YOUR"
     }
    ],
    [
-    1.6,
+    1.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "It heard you. It's turning… toward YOUR screen."
     }
    ],
    [
     3.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "Brace yours"
+     "cine": "Brace yourse"
     }
    ],
    [
     4.1,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "Brace yourself…"
     }
    ],
    [
-    4.9,
+    5.0,
+    {}
+   ],
+   [
+    11.2,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "cine": "…some"
     }
    ],
    [
-    11.3,
+    11.6,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "…somet"
-    }
-   ],
-   [
-    11.7,
-    {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "…something is"
     }
    ],
    [
-    12.1,
+    12.0,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "cine": "…something is moving in"
+     "cine": "…something is moving i"
     }
    ],
    [
-    12.5,
+    12.4,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "…something is moving in there."
     }
    ],
    [
-    13.8,
+    13.7,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "…something is moving in there.",
      "capsule": "(shown)"
     }
@@ -329,7 +283,6 @@
    [
     0.0,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "cine": "Click the capsule to open it",
      "capsule": "(shown)"
     }
@@ -337,121 +290,88 @@
    [
     0.4,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "capsule": "(shown)"
     }
    ],
    [
     0.8,
-    {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
-    }
+    {}
    ],
    [
-    3.0,
+    2.9,
     {
-     "bubble": "…Where am I?",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "…Where am I?"
     }
    ],
    [
     4.7,
     {
-     "bubble": "Whoa. It's so bright here.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Whoa. It's so bright here."
     }
    ],
    [
-    6.7,
+    6.8,
     {
-     "bubble": "Wait… are you the one my Prism Heart was pulling me toward?",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Wait… are you the one my Prism Heart was pulling me toward?"
     }
    ],
    [
-    8.4,
+    8.5,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "It's you! I found you! 🥹"
     }
    ],
    [
-    8.8,
+    11.0,
     {
-     "bubble": "It's you! I found you! 🥹",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
-    }
-   ],
-   [
-    10.9,
-    {
-     "bubble": "Back home, a light gets its name from its person. What will you call me?",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Back home, a light gets its name from its person. What will you call me?"
     }
    ],
    [
     0.0,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "All fixed! ✨"
     }
    ],
    [
-    0.8,
+    1.3,
     {
-     "bubble": "Lumi. I love it! Oh, and sorry about the crash landing…",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
-    }
-   ],
-   [
-    2.5,
-    {
-     "bubble": "All fixed! ✨",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
-    }
-   ],
-   [
-    3.8,
-    {
-     "dress": "Lumi! Love it. Now make me yours ✨\n✕\nSkins\nSets\nCapes\nHelmets\nEyewear\nSuits\nWeapons\nGlow\nClassic\nMidnight\n✦ 200 IN THE SHOP\nBubblegum\nMint\nSunny\nGalaxy\n✦ 450 IN THE SHOP\nPeach\nChrome\n✦ 350 IN THE SHOP\nTake it all off\nCopy look code\nDone",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "dress": "Lumi! Love it. Now make me yours ✨\n✕\nSkins\nSets\nCapes\nHelmets\nEyewear\nSuits\nWeapons\nGlow\nClassic\nMidnight\n✦ 200 IN THE SHOP\nBubblegum\nMint\nSunny\nGalaxy\n✦ 450 IN THE SHOP\nPeach\nChrome\n✦ 350 IN THE SHOP\nTake it all off\nCopy look code\nDone"
     }
    ],
    [
     0.0,
     {
-     "bubble": "Press Ctrl+Space to type to me, or hold it and talk. Hover over me for quick buttons, including Hide. Everything I do stays on your PC.\nGot it, Lumi!\nChange shortcut",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Press Ctrl+Space to type to me, or hold it and talk. Hover over me for quick buttons, including Hide. Everything I do stays on your PC.\nGot it, Lumi!\nChange shortcut"
     }
    ],
    [
     0.0,
-    {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
-    }
+    {}
    ],
    [
     1.6,
     {
-     "bubble": "See my heart core? It's a little dim after the trip. Every moment with you charges it. Bond level 1: New friends 💖",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "See my heart core? It's a little dim after the trip. Every moment with you charges it. Bond level 1: New friends 💖"
     }
    ],
    [
-    6.1,
+    5.7,
     {
-     "bubble": "To think, I need a brain that lives on your PC: one free download, about 2.5 GB, then I work offline and nothing you show me leaves this computer. I picked my speedy brain, made to run great on laptops!\nDownload now\nLater",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "To think, I need a brain that lives on your PC: one free download, about 2.5 GB, then I work offline and nothing you show me leaves this computer. I picked my speedy brain, made to run great on laptops!\nDownload now\nLater"
     }
    ]
   ],
   "video": "play-first-launch.mp4",
   "error": null,
-  "secs": 80.3
+  "secs": 83.8,
+  "log": []
  },
  {
   "id": "hub-today",
   "title": "Daily: streak, login gift, quests",
   "group": "play",
-  "at": "01:35:28",
+  "at": "01:53:54",
   "shots": [
    "hover-buttons.png",
    "hub-today.png",
@@ -463,26 +383,25 @@
    [
     0,
     {
-     "hub": "Daily\n✦ 0\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🔥\n0-day streak\nBest 0 · 🛡 1 shield (covers a missed day)\nLOGIN GIFTS\nDay 1\n✦\n20\nDay 2\n✦\n30\nDay 3\n✦\n40\nDay 4\n✦\n50\nDay 5\n✦\n60\nDay 6\n✦\n80\nDay 7\n🎁\n150\nClaim today's ✦ 20\nTODAY'S QUESTS\nChange Lumi's outfit\n✦ 15\nUse an instant power (open, play, timer…)\n✦ 20\nTry Smash mode\n✦ 20\n\nNew quests and gifts every day at midnight.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "hub": "Daily\n✦ 0\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🔥\n0-day streak\nBest 0 · 🛡 1 shield (covers a missed day)\nLOGIN GIFTS\nDay 1\n✦\n20\nDay 2\n✦\n30\nDay 3\n✦\n40\nDay 4\n✦\n50\nDay 5\n✦\n60\nDay 6\n✦\n80\nDay 7\n🎁\n150\nClaim today's ✦ 20\nTODAY'S QUESTS\nChange Lumi's outfit\n✦ 15\nUse an instant power (open, play, timer…)\n✦ 20\nTry Smash mode\n✦ 20\n\nNew quests and gifts every day at midnight."
     }
    ],
    [
     1,
     {
-     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🔥\n0-day streak\nBest 0 · 🛡 1 shield (covers a missed day)\nLOGIN GIFTS\nDay 1\n✦\n✓\nDay 2\n✦\n30\nDay 3\n✦\n40\nDay 4\n✦\n50\nDay 5\n✦\n60\nDay 6\n✦\n80\nDay 7\n🎁\n150\nTODAY'S QUESTS\nChange Lumi's outfit\n✦ 15\nUse an instant power (open, play, timer…)\n✦ 20\nTry Smash mode\n✦ 20\n\nNew quests and gifts every day at midnight.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🔥\n0-day streak\nBest 0 · 🛡 1 shield (covers a missed day)\nLOGIN GIFTS\nDay 1\n✦\n✓\nDay 2\n✦\n30\nDay 3\n✦\n40\nDay 4\n✦\n50\nDay 5\n✦\n60\nDay 6\n✦\n80\nDay 7\n🎁\n150\nTODAY'S QUESTS\nChange Lumi's outfit\n✦ 15\nUse an instant power (open, play, timer…)\n✦ 20\nTry Smash mode\n✦ 20\n\nNew quests and gifts every day at midnight."
     }
    ]
   ],
   "error": null,
-  "secs": 7.9
+  "secs": 8.0,
+  "log": []
  },
  {
   "id": "hub-shop",
   "title": "Sparks shop, try-on and payments",
   "group": "play",
-  "at": "01:35:37",
+  "at": "01:54:03",
   "shots": [
    "hub-shop.png",
    "shop-try-on.png",
@@ -495,27 +414,26 @@
    [
     0,
     {
-     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🦋\nFennick's Star Stall\nTry anything on! Trying is free, flutter flutter.\n✦ Get more Sparks\n✦ 400\nS$1.25\n+12%\n✦ 900\nS$2.50\nBest value\n✦ 2,500\nS$6.35\n🌟 Sparks Club\n+500 ✦ every 2 weeks · 2x Sparks from quests and games · Club glow badge\nS$1.55\nevery 2 weeks\nPrices in SGD. Club renews every 2 weeks, cancel anytime.\nTODAY'S STOCK\nnew stock in 22h 25m\n♡\nStar Balloon\nCOMMON\nTry\n✦ 80\n♡\nChrome skin\nSKIN\nTry\n✦ 350\n-25%\n♡\nGalaxy skin\nSKIN\nTry\n450 ✦ 338\n♡\nBunny Ears\nRARE\nTry\n✦ 160\n🎁 Bundle: Star Balloon + Bunny Ears + Galaxy skin\n3 for the price of 2: ✦ 578 ✦ 498\n✦ 498\nPOWER COLOURS\nrecolour every power and blast\nPrism (default)\nEquipped\nRoyal Gold\n✦ 260\nSakura Pink\n✦ 220\nToxic Green\n✦ 220\nVoid Black\n✦ 380\nDeep Frost\n✦ 220\n🛡 Streak shield\nCovers one missed day. You can hold 2.\n✦ 150\n\nEarn Sparks free by hanging out with Lumi (quests, gifts, games, streaks), or grab a pack above. No loot boxes: you always see exactly what you get. ♡ an item and Lumi tells you when it's back in stock.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🦋\nFennick's Star Stall\nTry anything on! Trying is free, flutter flutter.\n✦ Get more Sparks\n✦ 400\nS$1.25\n+12%\n✦ 900\nS$2.50\nBest value\n✦ 2,500\nS$6.35\n🌟 Sparks Club\n+500 ✦ every 2 weeks · 2x Sparks from quests and games · Club glow badge\nS$1.55\nevery 2 weeks\nPrices in SGD. Club renews every 2 weeks, cancel anytime.\nTODAY'S STOCK\nnew stock in 22h 6m\n♡\nStar Balloon\nCOMMON\nTry\n✦ 80\n♡\nChrome skin\nSKIN\nTry\n✦ 350\n-25%\n♡\nGalaxy skin\nSKIN\nTry\n450 ✦ 338\n♡\nBunny Ears\nRARE\nTry\n✦ 160\n🎁 Bundle: Star Balloon + Bunny Ears + Galaxy skin\n3 for the price of 2: ✦ 578 ✦ 498\n✦ 498\nPOWER COLOURS\nrecolour every power and blast\nPrism (default)\nEquipped\nRoyal Gold\n✦ 260\nSakura Pink\n✦ 220\nToxic Green\n✦ 220\nVoid Black\n✦ 380\nDeep Frost\n✦ 220\n🛡 Streak shield\nCovers one missed day. You can hold 2.\n✦ 150\n\nEarn Sparks free by hanging out with Lumi (quests, gifts, games, streaks), or grab a pack above. No loot boxes: you always see exactly what you get. ♡ an item and Lumi tells you when it's back in stock."
     }
    ],
    [
     2,
     {
      "bubble": "✦ 400 for S$1.25: payments open when Lumi launches 🎉 Until then, quests and games earn Sparks free!\nOK",
-     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🦋\nFennick's Star Stall\nTry anything on! Trying is free, flutter flutter.\n✦ Get more Sparks\n✦ 400\nS$1.25\n+12%\n✦ 900\nS$2.50\nBest value\n✦ 2,500\nS$6.35\n🌟 Sparks Club\n+500 ✦ every 2 weeks · 2x Sparks from quests and games · Club glow badge\nS$1.55\nevery 2 weeks\nPrices in SGD. Club renews every 2 weeks, cancel anytime.\nTODAY'S STOCK\nnew stock in 22h 25m\n♡\nStar Balloon\nCOMMON\nTry\n✦ 80\n♡\nChrome skin\nSKIN\nTry\n✦ 350\n-25%\n♡\nGalaxy skin\nSKIN\nTry\n450 ✦ 338\n♡\nBunny Ears\nRARE\nTry\n✦ 160\n🎁 Bundle: Star Balloon + Bunny Ears + Galaxy skin\n3 for the price of 2: ✦ 578 ✦ 498\n✦ 498\nPOWER COLOURS\nrecolour every power and blast\nPrism (default)\nEquipped\nRoyal Gold\n✦ 260\nSakura Pink\n✦ 220\nToxic Green\n✦ 220\nVoid Black\n✦ 380\nDeep Frost\n✦ 220\n🛡 Streak shield\nCovers one missed day. You can hold 2.\n✦ 150\n\nEarn Sparks free by hanging out with Lumi (quests, gifts, games, streaks), or grab a pack above. No loot boxes: you always see exactly what you get. ♡ an item and Lumi tells you when it's back in stock.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n🦋\nFennick's Star Stall\nTry anything on! Trying is free, flutter flutter.\n✦ Get more Sparks\n✦ 400\nS$1.25\n+12%\n✦ 900\nS$2.50\nBest value\n✦ 2,500\nS$6.35\n🌟 Sparks Club\n+500 ✦ every 2 weeks · 2x Sparks from quests and games · Club glow badge\nS$1.55\nevery 2 weeks\nPrices in SGD. Club renews every 2 weeks, cancel anytime.\nTODAY'S STOCK\nnew stock in 22h 6m\n♡\nStar Balloon\nCOMMON\nTry\n✦ 80\n♡\nChrome skin\nSKIN\nTry\n✦ 350\n-25%\n♡\nGalaxy skin\nSKIN\nTry\n450 ✦ 338\n♡\nBunny Ears\nRARE\nTry\n✦ 160\n🎁 Bundle: Star Balloon + Bunny Ears + Galaxy skin\n3 for the price of 2: ✦ 578 ✦ 498\n✦ 498\nPOWER COLOURS\nrecolour every power and blast\nPrism (default)\nEquipped\nRoyal Gold\n✦ 260\nSakura Pink\n✦ 220\nToxic Green\n✦ 220\nVoid Black\n✦ 380\nDeep Frost\n✦ 220\n🛡 Streak shield\nCovers one missed day. You can hold 2.\n✦ 150\n\nEarn Sparks free by hanging out with Lumi (quests, gifts, games, streaks), or grab a pack above. No loot boxes: you always see exactly what you get. ♡ an item and Lumi tells you when it's back in stock."
     }
    ]
   ],
   "error": null,
-  "secs": 10.6
+  "secs": 10.7,
+  "log": []
  },
  {
   "id": "hub-memories",
   "title": "Memories album",
   "group": "play",
-  "at": "01:35:49",
+  "at": "01:54:15",
   "shots": [
    "hub-memories.png"
   ],
@@ -525,19 +443,19 @@
    [
     0,
     {
-     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n💖\nBond level 1: New friends\n1 day together\nOUR MEMORIES\n\nNothing yet! Our first memories will save themselves here ✨\n\nLumi saves these by himself: firsts, streaks, bond levels and big days.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "hub": "Daily\n✦ 20\n✕\n🔥 Today\n✦ Shop\n💖 Memories\n💖\nBond level 1: New friends\n1 day together\nOUR MEMORIES\n\nNothing yet! Our first memories will save themselves here ✨\n\nLumi saves these by himself: firsts, streaks, bond levels and big days."
     }
    ]
   ],
   "error": null,
-  "secs": 5.7
+  "secs": 5.7,
+  "log": []
  },
  {
   "id": "dress",
   "title": "Dress up: skins, gear, colours",
   "group": "play",
-  "at": "01:35:56",
+  "at": "01:54:22",
   "shots": [
    "dress-up.png",
    "dress-tab1.png",
@@ -558,19 +476,19 @@
     0,
     {
      "dress": "Dress up\n✕\nSkins\nSets\nCapes\nHelmets\nEyewear\nSuits\nWeapons\nGlow\nClassic\nMidnight\n✦ 200 IN THE SHOP\nBubblegum\nMint\nSunny\nGalaxy\n✦ 450 IN THE SHOP\nPeach\nChrome\n✦ 350 IN THE SHOP\nTake it all off\nCopy look code\nDone",
-     "pill": "✦ +10 Sparks! 8 more things to discover.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "pill": "✦ +10 Sparks! 8 more things to discover."
     }
    ]
   ],
   "error": null,
-  "secs": 24.4
+  "secs": 24.5,
+  "log": []
  },
  {
   "id": "rank",
   "title": "Rank",
   "group": "play",
-  "at": "01:36:22",
+  "at": "01:54:47",
   "shots": [
    "rank-1.png"
   ],
@@ -580,28 +498,27 @@
    [
     0.0,
     {
-     "bubble": "I'm C-Rank, \"Spark\" ⚡ Power 15. 105 more to B-Rank! And after that… ??? 👀 Each rank breaks a seal on my Prism Heart. Memories, quests and our bond all make me stronger.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "I'm C-Rank, \"Spark\" ⚡ Power 15. 105 more to B-Rank! And after that… ??? 👀 Each rank breaks a seal on my Prism Heart. Memories, quests and our bond all make me stronger."
     }
    ],
    [
     "end",
     {
-     "bubble": "I'm C-Rank, \"Spark\" ⚡ Power 15. 105 more to B-Rank! And after that… ??? 👀 Each rank breaks a seal on my Prism Heart. Memories, quests and our bond all make me stronger.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "I'm C-Rank, \"Spark\" ⚡ Power 15. 105 more to B-Rank! And after that… ??? 👀 Each rank breaks a seal on my Prism Heart. Memories, quests and our bond all make me stronger."
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.5
+  "secs": 2.6,
+  "log": []
  },
  {
   "id": "face",
   "title": "Expressions",
   "group": "play",
-  "at": "01:36:25",
+  "at": "01:54:51",
   "shots": [
    "face-1.png"
   ],
@@ -611,28 +528,27 @@
    [
     0.0,
     {
-     "bubble": "Grr! 😤",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Grr! 😤"
     }
    ],
    [
     "end",
     {
-     "bubble": "Grr! 😤",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Grr! 😤"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "reached": true,
   "error": null,
-  "secs": 2.0
+  "secs": 2.0,
+  "log": []
  },
  {
   "id": "pet",
   "title": "Head pats",
   "group": "play",
-  "at": "01:36:29",
+  "at": "01:54:54",
   "shots": [
    "head-pat.png"
   ],
@@ -642,13 +558,14 @@
   },
   "states": [],
   "error": null,
-  "secs": 2.9
+  "secs": 3.0,
+  "log": []
  },
  {
   "id": "menu",
   "title": "Right-click Lumi menu",
   "group": "play",
-  "at": "01:36:33",
+  "at": "01:54:59",
   "shots": [
    "right-click-menu.png"
   ],
@@ -657,26 +574,24 @@
   "states": [
    [
     0.0,
-    {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
-    }
+    {}
    ],
    [
     0.4,
     {
-     "bubble": "Want to drive?\n🎮 Let me drive\n🐛 Bug hunt\nClose",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "Want to drive?\n🎮 Let me drive\n🐛 Bug hunt\nClose"
     }
    ]
   ],
   "error": null,
-  "secs": 1.8
+  "secs": 1.8,
+  "log": []
  },
  {
   "id": "hero",
   "title": "Hero mode: you drive Lumi against Hollowlings",
   "group": "play",
-  "at": "01:36:36",
+  "at": "01:55:02",
   "shots": [
    "hero-mode-4.png",
    "hero-mode-12.png",
@@ -691,7 +606,6 @@
     {
      "bubble": "You drive! Shadow Hollowlings are coming. ←→ run, ↑ jump, J punch, K shoot, L ultimate. Esc to stop.",
      "pill": "✦ +15 Sparks! 6 more things to discover.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "hud": "♥♥♥♥♥\n0\nWAVE 1\n1\n2\n3\n4\n5\n6\n7\nFire\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
@@ -699,53 +613,49 @@
    [
     5,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "hud": "♥♥♥♥♥\n0\nWAVE 1\n1\n2\n3\n4\n5\n6\n7\nFire\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
-    16,
+    19,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "hud": "♥♥♥♥♥\n60\nWAVE 1\n1\n2\n3\n4\n5\n6\n7\nWater\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
+     "hud": "♥♥♥♥♥\n260\nWAVE 2\n1\n2\n3\n4\n5\n6\n7\nWater\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
-    31,
+    35,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "hud": "♥♥♥♥♥\n320\nWAVE 2\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
+     "hud": "♥♥♥♥♥\n480\nWAVE 2\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
     "before stop",
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
-     "hud": "♥♥♥♥♥\n520\nWAVE 2\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
+     "hud": "♥♥♥♥♥\n480\nWAVE 2\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\n←→ move · ↑ jump ×2 · ↓ pound · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
     "end",
     {
-     "bubble": "GG! 7 Hollowlings beaten, wave 2, best combo 11. +✦ 8\nAgain!\nDone",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "GG! 9 Hollowlings beaten, wave 2, best combo 7. +✦ 8\nAgain!\nDone"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "video": "hero-mode.mp4",
   "error": null,
-  "secs": 45.1
+  "secs": 46.3,
+  "log": []
  },
  {
   "id": "hero-smash",
   "title": "You drive Lumi in Smash",
   "group": "play",
-  "at": "01:37:22",
+  "at": "01:55:49",
   "shots": [
    "hero-smash-4.png",
    "hero-smash-12.png",
@@ -759,31 +669,27 @@
     0,
     {
      "bubble": "💖 Bond level 2: Buddies! My heart core feels brighter.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "hud": "0\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\nArrows fly · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
-    3,
+    4,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "hud": "0\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\nArrows fly · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
-    10,
+    11,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "hud": "0\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\nArrows fly · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
-    20,
+    21,
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "hud": "0\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\nArrows fly · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
@@ -791,7 +697,6 @@
    [
     "before stop",
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "hud": "0\n1\n2\n3\n4\n5\n6\n7\nIce\nULTIMATE\nArrows fly · J punch · K shoot (hold to charge) · L ultimate · 1-7 element · P pause · Esc stop",
      "game": "Hero mode\n⏸ Pause\n⏹ Stop"
     }
@@ -799,21 +704,21 @@
    [
     "end",
     {
-     "bubble": "That was wild! Score 0. All fixed now ✨\nAgain!\nDone",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "That was wild! Score 0. All fixed now ✨\nAgain!\nDone"
     }
    ]
   ],
   "input": "Ctrl+Space",
   "video": "hero-smash.mp4",
   "error": null,
-  "secs": 33.2
+  "secs": 34.0,
+  "log": []
  },
  {
   "id": "playtime",
   "title": "Playtime on your windows",
   "group": "play",
-  "at": "01:37:57",
+  "at": "01:56:24",
   "shots": [
    "playtime-3.png",
    "playtime-9.png",
@@ -827,35 +732,33 @@
     0,
     {
      "bubble": "Playtime! Your windows are my playground 🪐 Click me for a trick, or grab me and throw me!\n🎮 Let me drive\nStop playtime",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "game": "Playtime\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
     "before stop",
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "game": "Playtime\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
     "end",
     {
-     "bubble": "All clean! ✨",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+     "bubble": "All clean! ✨"
     }
    ]
   ],
   "input": "tray menu command, sent as the same app event the tray item sends",
   "video": "playtime.mp4",
   "error": null,
-  "secs": 28.9
+  "secs": 28.9,
+  "log": []
  },
  {
   "id": "smash",
   "title": "Smash mode (pretend)",
   "group": "play",
-  "at": "01:38:27",
+  "at": "01:56:55",
   "shots": [
    "smash-3.png",
    "smash-9.png",
@@ -870,21 +773,18 @@
     {
      "bubble": "Smash mode! Don't worry, it's all pretend. I'll fix everything after.\n🎮 I'll drive\nStop",
      "pill": "✦ +15 Sparks! 5 more things to discover.",
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "game": "Smash\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
     "before stop",
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "game": "Smash\n⏸ Pause\n⏹ Stop"
     }
    ],
    [
     "end",
     {
-     "cmd": "Lumi has taken command of your laptop\n■ Stop",
      "game": "Smash\n⏸ Pause\n⏹ Stop"
     }
    ]
@@ -892,49 +792,9 @@
   "input": "tray menu command, sent as the same app event the tray item sends",
   "video": "smash.mp4",
   "error": null,
-  "secs": 31.4
- },
- {
-  "id": "bughunt",
-  "title": "Bug hunt: real junk becomes Hollowlings, with Undo",
-  "group": "play",
-  "at": "01:38:59",
-  "shots": [
-   "bughunt-error.png"
-  ],
-  "said": "bug hunt",
-  "checks": {},
-  "states": [],
-  "video": "bug-hunt.mp4",
-  "error": "TargetClosedError: Page.evaluate: Target page, context or browser has been closed",
-  "secs": 5.0
- },
- {
-  "id": "privacy",
-  "title": "Privacy switch",
-  "group": "play",
-  "at": "01:39:07",
-  "shots": [
-   "privacy-error.png"
-  ],
-  "said": null,
-  "checks": {},
-  "states": [],
-  "error": "TargetClosedError: Page.evaluate: Target page, context or browser has been closed",
-  "secs": 0.1
- },
- {
-  "id": "hide",
-  "title": "Hide and bring back",
-  "group": "play",
-  "at": "01:39:11",
-  "shots": [
-   "hide-error.png"
-  ],
-  "said": null,
-  "checks": {},
-  "states": [],
-  "error": "TargetClosedError: Page.evaluate: Target page, context or browser has been closed",
-  "secs": 0.1
+  "secs": 29.5,
+  "log": [
+   "1798048626 v0.1.0 screen read took over 3 s, answered without it"
+  ]
  }
 ]
