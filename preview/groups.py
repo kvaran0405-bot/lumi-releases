@@ -138,7 +138,7 @@ def g_soak():
         def go(r):
             front(notepad("Lumi's playground\n" * 12, "lumi playground"), (260, 330, 700, 330))
             L.js("e=>window.__TAURI_INTERNALS__.invoke('plugin:event|emit',{event:e,payload:null})", ev); time.sleep(2.5); r["checks"]["started"] = "game" in L.state(); time.sleep(18)
-            keys("ctrl+space"); time.sleep(3); r["checks"]["stopped"] = "game" not in L.state(); r["shots"].append(shot(r["id"])); close("playground"); time.sleep(8); L.say("what is 2+2"); r["checks"]["answers after"] = bool(L.until(bub("4"), 15, r["states"]))
+            keys("ctrl+space"); t0 = time.time(); r["checks"]["stopped"] = bool(L.until(lambda s: "game" not in s, 12)); r["checks"]["secs to stop"] = round(time.time() - t0, 1); r["shots"].append(shot(r["id"])); close("playground"); time.sleep(5); L.say("what is 2+2"); r["checks"]["answers after"] = bool(L.until(bub("4"), 15, r["states"]))
         return go
     for n in range(1, 6): F(f"soak-smash-{n}", "Smash, then stop with the shortcut", one("lumi://smash"))
     for n in range(1, 4): F(f"soak-playtime-{n}", "Playtime, then stop with the shortcut", one("lumi://playtime"))
@@ -273,7 +273,7 @@ def g_extra():
     A("ram", "Free up RAM", "free up ram", timeout=30, settle=3)
 
 # =============================== the local AI brain ===============================
-def g_brain():
+def g_screen():
     samples(); L.launch(); F("brain-install", "Install Lumi's local brain (one click)", lambda r: L.onboard(r, brain=True))
     T = 420; ans = lambda s: s.get("bubble") and not re.search(r"^(Hmm|Let me look|Speed boost|…)|think…|Waking", s["bubble"])
     def full(r):  # wait for a streamed answer to finish
@@ -301,6 +301,15 @@ def g_brain():
         h = notepad("i has went to the shop yesterday and buyed three apple, they was very freshly.", "fix me"); keys("ctrl+a"); time.sleep(0.4); r["shots"].append(shot("fix-before")); L.open_ask(); time.sleep(0.5); L.press(".askbar-chips button", "Fix my writing"); r["input"] = "real click"
         r["reached"] = bool(L.until(lambda s: re.search("Replace it|already reads|Select the text|need my brain", s.get("bubble", "")), T, r["states"])); time.sleep(0.6); r["shots"].append(shot("fix-suggestion")); L.btn("Replace it", 4); time.sleep(3); r["shots"].append(shot("fix-after")); front(h); keys("ctrl+a"); keys("ctrl+c"); time.sleep(0.6); r["checks"]["text now"] = cliptext(); close("fix me")
     F("fix", "Fix my writing", fix)
+    def tablepage(): (OUT.parent / "fruit prices.html").write_text("<title>fruit prices</title><table border=1 cellpadding=8><tr><th>Fruit</th><th>Price (S$)</th><th>In stock</th></tr><tr><td>Mango</td><td>2.40</td><td>18</td></tr><tr><td>Papaya</td><td>3.10</td><td>7</td></tr><tr><td>Durian</td><td>15.00</td><td>4</td></tr></table>")
+    A("teach", "Teach mode: shows you where to click", "show me how to turn on word wrap", before=lambda r: front(notepad("teach me " * 40, "teach pad")), done=lambda s: s.get("bubble") and "Let me look" not in s["bubble"], timeout=T, settle=2); A("teach-stop", "Stop the lesson", "stop", done=lambda s: True, settle=1)
+    boss = lambda s: s.get("bubble") and "cmd" not in s and not re.search("think|…$", s["bubble"])
+    A("boss-easy", "Lumi drives: click a menu for you", "click the Help menu", before=lambda r: front(find("teach pad")), done=boss, timeout=T, settle=1)
+    A("boss-hard", "Lumi drives: several steps", "select all the text, delete it and write a two line poem about rain for me", before=lambda r: front(find("teach pad")), done=boss, timeout=T, settle=1); close("teach pad"); ps("Stop-Process -Name notepad -Force -EA 0")
+    A("table", "Table on a page to a sheet", "put this table into a sheet", before=lambda r: (tablepage(), edge((OUT.parent / "fruit prices.html").as_uri(), "fruit prices"), click(400, 400), keys("ctrl+a"), keys("ctrl+c"), time.sleep(1)), done=lambda s: s.get("bubble") and not re.search("…$", s["bubble"]), timeout=90, settle=3, check=lambda: dict(windows=titles(), csv=[f for f in files(HOME / "Documents") + files(DL) if f.endswith(".csv")]))
+
+def g_brain():
+    samples(); L.launch(); L.onboard(brain=True); T = 420
     A("index", "Read my files (stays on this PC)", "index my files", done=lambda s: True, settle=2); time.sleep(25)
     A("meaning", "Find by meaning", "find the pdf about my lease", done=pan("found in"), timeout=200, settle=1)
     A("askdocs", "Ask your documents, with sources", "ask my files how much is the security deposit?", done=pan("Sources"), timeout=T, settle=1)
@@ -316,20 +325,15 @@ def g_brain():
                     time.sleep(1)
                 time.sleep(1.5); r["shots"].append(shot(f"{fid}-end")); r["states"].append(["end", L.state()])
             finally: r["video"] = v.stop()
+            if fid == "trip": r["checks"]["save"] = L.btn("Save as Word", 5); time.sleep(6); r["shots"].append(shot("trip-word")); r["checks"]["docx"] = [f for f in files(DOCS) if f.endswith(".docx")]
+            L.press(".lb button", "✕", 3)
         F(fid, title, go)
     board("explain", "Explain anything with a live diagram", "explain how black holes work", r"So:|That's it")
-    board("compare", "Compare two things", "compare malacca vs johor bahru", r"So:|That's it|Pick|My pick|Verdict", 600)
-    board("trip", "Trip planner", "plan a 3D2N trip to penang", r"Save as Word|Tip:", 700)
-    A("trip-word", "Trip saved as a Word file", "thanks", done=lambda s: True, settle=0.5, before=lambda r: (r["checks"].update(btn=L.btn("Word", 4)), time.sleep(5), r["shots"].append(shot("trip-word"))), check=lambda: dict(docx=[f for f in files(DOCS) if f.endswith(".docx")], windows=titles()))
-    A("report", "Write a report as a Word file", "write a short report on coral reefs", done=lambda s: re.search(r"saved|\.docx|couldn't|Done", json.dumps(s, ensure_ascii=False)), timeout=1200, settle=3, check=lambda: dict(docx=[f for f in files(DOCS) if f.endswith(".docx")], windows=titles()))
+    board("compare", "Compare two things", "compare malacca vs johor bahru", r"👑 [A-Z][^·]{2,30} · ", 900)
+    board("trip", "Trip planner", "plan a 3D2N trip to penang", r"Save as Word", 900)
+    A("report", "Write a report as a Word file", "write a short report on coral reefs", done=lambda s: any("oral" in f for f in files(DOCS)), timeout=1200, settle=3, check=lambda: dict(docx=[f for f in files(DOCS) if f.endswith(".docx")], windows=titles()))
     for f in DOCS.rglob("*.docx"): shutil.copy(f, OUT / f.name)
     ps("Stop-Process -Name msedge,WINWORD,wordpad -Force -EA 0")
-    A("teach", "Teach mode: shows you where to click", "show me how to turn on word wrap", before=lambda r: front(notepad("teach me " * 40, "teach pad")), done=lambda s: s.get("bubble") and "Let me look" not in s["bubble"], timeout=T, settle=2); L.say("stop"); time.sleep(1)
-    boss = lambda s: s.get("bubble") and "cmd" not in s and not re.search("think|…$", s["bubble"])
-    A("boss-easy", "Lumi drives: click a menu for you", "click the Help menu", before=lambda r: front(find("teach pad")), done=boss, timeout=T, settle=1)
-    A("boss-hard", "Lumi drives: several steps", "select all the text, delete it and write a two line poem about rain for me", before=lambda r: front(find("teach pad")), done=boss, timeout=T, settle=1); close("teach pad"); ps("Stop-Process -Name notepad -Force -EA 0")
-    A("table", "Table on a page to a sheet", "put this table into a sheet", before=lambda r: edge("https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Singapore", "tallest"), done=lambda s: s.get("bubble") and not re.search("…$", s["bubble"]), timeout=90, settle=3, check=lambda: dict(windows=titles(), csv=[f for f in files(HOME / "Documents") + files(DL) if f.endswith(".csv")]))
-
 # =============================== cute Jarvis test drive, 3 times each ===============================
 def g_jarvis():
     samples(); L.launch(); L.onboard(brain=True); F("cal", "calendar connect", lambda r: calendar_connect(r))

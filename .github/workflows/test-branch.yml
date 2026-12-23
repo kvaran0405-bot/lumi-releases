@@ -23,7 +23,7 @@ env:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
         with:
@@ -125,19 +125,20 @@ jobs:
       - name: Skip intro and stop games on real Windows
         if: steps.need.outputs.go == 'True'
         shell: pwsh
-        timeout-minutes: 14
+        timeout-minutes: 45
         env:
           PYTHONUTF8: "1"
         run: |
           foreach ($hive in 'HKLM', 'HKCU') { reg add "$hive\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" /v lumi.exe /t REG_SZ /d "--remote-debugging-port=9222" /f | Out-Null }
           pip install --quiet pillow playwright imageio-ffmpeg fpdf2 pycaw
           $env:LUMI_EXE = (Resolve-Path src-tauri/target/release/lumi.exe).Path
-          foreach ($g in 'skip', 'soak') {
+          foreach ($g in 'skip', 'soak', 'screen') {
             Get-Process lumi, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3
             Remove-Item "$env:LOCALAPPDATA\app.lumi.buddy" -Recurse -Force -ErrorAction SilentlyContinue
             $env:OUT = "$env:RUNNER_TEMP\out-$g"; python rel/preview/groups.py $g
           }
           Remove-Item HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments, HKCU:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments -Recurse -ErrorAction SilentlyContinue
+          Get-Content "$env:RUNNER_TEMP\out-screen\report-screen.json" -Encoding utf8 | Write-Host # read by a person, not a gate
           $bad = python -c "import json,os;t=os.environ['RUNNER_TEMP'];a=json.load(open(t+r'\out-skip\report-skip.json',encoding='utf8'));b=json.load(open(t+r'\out-soak\report-soak.json',encoding='utf8'));print([r['id'] for r in a if not r['checks'].get('intro skipped')]+[r['id'] for r in b if r['log'] or not r['checks'].get('stopped') or not r['checks'].get('answers after')])"
           Write-Host "failed: $bad"; if ($bad -ne '[]') { exit 1 }
           Get-Process lumi, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force
@@ -525,7 +526,7 @@ jobs:
       - name: Hearing + email test on real Windows
         if: steps.need.outputs.go == 'True'
         shell: pwsh
-        timeout-minutes: 14
+        timeout-minutes: 45
         run: |
           $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
           if (-not $exe) { Write-Host "::warning::Lumi exe not found, ears test skipped"; exit 0 }

@@ -175,7 +175,7 @@ class Lumi:
         for _ in range(3):
             st = s.state()
             if "ask" in st: keys("esc"); time.sleep(0.3)
-            if "board" in st: s.js("()=>[...document.querySelectorAll('.lb button')].find(b=>/✕|×|close/i.test(b.innerText+b.title))?.click()")
+            if "board" in st: s.js("()=>[...document.querySelectorAll('.lb button')].filter(b=>b.getBoundingClientRect().width>3).find(b=>/✕|×|close/i.test(b.innerText+b.title))?.click()")
             if "panel" in st: s.js("()=>[...document.querySelectorAll('.jp button')].reverse().find(b=>/close|✕/i.test(b.innerText+b.title))?.click()")
             if "bubble" in st: s.js("()=>[...document.querySelectorAll('.bubble button')].find(b=>/^(close|not now|later|cancel|done|ok|thanks|never mind|no thanks)/i.test(b.innerText))?.click()")
             time.sleep(0.4)
