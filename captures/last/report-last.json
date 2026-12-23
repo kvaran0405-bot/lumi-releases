@@ -1,0 +1,156 @@
+[
+ {
+  "id": "trip",
+  "title": "Trip planner",
+  "group": "last",
+  "at": "04:09:19",
+  "shots": [
+   "trip-done.png",
+   "trip-saved.png"
+  ],
+  "said": "plan a 3D2N trip to penang",
+  "checks": {
+   "secs": 54,
+   "save": "Save as Word",
+   "docx": [
+    "Penang Island Adventure - trip plan.docx"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {}
+   ],
+   [
+    1.0,
+    {
+     "board": "3 days in Penang\nPlaces from Wikivoyage · Penang\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nPlanning your days…\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    5.0,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nPlanning your days…\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    7.1,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 1 · Morning · 🌞 Explore George Town on foot, soak in the charm of the historic streets and colonial archit\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    13.1,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 1 · Afternoon · 🌤️ Walk along the waterfront, enjoy the breeze and take in the views of the sea.\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    20.1,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\n🌙 Visit the Kek LokSi pagoda in AyerItam, admire the…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 1 · Evening · 🌙 Visit the Kek Lok Si pagoda in Ayer Itam, admire the serene atmosphere and spiritual vibes\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    26.2,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\n🌙 Visit the Kek LokSi pagoda in AyerItam, admire the…\n🌞 Head to PantaiKerachut, a secludedbeach on the…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 2 · Morning · 🌞 Head to Pantai Kerachut, a secluded beach on the northern coast.\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    31.2,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\n🌙 Visit the Kek LokSi pagoda in AyerItam, admire the…\n🌞 Head to PantaiKerachut, a secludedbeach on the…\n🌤️ Visit Muka Head,where you can seethe old lighthouse…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 2 · Afternoon · 🌤️ Visit Muka Head, where you can see the old lighthouse and enjoy the coastal beauty.\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    37.2,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\n🌙 Visit the Kek LokSi pagoda in AyerItam, admire the…\n🌞 Head to PantaiKerachut, a secludedbeach on the…\n🌤️ Visit Muka Head,where you can seethe old lighthouse…\n🌙 Explore the quietbeaches of TelukKampi, relax on the…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 2 · Evening · 🌙 Explore the quiet beaches of Teluk Kampi, relax on the shore and enjoy the peaceful atmosp\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    44.2,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\n🌙 Visit the Kek LokSi pagoda in AyerItam, admire the…\n🌞 Head to PantaiKerachut, a secludedbeach on the…\n🌤️ Visit Muka Head,where you can seethe old lighthouse…\n🌙 Explore the quietbeaches of TelukKampi, relax on the…\n🌞 Walk through thehistoric Chinesetowkay mansions in…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 3 · Morning · 🌞 Walk through the historic Chinese towkay mansions in Penang.\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    48.3,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\n🌙 Visit the Kek LokSi pagoda in AyerItam, admire the…\n🌞 Head to PantaiKerachut, a secludedbeach on the…\n🌤️ Visit Muka Head,where you can seethe old lighthouse…\n🌙 Explore the quietbeaches of TelukKampi, relax on the…\n🌞 Walk through thehistoric Chinesetowkay mansions in…\n🌤️ Visit the foodmarkets in Penang,enjoy a delicious…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 3 · Afternoon · 🌤️ Visit the food markets in Penang, enjoy a delicious meal and savor the local cuisine.\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ],
+   [
+    54.3,
+    {
+     "board": "<Penang Island Adventure>\nPlaces from Wikivoyage · Penang\nDay 1\nDay 2\nDay 3\n🌅 Morning\n☀️ Afternoon\n🌙 Evening\n🌞 Explore GeorgeTown on foot, soakin the charm of the…\n🌤️ Walk along thewaterfront, enjoythe breeze and take…\n🌙 Visit the Kek LokSi pagoda in AyerItam, admire the…\n🌞 Head to PantaiKerachut, a secludedbeach on the…\n🌤️ Visit Muka Head,where you can seethe old lighthouse…\n🌙 Explore the quietbeaches of TelukKampi, relax on the…\n🌞 Walk through thehistoric Chinesetowkay mansions in…\n🌤️ Visit the foodmarkets in Penang,enjoy a delicious…\n🌙 Take a boat rideacross the sea toSeberang Perai and…\nPhoto: CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons\nDay 3 · Evening · 🌙 Take a boat ride across the sea to Seberang Perai and enjoy the scenic views.\n◀\nPause\nNext ▶\nNew plan\nSave as Word\n✕"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "video": "trip.mp4",
+  "error": null,
+  "secs": 70.2,
+  "log": []
+ },
+ {
+  "id": "sum",
+  "title": "Sum it up",
+  "group": "last",
+  "at": "04:10:35",
+  "shots": [
+   "sum-again.png"
+  ],
+  "said": "[button] Sum it up",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "gift": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Hmm, let me think…",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    4.9,
+    {
+     "bubble": "(shown)",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    6.5,
+    {
+     "bubble": "This is a Wikimedia error page showing a \"Too many requests\" error (429) due to too many requests from the user.",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    8.1,
+    {
+     "bubble": "This is a Wikimedia error page showing a \"Too many requests\" error (429) due to too many requests from the user. - The error occurred at 20:10:37 GMT on Dec 23, 2026.",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "This is a Wikimedia error page showing a \"Too many requests\" error (429) due to too many requests from the user.  \n- The error occurred at 20:10:37 GMT on Dec 23, 2026.  \n- It was served via cp2047, with Varnish XID 15437380 and upstream cache int.  \n- Contact noc@wikimedia.org for more details.",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "reached": true,
+  "error": null,
+  "secs": 51.7,
+  "log": []
+ }
+]
