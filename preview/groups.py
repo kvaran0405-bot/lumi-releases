@@ -177,6 +177,7 @@ def g_play2():
 def g_moments():
     L.launch(); L.onboard()
     seen, r, t0 = [], dict(id="moments", title="First-day moments (real 75+ minute wait)", group=G, shots=[], states=[], checks={}, said=None, error=None), time.time()
+    petted = time.time()
     while time.time() - t0 < 82 * 60:
         st = L.state(); key = json.dumps(st, sort_keys=True)
         if st and key not in seen:
@@ -187,6 +188,13 @@ def g_moments():
             elif "shard" in st: L.press(".shard", wait=1); time.sleep(1.2)
             elif "memory" in st and L.at(".memory button"): time.sleep(5); L.press(".memory button", wait=1); time.sleep(1)
             elif re.search("Wear it now", st.get("bubble", "")): L.btn("Wear it", 1)
+            elif "hub" in st: L.press(".hub .wd-x", wait=2)
+            elif re.search(r"\nClaim$", st.get("bubble", "")): time.sleep(2); L.btn("^Claim$", 1)
+            elif not st and time.time() - petted > 110:  # she naps after 3 quiet minutes and saves her surprises, so pet her now and then
+                petted = time.time(); p = L.at(".lumi svg")
+                if p:
+                    for i in range(14): move(p[0] + (18 if i % 2 else -18), p[1] - 34); time.sleep(0.07)
+                    move(500, 300)
             elif re.search("Not now|Later", st.get("bubble", "")): time.sleep(4); L.btn("^(Not now|Later)$", 1)  # answer her offers, as a person would
         except Exception as x: print("act", x)
         time.sleep(0.6); L.recs = [r]; (OUT / f"report-{G}.json").write_text(json.dumps(L.recs, indent=1, ensure_ascii=False), encoding="utf-8")
