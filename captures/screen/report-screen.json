@@ -1,0 +1,860 @@
+[
+ {
+  "id": "brain-install",
+  "title": "Install Lumi's local brain (one click)",
+  "group": "screen",
+  "at": "03:16:13",
+  "shots": [
+   "screen-intro-1.png",
+   "screen-intro-star.png",
+   "screen-intro-capsule.png",
+   "screen-first-name.png",
+   "screen-first-neon.png",
+   "screen-first-dress.png",
+   "screen-first-tips.png",
+   "screen-first-heart.png",
+   "screen-brain-offer.png",
+   "screen-brain-download.png",
+   "screen-brain-ready.png"
+  ],
+  "said": null,
+  "checks": {
+   "brain": "My brain is ready! Press Ctrl+Space and ask me anything about your screen.",
+   "brain_secs": 17
+  },
+  "states": [
+   [
+    0.0,
+    {}
+   ],
+   [
+    0.0,
+    {
+     "cine": "Far, far away, past the last star you can see, lies a nebula called the Glow."
+    }
+   ],
+   [
+    0.8,
+    {
+     "cine": "It"
+    }
+   ],
+   [
+    1.2,
+    {
+     "cine": "It's home to th"
+    }
+   ],
+   [
+    1.6,
+    {
+     "cine": "It's home to the Glowborn: l"
+    }
+   ],
+   [
+    2.0,
+    {
+     "cine": "It's home to the Glowborn: little robots"
+    }
+   ],
+   [
+    2.4,
+    {
+     "cine": "It's home to the Glowborn: little robots who hatch str"
+    }
+   ],
+   [
+    2.8,
+    {
+     "cine": "It's home to the Glowborn: little robots who hatch strong, armored"
+    }
+   ],
+   [
+    3.2,
+    {
+     "cine": "It's home to the Glowborn: little robots who hatch strong, armored and shining."
+    }
+   ],
+   [
+    5.3,
+    {
+     "cine": "All of them…"
+    }
+   ],
+   [
+    5.7,
+    {
+     "cine": "All of them… except one. S"
+    }
+   ],
+   [
+    6.1,
+    {
+     "cine": "All of them… except one. Small. Plain."
+    }
+   ],
+   [
+    6.5,
+    {
+     "cine": "All of them… except one. Small. Plain. Its core bare"
+    }
+   ],
+   [
+    6.9,
+    {
+     "cine": "All of them… except one. Small. Plain. Its core barely flickers."
+    }
+   ],
+   [
+    8.5,
+    {
+     "cine": "B"
+    }
+   ],
+   [
+    8.9,
+    {
+     "cine": "But sealed ins"
+    }
+   ],
+   [
+    9.3,
+    {
+     "cine": "But sealed inside it sleeps"
+    }
+   ],
+   [
+    9.7,
+    {
+     "cine": "But sealed inside it sleeps the Prism He"
+    }
+   ],
+   [
+    10.2,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart, the core"
+    }
+   ],
+   [
+    10.6,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of the very"
+    }
+   ],
+   [
+    11.0,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of the very first Glowbor"
+    }
+   ],
+   [
+    11.4,
+    {
+     "cine": "But sealed inside it sleeps the Prism Heart, the core of the very first Glowborn."
+    }
+   ],
+   [
+    13.0,
+    {
+     "cine": "Only a tru"
+    }
+   ],
+   [
+    13.4,
+    {
+     "cine": "Only a true bond with o"
+    }
+   ],
+   [
+    13.8,
+    {
+     "cine": "Only a true bond with one person can"
+    }
+   ],
+   [
+    14.2,
+    {
+     "cine": "Only a true bond with one person can break its se"
+    }
+   ],
+   [
+    14.6,
+    {
+     "cine": "Only a true bond with one person can break its seals. Tonight,"
+    }
+   ],
+   [
+    15.0,
+    {
+     "cine": "Only a true bond with one person can break its seals. Tonight, it's searchi"
+    }
+   ],
+   [
+    15.4,
+    {
+     "cine": "Only a true bond with one person can break its seals. Tonight, it's searching for you…"
+    }
+   ],
+   [
+    17.1,
+    {
+     "cine": "A",
+     "star": "(shown)"
+    }
+   ],
+   [
+    0.0,
+    {
+     "cine": "I"
+    }
+   ],
+   [
+    0.4,
+    {
+     "cine": "It heard you."
+    }
+   ],
+   [
+    0.8,
+    {
+     "cine": "It heard you. It's turning…"
+    }
+   ],
+   [
+    1.2,
+    {
+     "cine": "It heard you. It's turning… toward YOUR"
+    }
+   ],
+   [
+    1.6,
+    {
+     "cine": "It heard you. It's turning… toward YOUR screen."
+    }
+   ],
+   [
+    3.7,
+    {
+     "cine": "Brace yours"
+    }
+   ],
+   [
+    4.1,
+    {
+     "cine": "Brace yourself…"
+    }
+   ],
+   [
+    4.9,
+    {}
+   ],
+   [
+    11.1,
+    {
+     "cine": "…someth"
+    }
+   ],
+   [
+    11.5,
+    {
+     "cine": "…something is movin"
+    }
+   ],
+   [
+    11.9,
+    {
+     "cine": "…something is moving in there."
+    }
+   ],
+   [
+    13.5,
+    {
+     "cine": "Click t",
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    0.0,
+    {
+     "cine": "Click the capsule to open it",
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    0.4,
+    {
+     "capsule": "(shown)"
+    }
+   ],
+   [
+    0.8,
+    {}
+   ],
+   [
+    2.9,
+    {
+     "bubble": "…Where am I?"
+    }
+   ],
+   [
+    4.5,
+    {
+     "bubble": "Whoa. It's so bright here."
+    }
+   ],
+   [
+    6.6,
+    {
+     "bubble": "Wait… are you the one my Prism Heart was pulling me toward?"
+    }
+   ],
+   [
+    8.6,
+    {
+     "bubble": "It's you! I found you! 🥹"
+    }
+   ],
+   [
+    10.6,
+    {}
+   ],
+   [
+    0.0,
+    {
+     "bubble": "Lumi. I love it! Oh, and sorry about the crash landing…"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "All fixed! ✨"
+    }
+   ],
+   [
+    1.6,
+    {
+     "dress": "Lumi! Love it. Now make me yours ✨\n✕\nSkins\nSets\nCapes\nHelmets\nEyewear\nSuits\nWeapons\nGlow\nClassic\nMidnight\n✦ 200 IN THE SHOP\nBubblegum\nMint\nSunny\nGalaxy\n✦ 450 IN THE SHOP\nPeach\nChrome\n✦ 350 IN THE SHOP\nTake it all off\nCopy look code\nDone"
+    }
+   ],
+   [
+    0.0,
+    {
+     "bubble": "Press Ctrl+Space to type to me, or hold it and talk. Hover over me for quick buttons, including Hide. Everything I do stays on your PC.\nGot it, Lumi!\nChange shortcut"
+    }
+   ],
+   [
+    0.0,
+    {}
+   ],
+   [
+    1.6,
+    {
+     "bubble": "See my heart core? It's a little dim after the trip. Every moment with you charges it. Bond level 1: New friends 💖"
+    }
+   ],
+   [
+    6.1,
+    {
+     "bubble": "To think, I need a brain that lives on your PC: one free download, about 2.5 GB, then I work offline and nothing you show me leaves this computer. I picked my speedy brain, made to run great on laptops!\nDownload now\nLater"
+    }
+   ],
+   [
+    0.0,
+    {
+     "pill": "Downloading Lumi's eyes 0% · 445 MB"
+    }
+   ],
+   [
+    2.0,
+    {
+     "pill": "Downloading Lumi's eyes 98% · 445 MB"
+    }
+   ],
+   [
+    4.0,
+    {
+     "pill": "Waking up my brain… 0%"
+    }
+   ],
+   [
+    6.0,
+    {
+     "pill": "Waking up my brain… 7%"
+    }
+   ],
+   [
+    8.0,
+    {
+     "bubble": "My brain is ready! Press Ctrl+Space and ask me anything about your screen."
+    }
+   ]
+  ],
+  "error": null,
+  "secs": 90.4,
+  "log": []
+ },
+ {
+  "id": "ask",
+  "title": "Ask a question (offline brain)",
+  "group": "screen",
+  "at": "03:17:45",
+  "shots": [
+   "ask-1.png",
+   "ask-full.png",
+   "ask-2.png"
+  ],
+  "said": "why is the sky blue?",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Hmm, let me think…"
+    }
+   ],
+   [
+    13.8,
+    {}
+   ],
+   [
+    14.2,
+    {
+     "bubble": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "The sky is blue because of something called Rayleigh scattering."
+    }
+   ],
+   [
+    "after",
+    {
+     "bubble": "The sky is blue because of something called Rayleigh scattering. Sunlight is made of different colors, and the air molecules in the atmosphere scatter shorter wavelengths of light more than longer ones. Blue light is the shortest wavelength, so it’s scattered in all directions, making the sky appear blue."
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "answer": "The sky is blue because of something called Rayleigh scattering. Sunlight is made of different colors, and the air molecules in the atmosphere scatter shorter wavelengths of light more than longer ones. Blue light is the shortest wavelength, so it’s scattered in all directions, making the sky appear blue.",
+  "error": null,
+  "secs": 23.3,
+  "log": []
+ },
+ {
+  "id": "explain-screen",
+  "title": "Explain my screen",
+  "group": "screen",
+  "at": "03:18:09",
+  "shots": [
+   "quick-menu.png",
+   "explain-screen-full.png"
+  ],
+  "said": "[button] Explain my screen",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "The sky is blue because of something called Rayleigh scattering. Sunlight is made of different colors, and the air molecules in the atmosphere scatter shorter wavelengths of light more than longer ones. Blue light is the shortest wavelength, so it’s scattered in all directions, making the sky appear blue."
+    }
+   ]
+  ],
+  "input": "real click",
+  "reached": true,
+  "answer": "Let me look… 👀",
+  "error": null,
+  "secs": 7.6,
+  "log": [
+   "1798053495 v0.1.0 screen read took over 3 s, answered without it"
+  ]
+ },
+ {
+  "id": "sum",
+  "title": "Sum it up",
+  "group": "screen",
+  "at": "03:18:18",
+  "shots": [
+   "sum-full.png"
+  ],
+  "said": "[button] Sum it up",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {}
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Lumi is here! Press Ctrl+Space to ask me anything."
+    }
+   ]
+  ],
+  "input": "real click",
+  "reached": true,
+  "answer": "Lumi is here! Press Ctrl+Space to ask me anything.",
+  "error": null,
+  "secs": 26.5,
+  "log": [
+   "1798053498 v0.1.0 screen read took over 3 s, answered without it",
+   "1798053512 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798053513 v0.1.0 GUARD: Lumi (pid 8912) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "todo",
+  "title": "To-do from this",
+  "group": "screen",
+  "at": "03:18:46",
+  "shots": [
+   "todo-full.png"
+  ],
+  "said": "[button] To-do from this",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "pill": "Waking up my brain… 0%"
+    }
+   ],
+   [
+    0.8,
+    {
+     "bubble": "Hmm, let me think…",
+     "pill": "Waking up my brain… 0%"
+    }
+   ],
+   [
+    2.0,
+    {
+     "bubble": "Hmm, let me think…",
+     "pill": "Waking up my brain… 7%"
+    }
+   ],
+   [
+    2.9,
+    {
+     "bubble": "Hmm, let me think…"
+    }
+   ],
+   [
+    8.1,
+    {
+     "bubble": "(shown)"
+    }
+   ]
+  ],
+  "input": "real click",
+  "reached": true,
+  "answer": "- Send the slides by Thursday 5 pm  \n- Book the room for Friday 10 am  \n- Call the caterer for Friday\nCopy to-do list\nDone",
+  "error": null,
+  "secs": 16.2,
+  "log": []
+ },
+ {
+  "id": "double-tap",
+  "title": "Double-tap the shortcut to explain the screen",
+  "group": "screen",
+  "at": "03:19:04",
+  "shots": [
+   "double-tap-full.png"
+  ],
+  "said": null,
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {}
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Let me look… 👀"
+    }
+   ],
+   [
+    6.1,
+    {
+     "bubble": "I only see your desktop right now. Click the window you're stuck on, then double-tap my shortcut 🙂"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space twice",
+  "reached": true,
+  "answer": "I only see your desktop right now. Click the window you're stuck on, then double-tap my shortcut 🙂",
+  "error": null,
+  "secs": 11.1,
+  "log": [
+   "1798053548 v0.1.0 screen read took over 3 s, answered without it",
+   "1798053551 v0.1.0 screen read took over 3 s, answered without it"
+  ]
+ },
+ {
+  "id": "fix",
+  "title": "Fix my writing",
+  "group": "screen",
+  "at": "03:19:16",
+  "shots": [
+   "fix-before.png",
+   "fix-suggestion.png",
+   "fix-after.png"
+  ],
+  "said": null,
+  "checks": {
+   "text now": ""
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Lumi is here! Press Ctrl+Space to ask me anything."
+    }
+   ],
+   [
+    5.7,
+    {}
+   ],
+   [
+    7.7,
+    {
+     "pill": "Waking up my brain… 5%"
+    }
+   ],
+   [
+    8.5,
+    {
+     "pill": "Waking up my brain… 0%"
+    }
+   ],
+   [
+    10.5,
+    {}
+   ],
+   [
+    17.0,
+    {
+     "gift": "(shown)"
+    }
+   ],
+   [
+    17.8,
+    {
+     "bubble": "Ooh, a present just landed! Click it!",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    23.4,
+    {
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "real click",
+  "reached": false,
+  "error": null,
+  "secs": 443.2,
+  "log": [
+   "1798053562 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798053565 v0.1.0 GUARD: Lumi (pid 3964) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "teach",
+  "title": "Teach mode: shows you where to click",
+  "group": "screen",
+  "at": "03:26:41",
+  "shots": [
+   "teach-1.png"
+  ],
+  "said": "show me how to turn on word wrap",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Let me look at your screen and show you how to turn on word wrap…",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    8.5,
+    {
+     "bubble": "Step 1 of 1: Click \"\". (Say \"just do it\" and I'll do it.)",
+     "gift": "(shown)"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Step 1 of 1: Click \"\". (Say \"just do it\" and I'll do it.)",
+     "gift": "(shown)"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 13.7,
+  "log": [
+   "1798054007 v0.1.0 screen read took over 3 s, answered without it"
+  ]
+ },
+ {
+  "id": "teach-stop",
+  "title": "Stop the lesson",
+  "group": "screen",
+  "at": "03:26:55",
+  "shots": [
+   "teach-stop-error.png"
+  ],
+  "said": "stop",
+  "checks": {},
+  "states": [],
+  "error": "RuntimeError: Lumi's ask bar never opened",
+  "secs": 10.7,
+  "log": [
+   "1798054016 v0.1.0 screen read took over 3 s, answered without it",
+   "1798054021 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798054023 v0.1.0 GUARD: Lumi (pid 8660) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "boss-easy",
+  "title": "Lumi drives: click a menu for you",
+  "group": "screen",
+  "at": "03:27:07",
+  "shots": [
+   "boss-easy-1.png"
+  ],
+  "said": "click the Help menu",
+  "checks": {},
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Hmm, let me think…"
+    }
+   ],
+   [
+    0.4,
+    {
+     "bubble": "Hmm, let me think…",
+     "pill": "Waking up my brain… 5%"
+    }
+   ],
+   [
+    1.2,
+    {
+     "bubble": "Hmm, let me think…",
+     "pill": "Waking up my brain… 0%"
+    }
+   ],
+   [
+    3.2,
+    {
+     "bubble": "On it: \"click the Help menu\"\nStop",
+     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+    }
+   ],
+   [
+    44.2,
+    {
+     "bubble": "All done! ✨",
+     "pill": "✦ +20 Sparks! 7 more things to discover.",
+     "cmd": "Lumi has taken command of your laptop\n■ Stop"
+    }
+   ],
+   [
+    45.0,
+    {
+     "bubble": "All done! ✨",
+     "pill": "✦ +20 Sparks! 7 more things to discover."
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "All done! ✨",
+     "pill": "✦ +20 Sparks! 7 more things to discover."
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 47.8,
+  "log": [
+   "1798054056 v0.1.0 screen read took over 3 s, answered without it",
+   "1798054059 v0.1.0 screen read took over 3 s, answered without it",
+   "1798054063 v0.1.0 screen read took over 3 s, answered without it",
+   "1798054066 v0.1.0 screen read took over 3 s, answered without it",
+   "1798054069 v0.1.0 screen read took over 3 s, answered without it",
+   "1798054073 v0.1.0 screen read took over 3 s, answered without it"
+  ]
+ },
+ {
+  "id": "boss-hard",
+  "title": "Lumi drives: several steps",
+  "group": "screen",
+  "at": "03:27:56",
+  "shots": [
+   "boss-hard-error.png"
+  ],
+  "said": "select all the text, delete it and write a two line poem about rain for me",
+  "checks": {},
+  "states": [],
+  "error": "RuntimeError: Lumi's ask bar never opened",
+  "secs": 11.4,
+  "log": [
+   "1798054084 v0.1.0 HANG: UI thread did not answer for over 3 s",
+   "1798054084 v0.1.0 GUARD: Lumi (pid 1756) stopped answering; closed it and restarted it"
+  ]
+ },
+ {
+  "id": "table",
+  "title": "Table on a page to a sheet",
+  "group": "screen",
+  "at": "03:28:09",
+  "shots": [
+   "table-1.png"
+  ],
+  "said": "put this table into a sheet",
+  "checks": {
+   "windows": [
+    "Documents - File Explorer",
+    "fruit prices and 1 more page - Profile 1 - Microsoft​ Edge",
+    "app.lumi.buddy-siw",
+    "System Properties",
+    "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent"
+   ],
+   "csv": [
+    "fruit prices and 1 more page - Profile 1 - Microsoft​ Edge table.csv.csv"
+   ]
+  },
+  "states": [
+   [
+    0.0,
+    {
+     "bubble": "Saved 4 rows to fruit prices and 1 more page - Profile 1 - Microsoft​ Edge table.csv.csv. Opening it.",
+     "pill": "Waking up my brain… 5%"
+    }
+   ],
+   [
+    "end",
+    {
+     "bubble": "Saved 4 rows to fruit prices and 1 more page - Profile 1 - Microsoft​ Edge table.csv.csv. Opening it.",
+     "pill": "Waking up my brain… 7%"
+    }
+   ]
+  ],
+  "input": "Ctrl+Space",
+  "reached": true,
+  "error": null,
+  "secs": 11.1,
+  "log": []
+ }
+]

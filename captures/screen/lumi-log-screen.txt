@@ -1,0 +1,20 @@
+1798053495 v0.1.0 screen read took over 3 s, answered without it
+1798053498 v0.1.0 screen read took over 3 s, answered without it
+1798053512 v0.1.0 HANG: UI thread did not answer for over 3 s
+1798053513 v0.1.0 GUARD: Lumi (pid 8912) stopped answering; closed it and restarted it
+1798053548 v0.1.0 screen read took over 3 s, answered without it
+1798053551 v0.1.0 screen read took over 3 s, answered without it
+1798053562 v0.1.0 HANG: UI thread did not answer for over 3 s
+1798053565 v0.1.0 GUARD: Lumi (pid 3964) stopped answering; closed it and restarted it
+1798054007 v0.1.0 screen read took over 3 s, answered without it
+1798054016 v0.1.0 screen read took over 3 s, answered without it
+1798054021 v0.1.0 HANG: UI thread did not answer for over 3 s
+1798054023 v0.1.0 GUARD: Lumi (pid 8660) stopped answering; closed it and restarted it
+1798054056 v0.1.0 screen read took over 3 s, answered without it
+1798054059 v0.1.0 screen read took over 3 s, answered without it
+1798054063 v0.1.0 screen read took over 3 s, answered without it
+1798054066 v0.1.0 screen read took over 3 s, answered without it
+1798054069 v0.1.0 screen read took over 3 s, answered without it
+1798054073 v0.1.0 screen read took over 3 s, answered without it
+1798054084 v0.1.0 HANG: UI thread did not answer for over 3 s
+1798054084 v0.1.0 GUARD: Lumi (pid 1756) stopped answering; closed it and restarted it
