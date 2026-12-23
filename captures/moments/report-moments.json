@@ -5,7 +5,10 @@
   "group": "moments",
   "shots": [
    "moment-00-0.0min.png",
-   "moment-01-1.2min.png"
+   "moment-01-1.2min.png",
+   "moment-02-1.8min.png",
+   "moment-03-1.8min.png",
+   "moment-04-1.9min.png"
   ],
   "states": [
    [
@@ -18,6 +21,24 @@
     1.2,
     {
      "bubble": "I spotted 2 bugs on your PC (328 MB of junk). Want to see?\nShow me\nNot now\nDon't ask again"
+    }
+   ],
+   [
+    1.8,
+    {
+     "gift": "(shown)"
+    }
+   ],
+   [
+    1.8,
+    {
+     "bubble": "You got: Pixel Shades! Wear it now?\nWear it\nLater"
+    }
+   ],
+   [
+    1.9,
+    {
+     "bubble": "Quest done: Change Lumi's outfit! Claim ✦ 15 in Daily 🔥\nClaim"
     }
    ]
   ],
