@@ -14,8 +14,8 @@ for (let i = 0; i < titles.length; i += 20) {
     const v = p.videoinfo?.[0]; if (!v) { console.log("MISSING", p.title); continue; }
     const d = (v.derivatives ?? []).filter((q) => /\.webm$/.test(q.src) && q.height >= 240 && q.height <= 720).sort((a, b) => Math.abs(a.height - 480) - Math.abs(b.height - 480))[0]?.src ?? v.url;
     const f = `strips/${String(++n).padStart(2, "0")}.jpg`, D = v.duration || 10;
-    try { const b = Buffer.from(await (await fetch(d, H)).arrayBuffer()); fs.writeFileSync("v.webm", b);
+    try { let r; for (let k = 0; k < 5; k++) { r = await fetch(d, { headers: { ...H.headers, Range: "bytes=0-12000000" } }); if (r.ok) break; await nap(6000 * (k + 1)); } if (!r.ok) throw new Error("HTTP " + r.status); const b = Buffer.from(await r.arrayBuffer()); fs.writeFileSync("v.webm", b);
       x("ffmpeg", ["-v", "error", "-y", "-i", "v.webm", "-vf", `fps=${5 / Math.min(D, 900)},scale=300:170:force_original_aspect_ratio=decrease,pad=300:170:(ow-iw)/2:(oh-ih)/2,tile=5x1`, "-frames:v", "1", f]); } catch (e) { console.log("ERR", String(e).slice(0, 100)); }
-    console.log(f, "|", p.title.slice(5), "|", Math.round(D) + "s", v.extmetadata?.LicenseShortName?.value, Math.round(v.size / 1e6) + "MB", d === v.url ? "ORIGINAL" : ""); await nap(800);
+    console.log(f, "|", p.title.slice(5), "|", Math.round(D) + "s", v.extmetadata?.LicenseShortName?.value, Math.round(v.size / 1e6) + "MB", d === v.url ? "ORIGINAL" : ""); await nap(2500);
   }
 }

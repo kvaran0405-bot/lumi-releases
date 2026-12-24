@@ -8,7 +8,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
@@ -16,5 +16,5 @@ jobs:
       - if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p lab/strips; mv strips/*.jpg strips.txt lab/strips/; git add lab/strips; git commit -qm "Clip strips [skip ci]"
+          rm -rf lab/strips; mkdir -p lab/strips; mv strips/*.jpg strips.txt lab/strips/; git add -A lab/strips; git commit -qm "Clip strips [skip ci]"
           for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 3; done
