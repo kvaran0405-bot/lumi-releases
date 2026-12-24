@@ -1,1 +1,1 @@
-build 1736c20 2026-12-24T14:12:57Z
+build 4e75c1b (lumi PR 20: live-drawn explain board, real photos/videos, honest endings)
