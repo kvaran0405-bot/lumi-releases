@@ -27,7 +27,7 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         console.log(a, "\n   source:", leansOn(a, q, f), "| invented:", f.length ? unbacked(a, q, ...f.map((x) => `${x.title} ${x.text}`)).join(", ") || "nothing" : "not checked");
       } else if (kind === "pics") {
         const t = topicOf(q), f = await findFacts(t).catch(() => undefined), m: any = await lessonMedia(t, f?.title).catch(() => ({}));
-        console.log("PAGE:", t, ">", f?.title ?? "none"); for (const p of m.photos ?? []) console.log("PHOTO:", p.about.slice(0, 110)); console.log("CLIP:", m.clip?.url?.split("/").pop() ?? "none");
+        console.log("PAGE:", t, ">", f?.title ?? "none"); for (const p of m.photos ?? []) console.log("PHOTO:", p.about.slice(0, 110)); for (const c of m.clips ?? []) console.log("CLIP:", decodeURIComponent(c.url.split("/").pop()).slice(0, 110)); if (!m.clips?.length) console.log("CLIP: none");
       } else if (kind === "fix") {
         const r = await chat({ port: 8080, maxTokens: 120, temperature: 0.1, messages: fixMessages(q) as any }); console.log("FIXED:", checkedFix(q, r) || `(refused) ${r}`);
       } else if (kind === "compare") {
