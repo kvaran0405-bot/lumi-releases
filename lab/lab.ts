@@ -7,7 +7,7 @@ globalThis.fetch = (async (u: any, o: any = {}) => {
 }) as any;
 // Asks Lumi's real local brain the prompts the app sends, and prints raw answers.
 import { pageText, groundFacts, leansOn, findFacts, streamLesson, LessonParser } from "../lumi/src/agent/explain";
-import { askSystem, askUser, isWorldQuestion, plainAnswer, withFacts } from "../lumi/src/brain/prompt";
+import { FIX_SHOTS, askSystem, askUser, isWorldQuestion, plainAnswer, withFacts } from "../lumi/src/brain/prompt";
 import { parseCompare, travelTopics, SHORTEN_SYSTEM, shortenPrompt, checkedPhrase } from "../lumi/src/agent/compare";
 import { parseTrip, planFacts, TRIP_SYSTEM, tripPrompt, TripParser, missingSlots } from "../lumi/src/agent/trip";
 import { unbacked, bestSentences } from "../lumi/src/agent/honest";
@@ -25,6 +25,8 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         console.log("facts:", f.map((x) => x.title).join(" | ") || "none");
         const a = plainAnswer(await say(askSystem("Lumi"), f.length ? withFacts(q, f) : askUser(q, null), 140, f.length ? 0.2 : 0.6));
         console.log(a, "\n   source:", leansOn(a, q, f), "| invented:", f.length ? unbacked(a, q, ...f.map((x) => `${x.title} ${x.text}`)).join(", ") || "nothing" : "not checked");
+      } else if (kind === "fix") {
+        console.log("FIXED:", await chat({ port: 8080, maxTokens: 120, temperature: 0.1, messages: [...FIX_SHOTS, { role: "user", content: q }] as any }));
       } else if (kind === "compare") {
         const c = parseCompare(q)!; const topics = travelTopics(await voy(c.a), await voy(c.b));
         for (const t of topics) for (const [place, text] of [[c.a, t.a], [c.b, t.b]] as const) {
