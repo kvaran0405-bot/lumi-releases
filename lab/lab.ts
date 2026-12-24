@@ -10,7 +10,7 @@ import { pageText, groundFacts, leansOn, findFacts, lessonMedia, topicOf, stream
 import { fixMessages, checkedFix, askSystem, askUser, isWorldQuestion, plainAnswer, withFacts } from "../lumi/src/brain/prompt";
 import { parseCompare, travelTopics, SHORTEN_SYSTEM, shortenPrompt, checkedPhrase } from "../lumi/src/agent/compare";
 import { parseTrip, planFacts, TRIP_SYSTEM, tripPrompt, TripParser, missingSlots } from "../lumi/src/agent/trip";
-import { unbacked, bestSentences } from "../lumi/src/agent/honest";
+import { unbacked, bestSentences, mixedUp, saysAbout } from "../lumi/src/agent/honest";
 import { honestExtras, EXTRAS_SYSTEM, extrasPrompt, parseExtras } from "../lumi/src/agent/lessondoc";
 import { chat } from "../lumi/src/brain/llm";
 const say = (system: string, content: any, maxTokens: number, temperature: number) => chat({ port: 8080, maxTokens, temperature, messages: [{ role: "system", content: system }, ...(Array.isArray(content) ? content : [{ role: "user", content }])] as any });
@@ -24,7 +24,7 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         const f = isWorldQuestion(q) ? await groundFacts(q) : [];
         console.log("facts:", f.map((x) => x.title).join(" | ") || "none");
         const a = plainAnswer(await say(askSystem("Lumi"), f.length ? withFacts(q, f) : askUser(q, null), 140, f.length ? 0.2 : 0.6));
-        console.log(a, "\n   source:", leansOn(a, q, f), "| invented:", f.length ? unbacked(a, q, ...f.map((x) => `${x.title} ${x.text}`)).join(", ") || "nothing" : "not checked");
+        console.log(a, "\n   source:", leansOn(a, q, f), "| mixed up:", f.length ? mixedUp(a, q, ...f.map((x) => `${x.title}. ${x.text}`)).join(", ") || "nothing" : "-", "| page's own:", f.length ? bestSentences(f[0].text, q, 260) : "", saysAbout(f.length ? bestSentences(f[0].text, q, 260) : "", q), "| invented:", f.length ? unbacked(a, q, ...f.map((x) => `${x.title} ${x.text}`)).join(", ") || "nothing" : "not checked");
       } else if (kind === "pics") {
         const t = topicOf(q), f = await findFacts(t).catch(() => undefined), m: any = await lessonMedia(t, f?.title).catch(() => ({}));
         console.log("PAGE:", t, ">", f?.title ?? "none"); for (const p of m.photos ?? []) console.log("PHOTO:", p.about.slice(0, 110)); for (const c of m.clips ?? []) console.log("CLIP:", decodeURIComponent(c.url.split("/").pop()).slice(0, 110)); if (!m.clips?.length) console.log("CLIP: none");
