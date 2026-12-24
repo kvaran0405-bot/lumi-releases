@@ -29,7 +29,7 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         const c = parseCompare(q)!; const topics = travelTopics(await voy(c.a), await voy(c.b));
         for (const t of topics) for (const [place, text] of [[c.a, t.a], [c.b, t.b]] as const) {
           const raw = await say(SHORTEN_SYSTEM, shortenPrompt(place, t.label, text), 26, 0.1);
-          console.log(`  ${t.label} | ${place}: ${checkedPhrase(raw, place, text)}   [raw: ${raw.trim()}]`);
+          console.log(`  ${t.label} | ${place}: ${checkedPhrase(raw, place, text, t.label)}   [raw: ${raw.trim()}]`);
         }
       } else if (kind === "trip") {
         const t = parseTrip(q)!; const f = planFacts(await voy(t.place)); const p = new TripParser(() => {}, `${f}\n${t.place}`);

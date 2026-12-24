@@ -1,1 +1,1 @@
-compare: compare malacca vs johor bahru; compare: compare tokyo vs seoul; compare: compare bangkok vs bali; ask: who invented the light bulb; ask: how many planets are there
+compare: compare malacca vs johor bahru; compare: compare tokyo vs seoul; ask: who invented the light bulb; ask: how many planets are there; ask: how do planes fly; ask: who invented the telephone; ask: why is the sky blue
