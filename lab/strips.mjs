@@ -8,6 +8,14 @@ for (const c of fs.readFileSync("lab/cats.txt", "utf8").split("\n").filter(Boole
   console.log(`## ${c}:`, (j?.query?.categorymembers ?? []).map((m) => m.title.replace("File:", "")).slice(0, 25).join(" ; ").slice(0, 1500) || "none");
 }
 const titles = fs.readFileSync("lab/clips.txt", "utf8").split("\n").map((s) => s.trim()).filter(Boolean); let n = 0;
+// words to search: the three likeliest short clips of each are looked at too
+for (const q of fs.readFileSync("lab/find.txt", "utf8").split("\n").filter(Boolean)) {
+  let j; for (let i = 0; i < 6; i++) { j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&prop=videoinfo&viprop=size&gsrsearch=${encodeURIComponent(q + " filetype:video")}`); if (j) break; await nap(5000); }
+  const hits = Object.values(j?.query?.pages ?? {}).sort((a, b) => a.index - b.index).map((p) => [p.title.slice(5), Math.round(p.videoinfo?.[0]?.duration ?? 0)]);
+  console.log(`?? ${q}:`, hits.map((h) => h.join(" ")).join(" ; ").slice(0, 1500) || "none");
+  for (const [t] of hits.filter((h) => h[1] >= 6 && h[1] <= 200).slice(0, 3)) if (!titles.includes(t)) titles.push(t);
+  await nap(1500);
+}
 for (let i = 0; i < titles.length; i += 20) {
   const j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(titles.slice(i, i + 20).map((t) => "File:" + t).join("|"))}&prop=videoinfo&viprop=url|mime|size|extmetadata|derivatives&viextmetadatafilter=LicenseShortName`);
   for (const p of Object.values(j?.query?.pages ?? {})) {
