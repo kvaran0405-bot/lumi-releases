@@ -1,1 +1,1 @@
-compare: compare malacca vs johor bahru; compare: compare tokyo vs seoul; ask: how do planes fly; ask: who discovered penicillin; word: water cycle
+compare: compare malacca vs johor bahru; compare: compare tokyo vs seoul; compare: compare bangkok vs bali; ask: who invented the light bulb; ask: how many planets are there
