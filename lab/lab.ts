@@ -6,7 +6,7 @@ globalThis.fetch = (async (u: any, o: any = {}) => {
   return plainFetch(u, o);
 }) as any;
 // Asks Lumi's real local brain the prompts the app sends, and prints raw answers.
-import { pageText, groundFacts, leansOn, findFacts, streamLesson, LessonParser } from "../lumi/src/agent/explain";
+import { pageText, groundFacts, leansOn, findFacts, findMedia, topicOf, streamLesson, LessonParser } from "../lumi/src/agent/explain";
 import { fixMessages, checkedFix, askSystem, askUser, isWorldQuestion, plainAnswer, withFacts } from "../lumi/src/brain/prompt";
 import { parseCompare, travelTopics, SHORTEN_SYSTEM, shortenPrompt, checkedPhrase } from "../lumi/src/agent/compare";
 import { parseTrip, planFacts, TRIP_SYSTEM, tripPrompt, TripParser, missingSlots } from "../lumi/src/agent/trip";
@@ -25,6 +25,9 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         console.log("facts:", f.map((x) => x.title).join(" | ") || "none");
         const a = plainAnswer(await say(askSystem("Lumi"), f.length ? withFacts(q, f) : askUser(q, null), 140, f.length ? 0.2 : 0.6));
         console.log(a, "\n   source:", leansOn(a, q, f), "| invented:", f.length ? unbacked(a, q, ...f.map((x) => `${x.title} ${x.text}`)).join(", ") || "nothing" : "not checked");
+      } else if (kind === "pics") {
+        const t = topicOf(q), f = await findFacts(t).catch(() => undefined), m: any = await findMedia(f?.title ?? t).catch(() => ({}));
+        console.log("PAGE:", t, ">", f?.title ?? "none"); for (const p of m.photos ?? []) console.log("PHOTO:", p.about.slice(0, 110)); console.log("CLIP:", m.clip?.url?.split("/").pop() ?? "none");
       } else if (kind === "fix") {
         const r = await chat({ port: 8080, maxTokens: 120, temperature: 0.1, messages: fixMessages(q) as any }); console.log("FIXED:", checkedFix(q, r) || `(refused) ${r}`);
       } else if (kind === "compare") {
