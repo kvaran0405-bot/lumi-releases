@@ -171,6 +171,7 @@ jobs:
           Remove-Item "$out*" -ErrorAction SilentlyContinue
           $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           Remove-Item $log -ErrorAction SilentlyContinue
+          Remove-Item (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
           $env:LUMI_SELFTEST_OUT = $out
           $env:LUMI_SELFTEST_SUITE = "hang"
           $fail = @()
@@ -205,6 +206,9 @@ jobs:
           }
           $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
           if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "GUARD details") { $fail += "the guard didn't log why Lumi froze" }
+          $dmp = Get-ChildItem (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
+          if (-not $dmp) { $fail += "the guard didn't save a hang snapshot" } else { Write-Host "hang snapshot: $($dmp[0].Length) bytes" }
           if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
           if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "Freeze test passed: both freezes recovered."
@@ -226,6 +230,7 @@ jobs:
           Remove-Item "$out*" -ErrorAction SilentlyContinue
           $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           Remove-Item $log -ErrorAction SilentlyContinue
+          Remove-Item (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
           $env:LUMI_SELFTEST_OUT = $out
           $env:LUMI_SELFTEST_SUITE = "hang"
           $fail = @()
@@ -260,6 +265,9 @@ jobs:
           }
           $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
           if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "GUARD details") { $fail += "the guard didn't log why Lumi froze" }
+          $dmp = Get-ChildItem (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
+          if (-not $dmp) { $fail += "the guard didn't save a hang snapshot" } else { Write-Host "hang snapshot: $($dmp[0].Length) bytes" }
           if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
           if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "Freeze test passed: both freezes recovered."
@@ -281,6 +289,7 @@ jobs:
           Remove-Item "$out*" -ErrorAction SilentlyContinue
           $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           Remove-Item $log -ErrorAction SilentlyContinue
+          Remove-Item (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
           $env:LUMI_SELFTEST_OUT = $out
           $env:LUMI_SELFTEST_SUITE = "hang"
           $fail = @()
@@ -315,6 +324,9 @@ jobs:
           }
           $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
           if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "GUARD details") { $fail += "the guard didn't log why Lumi froze" }
+          $dmp = Get-ChildItem (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
+          if (-not $dmp) { $fail += "the guard didn't save a hang snapshot" } else { Write-Host "hang snapshot: $($dmp[0].Length) bytes" }
           if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
           if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "Freeze test passed: both freezes recovered."
@@ -336,6 +348,7 @@ jobs:
           Remove-Item "$out*" -ErrorAction SilentlyContinue
           $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           Remove-Item $log -ErrorAction SilentlyContinue
+          Remove-Item (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
           $env:LUMI_SELFTEST_OUT = $out
           $env:LUMI_SELFTEST_SUITE = "hang"
           $fail = @()
@@ -370,6 +383,9 @@ jobs:
           }
           $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
           if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "GUARD details") { $fail += "the guard didn't log why Lumi froze" }
+          $dmp = Get-ChildItem (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
+          if (-not $dmp) { $fail += "the guard didn't save a hang snapshot" } else { Write-Host "hang snapshot: $($dmp[0].Length) bytes" }
           if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
           if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "Freeze test passed: both freezes recovered."
@@ -391,6 +407,7 @@ jobs:
           Remove-Item "$out*" -ErrorAction SilentlyContinue
           $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           Remove-Item $log -ErrorAction SilentlyContinue
+          Remove-Item (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
           $env:LUMI_SELFTEST_OUT = $out
           $env:LUMI_SELFTEST_SUITE = "hang"
           $fail = @()
@@ -425,6 +442,9 @@ jobs:
           }
           $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
           if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "GUARD details") { $fail += "the guard didn't log why Lumi froze" }
+          $dmp = Get-ChildItem (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
+          if (-not $dmp) { $fail += "the guard didn't save a hang snapshot" } else { Write-Host "hang snapshot: $($dmp[0].Length) bytes" }
           if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
           if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "Freeze test passed: both freezes recovered."
@@ -446,6 +466,7 @@ jobs:
           Remove-Item "$out*" -ErrorAction SilentlyContinue
           $log = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           Remove-Item $log -ErrorAction SilentlyContinue
+          Remove-Item (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
           $env:LUMI_SELFTEST_OUT = $out
           $env:LUMI_SELFTEST_SUITE = "hang"
           $fail = @()
@@ -480,6 +501,9 @@ jobs:
           }
           $l = if (Test-Path $log) { Get-Content $log -Raw } else { "" }
           if ($l -notmatch "GUARD:") { $fail += "the guard didn't log the main-thread rescue" }
+          if ($l -notmatch "GUARD details") { $fail += "the guard didn't log why Lumi froze" }
+          $dmp = Get-ChildItem (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\hang-*.dmp") -ErrorAction SilentlyContinue
+          if (-not $dmp) { $fail += "the guard didn't save a hang snapshot" } else { Write-Host "hang snapshot: $($dmp[0].Length) bytes" }
           if ($l -notmatch "STUCK:") { $fail += "the webview rescue wasn't logged" }
           if ($fail.Count) { $fail | ForEach-Object { Write-Host "::error::$_" }; exit 1 }
           Write-Host "Freeze test passed: both freezes recovered."
