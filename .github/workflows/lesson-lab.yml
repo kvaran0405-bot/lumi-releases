@@ -3,7 +3,7 @@ name: Lesson lab
 on:
   push:
     branches: ["claude/**"]
-    paths: [lab/**, .github/workflows/lesson-lab.yml]
+    paths: [lab/topics.txt, lab/ref.txt]
 permissions:
   contents: read
 jobs:
