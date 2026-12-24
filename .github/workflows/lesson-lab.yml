@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - name: Get the brain
         run: |
-          U=$(curl -s "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15" | jq -r '[.[].assets[]|select(.name|test("bin-ubuntu-x64\\.(tar\\.gz|zip)$"))][0].browser_download_url'); echo $U
+          U=$(curl -s -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15" | jq -r '[.[].assets[]|select(.name|test("bin-ubuntu-x64\\.(tar\\.gz|zip)$"))][0].browser_download_url'); echo $U
           mkdir -p brain; curl -sL "$U" -o b.pkg; case "$U" in *.zip) unzip -q b.pkg -d brain;; *) tar xzf b.pkg -C brain;; esac
           F=$(curl -s https://huggingface.co/api/models/Qwen/Qwen3-VL-2B-Instruct-GGUF | jq -r '.siblings[].rfilename' | grep -i q4_k_m | grep -vi mmproj | head -1); echo $F
           curl -sL "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/main/$F" -o m.gguf; ls -la m.gguf
