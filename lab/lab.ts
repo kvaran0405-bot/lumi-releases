@@ -1,3 +1,10 @@
+// Wikipedia asks scripts to go slowly and say what they are.
+const plainFetch = globalThis.fetch;
+globalThis.fetch = (async (u: any, o: any = {}) => {
+  if (/127\.0\.0\.1/.test(String(u))) return plainFetch(u, o);
+  for (let i = 0; i < 6; i++) { await new Promise((r) => setTimeout(r, 1200)); const r = await plainFetch(u, { ...o, signal: undefined, headers: { "User-Agent": "lesson-lab/1.0 (offline test)" } }); if (r.status !== 429) return r; await new Promise((z) => setTimeout(z, 1000 * Math.min(20, Number(r.headers.get("retry-after") || 5)))); }
+  return plainFetch(u, o);
+}) as any;
 // Asks Lumi's real local brain the prompts the app sends, and prints raw answers.
 import { pageText, groundFacts, leansOn, findFacts, streamLesson, LessonParser } from "../lumi/src/agent/explain";
 import { askSystem, askUser, isWorldQuestion, plainAnswer, withFacts } from "../lumi/src/brain/prompt";
