@@ -8,7 +8,7 @@ globalThis.fetch = (async (u: any, o: any = {}) => {
 // Asks Lumi's real local brain the prompts the app sends, and prints raw answers.
 import { pageText, groundFacts, leansOn, findFacts, streamLesson, LessonParser } from "../lumi/src/agent/explain";
 import { askSystem, askUser, isWorldQuestion, plainAnswer, withFacts } from "../lumi/src/brain/prompt";
-import { parseCompare, travelFacts, COMPARE_SYSTEM, comparePrompt, CompareParser } from "../lumi/src/agent/compare";
+import { parseCompare, travelTopics, SHORTEN_SYSTEM, shortenPrompt, checkedPhrase } from "../lumi/src/agent/compare";
 import { parseTrip, planFacts, TRIP_SYSTEM, tripPrompt, TripParser, missingSlots } from "../lumi/src/agent/trip";
 import { unbacked, bestSentences } from "../lumi/src/agent/honest";
 import { honestExtras, EXTRAS_SYSTEM, extrasPrompt, parseExtras } from "../lumi/src/agent/lessondoc";
@@ -26,9 +26,11 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         const a = plainAnswer(await say(askSystem("Lumi"), f.length ? withFacts(q, f) : askUser(q, null), 140, f.length ? 0.2 : 0.6));
         console.log(a, "\n   source:", leansOn(a, q, f), "| invented:", f.length ? unbacked(a, q, ...f.map((x) => `${x.title} ${x.text}`)).join(", ") || "nothing" : "not checked");
       } else if (kind === "compare") {
-        const c = parseCompare(q)!; const [a, b] = [travelFacts(await voy(c.a)), travelFacts(await voy(c.b))];
-        const raw = await say(COMPARE_SYSTEM, comparePrompt(c, a, b, "Singapore"), 380, 0.3); const p = new CompareParser(() => {}, `${a}\n${b}`); p.push(raw);
-        console.log(raw, "\n   kept:", JSON.stringify(p.end()));
+        const c = parseCompare(q)!; const topics = travelTopics(await voy(c.a), await voy(c.b));
+        for (const t of topics) for (const [place, text] of [[c.a, t.a], [c.b, t.b]] as const) {
+          const raw = await say(SHORTEN_SYSTEM, shortenPrompt(place, t.label, text), 26, 0.1);
+          console.log(`  ${t.label} | ${place}: ${checkedPhrase(raw, place, text)}   [raw: ${raw.trim()}]`);
+        }
       } else if (kind === "trip") {
         const t = parseTrip(q)!; const f = planFacts(await voy(t.place)); const p = new TripParser(() => {}, `${f}\n${t.place}`);
         const raw = await say(TRIP_SYSTEM, tripPrompt(t, f), 140 + t.days * 120, 0.4); p.push(raw + "\n"); console.log(raw); const miss = missingSlots(p.p, t.days); console.log("   missing:", miss.join(", ") || "none");

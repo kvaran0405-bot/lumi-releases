@@ -1,1 +1,1 @@
-ask: why is the sky blue; ask: how do planes fly; ask: how many bones are in the human body; ask: what is the capital of australia; compare: compare malacca vs johor bahru; compare: compare tokyo vs seoul; trip: plan a 3 day 2 night trip to penang; word: geothermal energy; word: human heart
+compare: compare malacca vs johor bahru; compare: compare tokyo vs seoul; ask: how do planes fly; ask: who discovered penicillin; word: water cycle
