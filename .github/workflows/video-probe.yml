@@ -1,0 +1,14 @@
+name: Video probe
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [lab/probe.txt]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: Q="$(cat lab/probe.txt)" node lab/probe.mjs
