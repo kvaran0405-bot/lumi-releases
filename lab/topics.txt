@@ -1,1 +1,1 @@
-compare: compare malacca vs johor bahru; compare: compare tokyo vs seoul; compare: compare bangkok vs bali; word: heart; word: rainbows form; word: car engine
+word: heart; word: volcano; word: inflation; ask: what is the tallest building in the world; ask: how far is the moon; ask: who wrote romeo and juliet; ask: what is the capital of japan; trip: plan a 3D2N trip to penang

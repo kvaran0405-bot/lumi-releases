@@ -38,7 +38,7 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         for (const s of p.p.slots) console.log("  =", s.day, s.part, s.text);
       } else if (kind === "word") {
         const f0 = await findFacts(q); const art = f0 ? await pageText(f0.title) : ""; const f = f0 && { ...f0, extract: `${f0.extract} ${bestSentences(art, q + " advantage disadvantage benefit risk limit problem danger important", 700)}` }; const l = await streamLesson(8080, q, f0?.extract, new LessonParser(() => {}), new AbortController().signal);
-        console.log(JSON.stringify(l)); const raw = await say(EXTRAS_SYSTEM, extrasPrompt(l, q, f?.extract), 220, 0.3); console.log(raw, "\n", JSON.stringify(honestExtras(parseExtras(raw), `${f?.extract} ${art}`)));
+        console.log(JSON.stringify(l)); const raw = await say(EXTRAS_SYSTEM, extrasPrompt(l, q, f?.extract), 220, 0.3); console.log(raw, "\n", JSON.stringify(honestExtras(parseExtras(raw), art || f?.extract || "", f?.title ?? q)));
       }
     } catch (e) { console.log("ERR", e); }
     console.log(`   ${((Date.now() - t0) / 1000).toFixed(1)}s`);
