@@ -1,9 +1,10 @@
 // Asks Lumi's real local brain the prompts the app sends, and prints raw answers.
-import { groundFacts, leansOn, findFacts, streamLesson, LessonParser } from "../lumi/src/agent/explain";
+import { pageText, groundFacts, leansOn, findFacts, streamLesson, LessonParser } from "../lumi/src/agent/explain";
 import { askSystem, askUser, isWorldQuestion, plainAnswer, withFacts } from "../lumi/src/brain/prompt";
 import { parseCompare, travelFacts, COMPARE_SYSTEM, comparePrompt, CompareParser } from "../lumi/src/agent/compare";
 import { parseTrip, planFacts, TRIP_SYSTEM, tripPrompt, TripParser, missingSlots } from "../lumi/src/agent/trip";
-import { EXTRAS_SYSTEM, extrasPrompt, parseExtras } from "../lumi/src/agent/lessondoc";
+import { unbacked, bestSentences } from "../lumi/src/agent/honest";
+import { honestExtras, EXTRAS_SYSTEM, extrasPrompt, parseExtras } from "../lumi/src/agent/lessondoc";
 import { chat } from "../lumi/src/brain/llm";
 const say = (system: string, content: any, maxTokens: number, temperature: number) => chat({ port: 8080, maxTokens, temperature, messages: [{ role: "system", content: system }, ...(Array.isArray(content) ? content : [{ role: "user", content }])] as any });
 const voy = async (p: string) => { const r: any = await (await fetch(`https://en.wikivoyage.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=wiki&redirects=1&titles=${encodeURIComponent(p)}`)).json(); const x: any = Object.values(r.query.pages)[0]; return x.extract as string; };
@@ -16,19 +17,19 @@ const voy = async (p: string) => { const r: any = await (await fetch(`https://en
         const f = isWorldQuestion(q) ? await groundFacts(q) : [];
         console.log("facts:", f.map((x) => x.title).join(" | ") || "none");
         const a = plainAnswer(await say(askSystem("Lumi"), f.length ? withFacts(q, f) : askUser(q, null), 140, f.length ? 0.2 : 0.6));
-        console.log(a, "\n   source:", leansOn(a, q, f));
+        console.log(a, "\n   source:", leansOn(a, q, f), "| invented:", f.length ? unbacked(a, q, ...f.map((x) => `${x.title} ${x.text}`)).join(", ") || "nothing" : "not checked");
       } else if (kind === "compare") {
         const c = parseCompare(q)!; const [a, b] = [travelFacts(await voy(c.a)), travelFacts(await voy(c.b))];
         const raw = await say(COMPARE_SYSTEM, comparePrompt(c, a, b, "Singapore"), 380, 0.3); const p = new CompareParser(() => {}, `${a}\n${b}`); p.push(raw);
-        console.log(raw, "\n   kept rows:", p.end().rows.length);
+        console.log(raw, "\n   kept:", JSON.stringify(p.end()));
       } else if (kind === "trip") {
-        const t = parseTrip(q)!; const f = planFacts(await voy(t.place)); const p = new TripParser();
+        const t = parseTrip(q)!; const f = planFacts(await voy(t.place)); const p = new TripParser(() => {}, `${f}\n${t.place}`);
         const raw = await say(TRIP_SYSTEM, tripPrompt(t, f), 140 + t.days * 120, 0.4); p.push(raw + "\n"); console.log(raw); const miss = missingSlots(p.p, t.days); console.log("   missing:", miss.join(", ") || "none");
         if (miss.length) { const more = await say(TRIP_SYSTEM, [{ role: "user", content: tripPrompt(t, f) }, { role: "assistant", content: p.p.slots.map((s) => `DAY: ${s.day} | ${s.part} | ${s.icon || "📍"} | ${s.text}`).join("\n") }, { role: "user", content: `The plan is not finished. Write only these lines, with other places than before:\n${miss.map((m) => `${m} | <one emoji> | <what to do, max 12 words>`).join("\n")}` }], 40 + miss.length * 45, 0.4); p.push(more + "\n"); console.log("MORE", more, "\n   still missing:", missingSlots(p.p, t.days).length); }
         for (const s of p.p.slots) console.log("  =", s.day, s.part, s.text);
       } else if (kind === "word") {
-        const f = await findFacts(q); const l = await streamLesson(8080, q, f?.extract, new LessonParser(() => {}), new AbortController().signal);
-        console.log(JSON.stringify(l)); const raw = await say(EXTRAS_SYSTEM, extrasPrompt(l, q, f?.extract), 220, 0.3); console.log(raw, "\n", JSON.stringify(parseExtras(raw)));
+        const f0 = await findFacts(q); const art = f0 ? await pageText(f0.title) : ""; const f = f0 && { ...f0, extract: `${f0.extract} ${bestSentences(art, q + " advantage disadvantage benefit risk limit problem danger important", 700)}` }; const l = await streamLesson(8080, q, f0?.extract, new LessonParser(() => {}), new AbortController().signal);
+        console.log(JSON.stringify(l)); const raw = await say(EXTRAS_SYSTEM, extrasPrompt(l, q, f?.extract), 220, 0.3); console.log(raw, "\n", JSON.stringify(honestExtras(parseExtras(raw), `${f?.extract} ${art}`)));
       }
     } catch (e) { console.log("ERR", e); }
     console.log(`   ${((Date.now() - t0) / 1000).toFixed(1)}s`);
