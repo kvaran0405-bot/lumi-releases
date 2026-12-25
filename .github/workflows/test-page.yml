@@ -1,0 +1,130 @@
+# Tests a lumi branch on real Windows (build + self-tests) WITHOUT publishing
+# anything. Runs when test-ref.txt (the lumi branch name) changes on a
+# claude/* branch here, or by hand. Releases only come from build.yml.
+name: Webpage destroyer on a real browser (no release)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [page-test.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumi-page-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HAS_RELEASES_TOKEN: "false"
+  VER: "0.0.${{ github.run_number }}"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rel
+      - name: Which lumi commit to test?
+        id: need
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.LUMI_SOURCE_TOKEN }}
+        run: |
+          $ref = (Get-Content rel/page-test.txt -Raw).Trim()
+          if ($ref -match '^[0-9a-f]{40}$') { $sha = $ref } else { $sha = (gh api "repos/kvaran0405-bot/lumi/git/ref/heads/$ref" --jq .object.sha 2>$null) }
+          if ($sha -notmatch '^[0-9a-f]{40}$') { Write-Host "::error::can't read lumi $ref"; exit 1 }
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+          "go=True" >> $env:GITHUB_OUTPUT
+          Write-Host "testing lumi $ref at $sha"
+
+      - uses: actions/checkout@v4
+        if: steps.need.outputs.go == 'True'
+        with:
+          repository: kvaran0405-bot/lumi
+          ref: ${{ steps.need.outputs.sha }}
+          token: ${{ secrets.LUMI_SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.need.outputs.go == 'True'
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.need.outputs.go == 'True'
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.need.outputs.go == 'True'
+        with:
+          workspaces: src-tauri
+
+      - name: Install packages
+        if: steps.need.outputs.go == 'True'
+        run: npm ci
+
+      - name: Type check
+        if: steps.need.outputs.go == 'True'
+        run: npx tsc --noEmit
+
+      # Every build gets a higher version (0.1.<run number>) so installed
+      # copies of Lumi notice it and update themselves.
+      - name: Build the installer
+        if: steps.need.outputs.go == 'True'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          $ver = "$env:VER"
+          $cfg = @{ version = $ver }
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
+            Write-Host "::warning::No updater signing key secret yet, so this build can't auto-update."
+            $cfg.bundle = @{ createUpdaterArtifacts = $false }
+          }
+          $json = $cfg | ConvertTo-Json -Compress -Depth 5
+          Set-Content -Path override.json -Value $json
+          npx tauri build --config override.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # Kamal's rule: test on real Windows before anything ships. Lumi runs
+      # its own self-test (Playtime, Smash with real screen reads, Daily,
+      # Dress up) and reports; a failure stops the publish steps below.
+      - name: Self-test with Edge open on a web page
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          $shots = Join-Path $env:RUNNER_TEMP "shots"; New-Item -ItemType Directory -Force $shots | Out-Null
+          $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+          Write-Host "edge there: $(Test-Path $edge)"
+          Start-Process $edge -ArgumentList "--no-first-run","--no-default-browser-check","--disable-features=msEdgeWelcomePage","--window-position=0,0","--window-size=1000,700","https://en.wikipedia.org/wiki/Nebula"
+          Start-Sleep -Seconds 12
+          Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { Write-Host "window: $($_.ProcessName) | $($_.MainWindowTitle)" }
+          $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
+          $out = Join-Path $env:RUNNER_TEMP "lumi-selftest.json"
+          $env:LUMI_SELFTEST_OUT = $out
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          for ($i = 0; $i -lt 300 -and -not (Test-Path $out); $i++) {
+            Start-Sleep -Milliseconds 1000
+            try {
+              $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+              $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.X, $b.Y, 0, 0, $bmp.Size)
+              $bmp.Save((Join-Path $shots ("{0:d3}.jpg" -f $i)), [System.Drawing.Imaging.ImageFormat]::Jpeg); $g.Dispose(); $bmp.Dispose()
+            } catch { Write-Host "shot failed: $_" }
+          }
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          $s = ($report | ConvertFrom-Json).steps | Where-Object { $_.name -like "webpage destroyer*" }
+          if (-not $s.ok -or $s.note -match "SKIPPED") { Write-Host "::error::webpage destroyer: $($s.note)"; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: page-shots
+          path: ${{ runner.temp }}/shots/*.jpg
