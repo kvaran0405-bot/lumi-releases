@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # only to keep the captures on this same test branch
 
 concurrency:
   group: lumi-test-${{ github.ref }}
@@ -23,7 +23,7 @@ env:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,12 +97,14 @@ jobs:
       - name: Self-test on real Windows
         if: steps.need.outputs.go == 'True'
         shell: pwsh
-        timeout-minutes: 6
+        timeout-minutes: 16
         run: |
           $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
           if (-not $exe) { Write-Host "::warning::Lumi exe not found, self-test skipped"; exit 0 }
+          foreach ($run in 1..3) { # three times: a test that only sometimes finishes is a bug too
+          Write-Host "=== self-test run $run of 3 ==="
           $out = Join-Path $env:RUNNER_TEMP "lumi-selftest.json"
-          Remove-Item $out -ErrorAction SilentlyContinue
+          Remove-Item "$out*" -ErrorAction SilentlyContinue
           $env:LUMI_SELFTEST_OUT = $out
           $p = Start-Process -FilePath $exe.FullName -PassThru
           for ($i = 0; $i -lt 300 -and -not (Test-Path $out); $i++) { Start-Sleep -Seconds 1 }
@@ -112,9 +114,45 @@ jobs:
           $report = Get-Content $out -Raw
           Write-Host $report
           $j = $report | ConvertFrom-Json
-          if (-not $j.ok) { Write-Host "::error::Self-test failed on Windows, not publishing this build"; exit 1 }
+          if (-not $j.ok) {
+            Write-Host "--- steps started ---"; Get-Content "$out.progress" -ErrorAction SilentlyContinue | Write-Host
+            Write-Host "--- Lumi's log ---"; Get-Content (Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log") -ErrorAction SilentlyContinue | Write-Host
+            Write-Host "::error::Self-test failed on Windows, not publishing this build"; exit 1 }
           $lg = Join-Path $env:LOCALAPPDATA "app.lumi.buddy\logs\lumi.log"
           if ((Test-Path $lg) -and ((Get-Content $lg -Raw) -match "GUARD:|STUCK:")) { Get-Content $lg | Write-Host; Write-Host "::error::Lumi's guard restarted her during the normal self-test (false alarm or a real hang)"; exit 1 }
+          Start-Sleep -Seconds 3
+          }
+
+      # A brand-new user's first launch and the tutorial, with the real mouse and keyboard.
+      - uses: actions/checkout@v4 # the source checkout above cleaned this folder away
+        if: ${{ !cancelled() && steps.need.outputs.go == 'True' }}
+        with:
+          path: rel
+      - name: First-time tutorial as a new user on real Windows
+        id: tour
+        if: ${{ !cancelled() && steps.need.outputs.go == 'True' }}
+        shell: pwsh
+        timeout-minutes: 15
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          foreach ($hive in 'HKLM', 'HKCU') { reg add "$hive\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" /v lumi.exe /t REG_SZ /d "--remote-debugging-port=9222" /f | Out-Null }
+          pip install --quiet pillow playwright imageio-ffmpeg
+          $env:LUMI_EXE = (Resolve-Path src-tauri/target/release/lumi.exe).Path
+          $env:OUT = "$env:RUNNER_TEMP\out-tour"
+          python rel/preview/tour.py
+          $code = $LASTEXITCODE
+          Remove-Item HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments, HKCU:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments -Recurse -ErrorAction SilentlyContinue
+          Remove-Item "$env:LOCALAPPDATA\app.lumi.buddy" -Recurse -Force -ErrorAction SilentlyContinue
+          exit $code
+      - name: Keep the tutorial captures (this test branch only)
+        if: always() && steps.tour.conclusion != 'skipped' && steps.need.outputs.go == 'True'
+        shell: bash
+        working-directory: rel
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p captures/tour; rm -rf captures/tour/*; cp "$RUNNER_TEMP"/out-tour/* captures/tour/ || exit 0
+          git add -f captures/tour; git commit -qm "Captures: tutorial"; git pull -q --rebase origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"
 
       # The screen reader now runs in a helper process (lumi.exe --lumi-read).
       # Prove it really reads a window: Notepad with a known line.
@@ -604,7 +642,7 @@ jobs:
       - name: Task tracking test on real Windows (offline)
         if: steps.need.outputs.go == 'True'
         shell: pwsh
-        timeout-minutes: 12
+        timeout-minutes: 15
         run: |
           $exe = Get-ChildItem src-tauri/target/release/*.exe | Where-Object { $_.Name -match '^lumi\.exe$' } | Select-Object -First 1
           if (-not $exe) { Write-Host "::warning::Lumi exe not found, tracker test skipped"; exit 0 }
