@@ -1,0 +1,81 @@
+# Tests the Microsoft Store (MSIX) version of a lumi commit on real Windows.
+# Publishes nothing. Runs when store-ref.txt (a lumi SHA) changes on a claude/* branch.
+name: Test the Store version of Lumi (no release)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [store-ref.txt, .github/workflows/store-test.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumi-store-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  store:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rel
+      - name: Which lumi commit?
+        id: ref
+        shell: pwsh
+        run: |
+          $sha = (Get-Content rel/store-ref.txt -Raw).Trim()
+          if ($sha -notmatch '^[0-9a-f]{40}$') { throw "store-ref.txt must hold a lumi SHA" }
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: kvaran0405-bot/lumi
+          ref: ${{ steps.ref.outputs.sha }}
+          token: ${{ secrets.LUMI_SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - name: Build lumi.exe
+        shell: pwsh
+        run: |
+          npx tauri build --no-bundle
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Pack the MSIX (test identity)
+        shell: pwsh
+        run: ./src-tauri/store/build-msix.ps1 -Version "0.0.${{ github.run_number }}" -Out "$env:RUNNER_TEMP/store" -Identity "LumiStoreTest" -Publisher "CN=LumiStoreTest" -PublisherName "Lumi test"
+      - name: Normal self-test as an installed Store app
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v AllowDevelopmentWithoutDevLicense /d 1 | Out-Null
+          Add-AppxPackage -Register "$env:RUNNER_TEMP/store/layout/AppxManifest.xml"
+          $pkg = Get-AppxPackage LumiStoreTest
+          if (-not $pkg) { throw "the package did not install" }
+          $out = "$env:RUNNER_TEMP\lumi-store-selftest.json"
+          # a Store app is started by Windows, so it gets its settings from the user's environment
+          [Environment]::SetEnvironmentVariable("LUMI_SELFTEST_OUT", $out, "User")
+          $env:LUMI_SELFTEST_OUT = $out
+          Get-Process explorer -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 4
+          if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe; Start-Sleep 4 }
+          Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!App"
+          for ($i = 0; $i -lt 330 -and -not (Test-Path $out); $i++) { Start-Sleep 1 }
+          Start-Sleep 1
+          Get-Process lumi -ErrorAction SilentlyContinue | Select-Object Id, Path | Format-List
+          Get-Process lumi -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Get-ChildItem "$env:LOCALAPPDATA\Packages\$($pkg.PackageFamilyName)\LocalCache" -Recurse -Filter lumi.log -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName }
+          if (-not (Test-Path $out)) { throw "no report from the Store version" }
+          $report = Get-Content $out -Raw
+          Write-Host $report
+          if ($report -notmatch "packaged=true") { throw "Lumi did not run as a Store app" }
+          if (-not ($report | ConvertFrom-Json).ok) { throw "the self-test failed" }
